@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://infinitepwn.github.io/cs-knowledge-tree/notes/algorithm/notes/05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/notes/05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">
       
       
       
@@ -1326,10 +1326,25 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="大整数乘法：四次半规模乘法能不能少做一次">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      子问题规模为什么可以按折半算
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       矩阵乘法：八次块乘法变七次
     </span>
@@ -1338,7 +1353,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       多项式的表示与乘法
     </span>
@@ -1348,7 +1363,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       系数表示：单点求值与卷积
     </span>
@@ -1357,7 +1372,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       点值表示：已知同一组点的值，可以直接逐点相乘
     </span>
@@ -1381,7 +1396,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       为什么选单位根
     </span>
@@ -1389,6 +1404,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fft_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      手算四点 FFT 的两组蝶形
+    </span>
+  </a>
+
+</li>
+
           <li class="md-nav__item">
   <a href="#omega_n-1" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1399,7 +1423,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       手算一次多项式乘法
     </span>
@@ -1447,7 +1471,7 @@
 <blockquote>
 <p>来源：<code>算法设计与分析 / notes/05-分治算法二.md</code></p>
 </blockquote>
-<p><a href="../slides/lecture-05.pdf">课程 PPT</a> · <a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">递推关系</a> · <a href="../04-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%B8%80/">分治算法（一）</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf">课程 PPT</a> · <a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">递推关系</a> · <a href="../04-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%B8%80/">分治算法（一）</a></p>
 <p>把输入对半切开以后，子问题的个数由计算公式决定。快速幂只算一次相同的子问题，Karatsuba 和 Strassen 用加减法减少子乘法，FFT 选一组平方后还能配对的求值点</p>
 <h2 id="_1">快速幂：两个相同的子问题只算一次<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>令 <span class="arithmatex">\(q=\lfloor n/2\rfloor\)</span>，<span class="arithmatex">\(b=n\bmod2\)</span>，则</p>
@@ -1483,6 +1507,7 @@ a^n=\prod_{i:b_i=1}a^{2^i}
 <p>取 <span class="arithmatex">\(F_0=0,F_1=1\)</span>，对这个固定矩阵乘 <span class="arithmatex">\(n\)</span> 次作用到 <span class="arithmatex">\((1,0)^\mathsf{T}\)</span> 上，就得到 <span class="arithmatex">\((F_{n+1},F_n)^\mathsf{T}\)</span>。因此求 <span class="arithmatex">\(F_n\)</span> 可以用 <span class="arithmatex">\(\Theta(\log n)\)</span> 次 <span class="arithmatex">\(2\times2\)</span> 矩阵乘法。精确的 <span class="arithmatex">\(F_n\)</span> 有 <span class="arithmatex">\(\Theta(n)\)</span> 个比特，实际位运算还要计入大整数乘加的成本</p>
 <h2 id="_2">大整数乘法：四次半规模乘法能不能少做一次<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>对 <span class="arithmatex">\(n\)</span> 位整数按高低位拆成 <span class="arithmatex">\(x=x_HB+x_L\)</span>、<span class="arithmatex">\(y=y_HB+y_L\)</span>，其中 <span class="arithmatex">\(B=2^{\lfloor n/2\rfloor}\)</span></p>
+<p>比如课件里的 <span class="arithmatex">\(x=(1011\,0110)_2\)</span> 有八位，取 <span class="arithmatex">\(B=2^4\)</span>，则 <span class="arithmatex">\(x_H=(1011)_2\)</span>、<span class="arithmatex">\(x_L=(0110)_2\)</span>。乘 <span class="arithmatex">\(B\)</span> 就是左移四位。把 <span class="arithmatex">\(xy\)</span> 展开，最高位那项乘 <span class="arithmatex">\(B^2\)</span>，两项交叉积都乘同一个 <span class="arithmatex">\(B\)</span></p>
 <div class="arithmatex">\[
 xy=x_Hy_HB^2+(x_Hy_L+x_Ly_H)B+x_Ly_L
 \]</div>
@@ -1496,12 +1521,21 @@ xy&amp;=pB^2+(r-p-q)B+q
 \]</div>
 <p>以十进制的 <span class="arithmatex">\(12\times34\)</span> 为例，<span class="arithmatex">\(B=10\)</span>，<span class="arithmatex">\(p=1\cdot3=3\)</span>，<span class="arithmatex">\(q=2\cdot4=8\)</span>，<span class="arithmatex">\(r=(1+2)(3+4)=21\)</span>。中间系数为 <span class="arithmatex">\(21-3-8=10\)</span>，代回得到 <span class="arithmatex">\(300+100+8=408\)</span></p>
 <p>高斯计算复数乘法也用了同一个恒等式。<span class="arithmatex">\((a+bi)(c+di)\)</span> 的实部为 <span class="arithmatex">\(ac-bd\)</span>，虚部为 <span class="arithmatex">\((a+b)(c+d)-ac-bd\)</span>，两个结果共用 <span class="arithmatex">\(ac,bd\)</span>，只做三次实数乘法</p>
-<p>这就是 Karatsuba。加法、减法和移位用 <span class="arithmatex">\(O(n)\)</span> 位操作，高低位相加可能多出一位，因此更精确地说三个子问题规模至多 <span class="arithmatex">\(n/2+O(1)\)</span>。也可以改用差的乘积 <span class="arithmatex">\((x_H-x_L)(y_L-y_H)\)</span>，将中间系数写成这个乘积加 <span class="arithmatex">\(p+q\)</span>，让乘数的绝对值留在半规模内。递推的数量级为 <span class="arithmatex">\(\Theta(n^{\log_2 3})\)</span></p>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="22" data-slide-crop="0.05,0.372,0.949,0.91">
+<p>这就是 Karatsuba。为什么这三次乘法够用？展开 <span class="arithmatex">\(r\)</span> 会得到原式的四个乘积，减去已经算过的 <span class="arithmatex">\(p=x_Hy_H\)</span>、<span class="arithmatex">\(q=x_Ly_L\)</span>，就只剩中间需要的两项。两项交叉积各是多少可以留着不算</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="22" data-slide-crop="0.0502988,0.3723738,0.9480972,0.9101109">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=22" aria-label="Karatsuba 递归计算高位积、低位积和两组和的乘积，再移位合并">查看课件原图</a>
-<figcaption>顺着伪代码第 5 至 8 行看，e、f、g 分别是上面的 p、q、r，最后把 g−e−f 左移 m 位放回中间</figcaption>
+<figcaption>Karatsuba 递归计算高位积、低位积和两组和的乘积，再移位合并</figcaption>
 </figure>
-<h2 id="_3">矩阵乘法：八次块乘法变七次<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+
+<p>顺着伪代码第 5 至 8 行看，<span class="arithmatex">\(e,f,g\)</span> 分别是上面的 <span class="arithmatex">\(p,q,r\)</span>，最后把 <span class="arithmatex">\(g-e-f\)</span> 左移 <span class="arithmatex">\(m\)</span> 位放回中间</p>
+<h3 id="_3">子问题规模为什么可以按折半算<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>加法、减法和移位用 <span class="arithmatex">\(O(n)\)</span> 位操作。高低位相加可能多出一位，例如两个四位的 <span class="arithmatex">\(1111_2\)</span> 相加会变成五位。因此和式版本的三个子问题规模至多为 <span class="arithmatex">\(n/2+O(1)\)</span>。如果希望每次严格调用三个半规模乘法，可以改用差的形式</p>
+<div class="arithmatex">\[
+x_Hy_L+x_Ly_H
+=p+q+(x_H-x_L)(y_L-y_H)
+\]</div>
+<p>两个 <span class="arithmatex">\(m\)</span> 位无符号数之差的绝对值最多是 <span class="arithmatex">\(2^m-1\)</span>，递归处理绝对值，最后补上符号即可。把输入补前导零到 <span class="arithmatex">\(2\)</span> 的幂之后，第 <span class="arithmatex">\(j\)</span> 层有 <span class="arithmatex">\(3^j\)</span> 个乘法子问题，每个规模为 <span class="arithmatex">\(n/2^j\)</span>。该层的加减与移位代价为 <span class="arithmatex">\(O(n(3/2)^j)\)</span>，叶子个数为 <span class="arithmatex">\(3^{\log_2 n}=n^{\log_2 3}\)</span>，由等比和得到总位复杂度 <span class="arithmatex">\(\Theta(n^{\log_2 3})\)</span></p>
+<h2 id="_4">矩阵乘法：八次块乘法变七次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>方阵维数为 <span class="arithmatex">\(n\)</span> 时，按定义计算需要 <span class="arithmatex">\(\Theta(n^3)\)</span> 次标量操作。把 <span class="arithmatex">\(A,B\)</span> 各拆成四块，结果的任一块都是两个块乘积之和，直接递归仍需要 <span class="arithmatex">\(8T(n/2)+\Theta(n^2)\)</span></p>
 <p>例如 <span class="arithmatex">\(C_{12}=A_{11}B_{12}+A_{12}B_{22}\)</span>。Strassen 先计算</p>
 <div class="arithmatex">\[
@@ -1552,8 +1586,8 @@ C_{21}&amp;=M_3+M_4,&amp; C_{22}&amp;=M_5+M_1-M_3-M_7
 \end{aligned}
 \]</div>
 <p>每一层需要 <span class="arithmatex">\(18\)</span> 次块加减和 <span class="arithmatex">\(7\)</span> 次递归块乘法，故 <span class="arithmatex">\(T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{\log_2 7})\)</span>。推导只用分配律，块乘法中 <span class="arithmatex">\(A\)</span> 仍然在 <span class="arithmatex">\(B\)</span> 左侧</p>
-<h2 id="_4">多项式的表示与乘法<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<h3 id="_5">系数表示：单点求值与卷积<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h2 id="_5">多项式的表示与乘法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="_6">系数表示：单点求值与卷积<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>给定 <span class="arithmatex">\(A(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1}\)</span>，Horner 写成</p>
 <div class="arithmatex">\[
 A(x)=a_0+x\bigl(a_1+x(\cdots+x a_{n-1})\bigr)
@@ -1563,11 +1597,11 @@ A(x)=a_0+x\bigl(a_1+x(\cdots+x a_{n-1})\bigr)
 \bigl[x^k\bigr]\,(AB)=\sum_{i+j=k}a_ib_j
 \]</div>
 <p>例如 <span class="arithmatex">\((1+2x)(3+4x)\)</span> 的一次项系数为 <span class="arithmatex">\(1\cdot4+2\cdot3=10\)</span>。两个各有 <span class="arithmatex">\(n\)</span> 个系数的多项式逐项相乘，需要 <span class="arithmatex">\(\Theta(n^2)\)</span> 次算术操作</p>
-<blockquote>
-<p>[!note] 系数是公开常数时，单点求值可减少非标量乘法
-以次数 <span class="arithmatex">\(9\)</span> 为例，先算 <span class="arithmatex">\(x^2,x^3\)</span>，把多项式分成三个小块 <span class="arithmatex">\(P_j(x)=a_{3j}+a_{3j+1}x+a_{3j+2}x^2\)</span>，再对 <span class="arithmatex">\(y=x^3\)</span> 用 Horner 算 <span class="arithmatex">\(P_0+y(P_1+y(P_2+ya_9))\)</span>。一般选择块长 <span class="arithmatex">\(m\approx\sqrt n\)</span>，预计算幂和块间合并共用 <span class="arithmatex">\(O(\sqrt n)\)</span> 次两个随输入变化的量之间的乘法。这是 Paterson–Stockmeyer 的思路，乘公开常数和加法也计入时，算术操作仍为 <span class="arithmatex">\(O(n)\)</span></p>
-</blockquote>
-<h3 id="_6">点值表示：已知同一组点的值，可以直接逐点相乘<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">系数是公开常数时，单点求值可减少非标量乘法</p>
+<p>以次数 <span class="arithmatex">\(9\)</span> 为例，先算 <span class="arithmatex">\(x^2,x^3\)</span>，把多项式分成三个小块 <span class="arithmatex">\(P_j(x)=a_{3j}+a_{3j+1}x+a_{3j+2}x^2\)</span>，再对 <span class="arithmatex">\(y=x^3\)</span> 用 Horner 算 <span class="arithmatex">\(P_0+y(P_1+y(P_2+ya_9))\)</span>。一般选择块长 <span class="arithmatex">\(m\approx\sqrt n\)</span>，预计算幂和块间合并共用 <span class="arithmatex">\(O(\sqrt n)\)</span> 次两个随输入变化的量之间的乘法。这是 Paterson–Stockmeyer 的思路，乘公开常数和加法也计入时，算术操作仍为 <span class="arithmatex">\(O(n)\)</span></p>
+</div>
+<h3 id="_7">点值表示：已知同一组点的值，可以直接逐点相乘<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>次数小于 <span class="arithmatex">\(N\)</span> 的多项式由任意 <span class="arithmatex">\(N\)</span> 个互异点上的值唯一确定。因为如果两个多项式在全部点上取值相同，它们的差有 <span class="arithmatex">\(N\)</span> 个根，但次数小于 <span class="arithmatex">\(N\)</span>，所以差为零。拉格朗日插值可以从点值显式还原多项式</p>
 <p>若次数分别为 <span class="arithmatex">\(d_A,d_B\)</span>，取 <span class="arithmatex">\(N&gt;d_A+d_B\)</span>，则有</p>
 <div class="arithmatex">\[
@@ -1581,7 +1615,7 @@ C(x_j)=A(x_j)B(x_j)\qquad (0\le j&lt;N)
 A(x)=A_e(x^2)+xA_o(x^2)
 \]</div>
 <p>所以一对 <span class="arithmatex">\(x,-x\)</span> 只需要把平方后的同一个点代入两个小多项式各算一次。把共有的偶数部分留着，再把奇数部分一边加、一边减，就得到两个答案</p>
-<h3 id="_7">为什么选单位根<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_8">为什么选单位根<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>这一层想把点两两配对，下一层也想继续配对。取 <span class="arithmatex">\(N=2^k\)</span> 个等间隔的单位圆上的点，记 <span class="arithmatex">\(\omega_N=e^{2\pi i/N}\)</span>。相隔半圈的两个点互为相反数，平方后合并成同一个点。得到的 <span class="arithmatex">\(N/2\)</span> 个点仍均匀分布，可以继续照样做</p>
 <div class="arithmatex">\[
 \omega_N^{j+N/2}=-\omega_N^j,\qquad
@@ -1593,6 +1627,50 @@ y_j=E_j+\omega_N^jO_j,\qquad
 y_{j+N/2}=E_j-\omega_N^jO_j,\qquad 0\le j&lt;N/2
 \]</div>
 <p>同一个乘积 <span class="arithmatex">\(\omega_N^jO_j\)</span> 一次加、一次减，这一对计算叫蝶形运算。每层总工作量为 <span class="arithmatex">\(\Theta(N)\)</span>，共 <span class="arithmatex">\(\log_2 N\)</span> 层，所以 FFT 用 <span class="arithmatex">\(\Theta(N\log N)\)</span> 次算术操作</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="79" data-slide-crop="0.2645853,0.1041177,0.7407009,0.4911904">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=79" aria-label="八个单位根按正负配对，平方后依次缩减为四个、两个、一个求值点">查看课件原图</a></p>
+<figcaption>八个单位根按正负配对，平方后依次缩减为四个、两个、一个求值点</figcaption>
+</figure>
+<p>图中的 <span class="arithmatex">\(\omega_j\)</span> 指 <span class="arithmatex">\(\omega_8^j\)</span>。例如 <span class="arithmatex">\(\omega_1\)</span> 和 <span class="arithmatex">\(\omega_5\)</span> 是一对相反数，平方都得到 <span class="arithmatex">\(\omega_2\)</span>。第一轮平方后剩下 <span class="arithmatex">\(\omega_0,\omega_2,\omega_4,\omega_6\)</span>，也就是四个四次单位根。下一轮 <span class="arithmatex">\(\omega_2\)</span> 和 <span class="arithmatex">\(\omega_6\)</span> 再配对，平方都得到 <span class="arithmatex">\(\omega_4=-1\)</span>。每轮复用的是同一个平方点上的两个子多项式值</p>
+<h3 id="fft_1">手算四点 FFT 的两组蝶形<a class="headerlink" href="#fft_1" title="Permanent link">&para;</a></h3>
+<p>取 <span class="arithmatex">\(A(x)=1+2x+3x^2+4x^3\)</span>，<span class="arithmatex">\(N=4\)</span>，所以 <span class="arithmatex">\(\omega_4=i\)</span>。把新变量记为 <span class="arithmatex">\(u=x^2\)</span>，拆出来的是 <span class="arithmatex">\(A_e(u)=1+3u\)</span>、<span class="arithmatex">\(A_o(u)=2+4u\)</span>。四个原始求值点为 <span class="arithmatex">\(1,i,-1,-i\)</span>，平方后只剩 <span class="arithmatex">\(1,-1\)</span></p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(j\)</span></th>
+<th>配对的 <span class="arithmatex">\(x\)</span></th>
+<th style="text-align: right;">共用的 <span class="arithmatex">\(u=x^2\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(E_j=A_e(u)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(O_j=A_o(u)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(t=\omega_4^jO_j\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(y_j=E_j+t\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(y_{j+2}=E_j-t\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(1,-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(4\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(6\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(6\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(10\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(i,-i\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2i\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2-2i\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(-2+2i\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>以第二行为例，<span class="arithmatex">\(i^2=(-i)^2=-1\)</span>，两个点共用 <span class="arithmatex">\(E_1=-2,O_1=-2\)</span>。乘上的两个 <span class="arithmatex">\(x\)</span> 互为相反数，所以直接算出 <span class="arithmatex">\(A(i)=-2-2i\)</span> 与 <span class="arithmatex">\(A(-i)=-2+2i\)</span>。按 <span class="arithmatex">\(y_0,y_1,y_2,y_3\)</span> 的下标顺序读结果，得到 <span class="arithmatex">\([10,-2-2i,-2,-2+2i]\)</span></p>
 <h3 id="omega_n-1">为什么换成 <span class="arithmatex">\(\omega_N^{-1}\)</span> 就能做逆变换<a class="headerlink" href="#omega_n-1" title="Permanent link">&para;</a></h3>
 <p>正向变换为 <span class="arithmatex">\(y_j=\sum_{i=0}^{N-1}a_i\omega_N^{ij}\)</span>。将 <span class="arithmatex">\(y_j\)</span> 乘 <span class="arithmatex">\(\omega_N^{-jk}\)</span> 后对 <span class="arithmatex">\(j\)</span> 求和，<span class="arithmatex">\(a_i\)</span> 的系数变成</p>
 <div class="arithmatex">\[
@@ -1604,7 +1682,7 @@ N, &amp; i=k,\\
 \end{cases}
 \]</div>
 <p>第二种情况是一串等比和，公比的 <span class="arithmatex">\(N\)</span> 次幂为 <span class="arithmatex">\(1\)</span>，公比本身与 <span class="arithmatex">\(1\)</span> 不同。因此 <span class="arithmatex">\(a_k=\frac1N\sum_{j=0}^{N-1}y_j\omega_N^{-jk}\)</span>，可以用同一套 FFT 结构，更换单位根并在最后统一除以 <span class="arithmatex">\(N\)</span></p>
-<h3 id="_8">手算一次多项式乘法<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="_9">手算一次多项式乘法<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>取 <span class="arithmatex">\(A(x)=1+x\)</span>、<span class="arithmatex">\(B(x)=1-x\)</span>，选 <span class="arithmatex">\(N=4\)</span>，系数补零到四项。求值点依次为 <span class="arithmatex">\(1,i,-1,-i\)</span></p>
 <table>
 <thead>
@@ -1647,6 +1725,7 @@ N, &amp; i=k,\\
 <li><strong>整数乘法</strong>可以把二进制位当作多项式系数，在 <span class="arithmatex">\(x=2\)</span> 处求值就得到原整数。先用卷积取得乘积多项式的系数，再按二进制处理进位，就能读出整数乘积的各位</li>
 <li>FFT 的 <span class="arithmatex">\(\Theta(N\log N)\)</span> 指算术操作次数。复数实现涉及精度和四舍五入，NTT 给出精确的模 <span class="arithmatex">\(p\)</span> 系数，恢复整数系数还要保证模数范围足够</li>
 </ul>
+<script defer src="../../../../assets/course-figures.js"></script>
 
 
 
@@ -1660,7 +1739,6 @@ N, &amp; i=k,\\
 
 
                 
-              <script defer src="https://infinitepwn.github.io/wiki/assets/course-figures.js"></script>
               </article>
             </div>
           

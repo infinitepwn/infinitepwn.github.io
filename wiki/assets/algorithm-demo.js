@@ -979,6 +979,178 @@
     };
   })();
 
+  (function registerCable() {
+    const maxCables = 12;
+    const maxCentimeters = 10000000;
+    const maxVisiblePieces = 12;
+    const fields = [
+      { id: "lengths", label: "绳长（米）", value: "8.02, 7.43, 4.57, 5.39" },
+      { id: "k", label: "至少切出 K 段", value: "11" }
+    ];
+
+    function readInput(values) {
+      const raw = String(values.lengths ?? "").normalize("NFKC").trim();
+      if (!raw) throw new Error("请至少输入一根绳子的长度。");
+      const parts = raw.includes(",") ? raw.split(",").map(part => part.trim()) : raw.split(/\s+/);
+      if (parts.length > maxCables) throw new Error("一次最多演示 12 根绳子。");
+      const lengths = parts.map((part, index) => {
+        if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(part)) {
+          throw new Error("第 " + (index + 1) + " 根绳长须写成米，最多两位小数。绳长之间用逗号或空格分隔。");
+        }
+        const [whole, fraction = ""] = part.split(".");
+        const centimeters = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+        if (centimeters < 1 || centimeters > maxCentimeters) {
+          throw new Error("第 " + (index + 1) + " 根绳长须在 0.01 到 100000 米之间。");
+        }
+        return centimeters;
+      });
+      const rawK = String(values.k ?? "").normalize("NFKC").trim();
+      const k = Number(rawK);
+      if (!/^\d+$/.test(rawK) || !Number.isSafeInteger(k) || k < 1) {
+        throw new Error("K 须为正整数，最大为 " + Number.MAX_SAFE_INTEGER + "。");
+      }
+      return { lengths, k };
+    }
+
+    function cutAt(lengths, length) {
+      const pieces = lengths.map(rope => Math.floor(rope / length));
+      return { pieces, total: pieces.reduce((sum, count) => sum + count, 0) };
+    }
+
+    function toMeters(centimeters) {
+      return Math.floor(centimeters / 100) + "." + String(centimeters % 100).padStart(2, "0");
+    }
+
+    function build(values) {
+      const { lengths, k } = readInput(values);
+      const longest = Math.max(...lengths);
+      let left = 1;
+      let right = longest;
+      const frames = [];
+      while (left <= right) {
+        const mid = left + Math.floor((right - left) / 2);
+        const cuts = cutAt(lengths, mid);
+        const enough = cuts.total >= k;
+        const nextLeft = enough ? mid + 1 : left;
+        const nextRight = enough ? right : mid - 1;
+        frames.push({
+          lengths, k, longest, left, mid, right, nextLeft, nextRight, enough, ...cuts,
+          cutLength: mid,
+          title: enough ? "能切够 K 段，尝试更长" : "切不够 K 段，尝试更短",
+          detail: enough
+            ? cuts.total + " ≥ " + k + "，记下可行的 " + mid + " 厘米，再令 left = mid + 1。"
+            : cuts.total + " < " + k + "，长度至少为 " + mid + " 厘米的方案都切不够，令 right = mid − 1。"
+        });
+        left = nextLeft;
+        right = nextRight;
+      }
+
+      const cutLength = Math.max(1, right);
+      frames.push({
+        lengths, k, longest, left, right, cutLength, ...cutAt(lengths, cutLength),
+        title: right > 0 ? "最长 " + toMeters(right) + " 米" : "没有可行的正长度",
+        detail: right > 0
+          ? "区间为空。right 停在最大的可行长度 " + right + " 厘米，换算成 " + toMeters(right) + " 米。"
+          : "按最短的 1 厘米来切也凑不够 " + k + " 段，所以 right = 0。"
+      });
+      return frames;
+    }
+
+    const styles = `
+  .cable-board { display: grid; gap: .6rem; min-inline-size: 0; overflow-wrap: anywhere; }
+  .cable-board .cable-cursor { color: var(--muted); }
+  .cable-board .cable-mid { color: var(--accent); }
+  .cable-board .cable-rows { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+  .cable-board .cable-row { display: grid; gap: .2rem; }
+  .cable-board .cable-label { display: flex; flex-wrap: wrap; gap: 0 .7rem; }
+  .cable-board .cable-track {
+    display: flex; block-size: .95rem; border-radius: .3rem; overflow: hidden;
+    outline: 1px solid var(--line); min-inline-size: 2px;
+  }
+  .cable-board .cable-piece { background: var(--accent); border-inline-end: 1px solid var(--paper); }
+  .cable-board .cable-rest {
+    background: repeating-linear-gradient(135deg, var(--partition-right), var(--partition-right) 4px,
+      var(--surface) 4px, var(--surface) 7px);
+  }
+  .cable-board .cable-legend { display: flex; flex-wrap: wrap; gap: .3rem .85rem; }
+  .cable-board .cable-legend i {
+    display: inline-block; inline-size: .8rem; block-size: .65rem; margin-inline-end: .2rem;
+    border-radius: 2px; border: 1px solid var(--line); vertical-align: baseline;
+  }
+  .cable-board .cable-short { color: var(--danger); }
+`;
+
+    function make(tag, className, label) {
+      const node = document.createElement(tag);
+      node.className = className;
+      if (label !== undefined) node.textContent = label;
+      return node;
+    }
+
+    function render(stage, frame) {
+      const board = make("div", "cable-board");
+      const cursors = make("div", "viz-meta mono cable-cursor");
+      cursors.append(make("span", "", "left = " + frame.left));
+      if (frame.mid !== undefined) cursors.append(make("span", "cable-mid", "mid = " + frame.mid));
+      cursors.append(make("span", "", "right = " + frame.right), make("span", "", "（厘米）"));
+      board.append(cursors);
+
+      const final = frame.mid === undefined;
+      const verdict = final ? frame.right > 0 : frame.enough;
+      const testedLength = final && !verdict ? "按 1 厘米试切，" : "";
+      board.append(make("div", verdict ? "viz-label" : "viz-label cable-short",
+        testedLength + "合计 " + frame.total + " 段，目标至少 " + frame.k + " 段"));
+
+      const rows = make("ul", "cable-rows");
+      frame.lengths.forEach((length, index) => {
+        const count = frame.pieces[index];
+        const rest = length % frame.cutLength;
+        const row = make("li", "cable-row");
+        const label = make("div", "cable-label small");
+        const combined = count > maxVisiblePieces;
+        const countText = count + " 段 × " + frame.cutLength + " 厘米";
+        label.append(make("strong", "", "绳 " + (index + 1) + " · " + length + " 厘米"),
+          make("span", "", countText + "，余 " + rest + " 厘米" + (combined ? "（合并显示）" : "")));
+        const track = make("div", "cable-track");
+        track.setAttribute("aria-hidden", "true");
+        track.style.inlineSize = length / frame.longest * 100 + "%";
+        const bars = combined ? 1 : count;
+        for (let i = 0; i < bars; i += 1) {
+          const piece = make("span", "cable-piece");
+          piece.style.flexBasis = frame.cutLength * (combined ? count : 1) / length * 100 + "%";
+          track.append(piece);
+        }
+        if (rest) {
+          const remainder = make("span", "cable-rest");
+          remainder.style.flexBasis = rest / length * 100 + "%";
+          track.append(remainder);
+        }
+        row.append(label, track);
+        rows.append(row);
+      });
+      board.append(rows);
+
+      const legend = make("div", "small cable-legend");
+      [["cable-piece", "完整段"], ["cable-rest", "余料"]].forEach(([style, text]) => {
+        const key = make("span", "");
+        const swatch = make("i", style);
+        swatch.setAttribute("aria-hidden", "true");
+        key.append(swatch, make("span", "", text));
+        legend.append(key);
+      });
+      board.append(legend);
+
+      const range = final
+        ? "区间已空，right = left − 1 = " + frame.right + " 厘米"
+        : "下轮 [" + frame.nextLeft + ", " + frame.nextRight + "] 厘米" +
+          (frame.nextLeft > frame.nextRight ? "（空区间）" : "");
+      board.append(make("div", "mono small", range));
+      stage.replaceChildren(board);
+    }
+
+    algorithms.cable = { title: "二分切绳", fields, styles, build, render };
+  })();
+
   const cardStyles = `
 :host {
   display: block;
@@ -1204,7 +1376,8 @@ a { color: var(--accent); text-underline-offset: .2em; }
   const hints = {
     quickselect: "用逗号分隔整数，k 从 1 开始。",
     interval: "写成 起点-终点，用逗号分隔任务。",
-    lcs: "每个字符串最多 9 个字符，也可以留空。"
+    lcs: "每个字符串最多 9 个字符，也可以留空。",
+    cable: "最多 12 根绳子，用逗号分隔，绳长最多两位小数。每轮取向下取整的中点。"
   };
 
   const template = document.createElement("template");

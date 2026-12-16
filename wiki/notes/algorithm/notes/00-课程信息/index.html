@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://infinitepwn.github.io/cs-knowledge-tree/notes/algorithm/notes/00-%E8%AF%BE%E7%A8%8B%E4%BF%A1%E6%81%AF/">
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/notes/00-%E8%AF%BE%E7%A8%8B%E4%BF%A1%E6%81%AF/">
       
       
       
@@ -1390,7 +1390,7 @@
 <blockquote>
 <p>来源：<code>算法设计与分析 / notes/00-课程信息.md</code></p>
 </blockquote>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/index.html">课程主页</a> · <a href="../slides/lecture-00.pdf">本讲课件</a> · <a href="../../%E5%BC%95%E8%AE%BA/">下一讲：引论</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/index.html">课程主页</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf">本讲课件</a> · <a href="../../%E5%BC%95%E8%AE%BA/">下一讲：引论</a></p>
 <h2 id="_1">基本信息<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>算法设计与分析，2026 秋季，课程号 <code>sd046301400</code></p>
 <table>
@@ -1429,9 +1429,48 @@
 </table>
 <h2 id="_2">为什么学算法？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>课件用位值记数法说明<strong>数据怎么表示，会影响算法怎么设计</strong>。在十进制里，数位决定每个数字的权重，因此加法可以从个位开始，逐位处理数字与进位。例如计算 <span class="arithmatex">\(1448+812\)</span>，先算个位 <span class="arithmatex">\(8+2=10\)</span>，记下 <span class="arithmatex">\(0\)</span> 并向十位进 <span class="arithmatex">\(1\)</span>，重复同样的规则即可得到 <span class="arithmatex">\(2260\)</span>。换成罗马数字 <code>MCDXLVIII + DCCCXII</code>，符号的含义依赖前后位置，原来的逐位进位规则无法直接套用。</p>
+<p>把两个数补齐成 <code>1448</code> 和 <code>0812</code>，可以看清每一列需要从上一列拿到什么：</p>
+<table>
+<thead>
+<tr>
+<th>当前数位</th>
+<th>两个数字与进位</th>
+<th style="text-align: right;">写下</th>
+<th style="text-align: right;">传给高一位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个位</td>
+<td><span class="arithmatex">\(8+2+0=10\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>十位</td>
+<td><span class="arithmatex">\(4+1+1=6\)</span></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>百位</td>
+<td><span class="arithmatex">\(4+8+0=12\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>千位</td>
+<td><span class="arithmatex">\(1+0+1=2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>为什么处理过的列可以直接写定？算完最低的 <span class="arithmatex">\(k\)</span> 列后，已写下的数字恰好等于总和模 <span class="arithmatex">\(10^k\)</span> 的结果。其余各列的贡献都是 <span class="arithmatex">\(10^k\)</span> 的倍数，无法改变这 <span class="arithmatex">\(k\)</span> 位。这样也能顺手分析运行时间：两个数各有至多 <span class="arithmatex">\(d\)</span> 个十进制数位，逐列相加只扫一遍，最坏用 <span class="arithmatex">\(\Theta(d)\)</span> 次数位操作；若最高列还有进位，再写一位即可。</p>
 <p>搜索引擎的索引、网络中的路由、计算机中的缓存和编译都涉及同一个问题：<strong>给定一种输入表示，怎样用有限的步骤求出需要的结果？</strong> 继续问下去，就会关心不同算法在输入扩大之后各需多少时间和空间。</p>
 <h3 id="_3">算法和密码学有什么关系？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>从密码协议看，需要同时考虑两方的计算成本。合法用户应当能高效执行加密、解密和验证等操作。对攻击者，需要在明确的攻击模型下讨论完成指定任务的难度，典型安全证明会把攻击的成功转化成对某个困难问题的求解。这里既用到算法设计，也用到复杂度分析。</p>
+<p>拿模幂 <span class="arithmatex">\(y=3^x\bmod 17\)</span> 做一个小例子。给定 <span class="arithmatex">\(x=13\)</span>，把指数写成 <span class="arithmatex">\(8+4+1\)</span>，连续平方得到 <span class="arithmatex">\(3^2\equiv9\)</span>、<span class="arithmatex">\(3^4\equiv13\)</span>、<span class="arithmatex">\(3^8\equiv16\pmod{17}\)</span>，所以 <span class="arithmatex">\(y\equiv16\cdot13\cdot3\equiv12\pmod{17}\)</span>。反过来，给定 <span class="arithmatex">\(y=12\)</span>，要求一个使 <span class="arithmatex">\(3^x\equiv12\pmod{17}\)</span> 的 <span class="arithmatex">\(x\)</span>，就是离散对数问题。这个小群可以直接枚举，换成实际协议使用的群，就要重新估计正向计算和求逆各自的代价。<a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">第 5 讲的快速幂</a>会说明正向计算为什么只需对数次乘法。</p>
 <h2 id="_4">课程顺序<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1474,7 +1513,7 @@
 <li>给出证明，说明关键性质为什么能覆盖所有合法输入</li>
 <li>选定输入规模和基本操作，写出时间与空间复杂度</li>
 </ol>
-<p>例如看到调度问题里的“先处理短任务”，可以取两个相邻任务，分别算交换前后的完成时间，再把这个局部变化推广到整个调度。这个例子在<a href="../../%E5%BC%95%E8%AE%BA/#单机调度问题sms">引论的单机调度</a>展开。</p>
+<p>例如看到调度问题里的“先处理短任务”，可以取两个相邻任务，分别算交换前后的完成时间，再把这个局部变化推广到整个调度。这个例子在<a href="../../%E5%BC%95%E8%AE%BA/#sms">引论的单机调度</a>展开。</p>
 <h2 id="_6">参考书<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li><em>Algorithms</em>，Sanjoy Dasgupta、Christos Papadimitriou、Umesh Vazirani</li>

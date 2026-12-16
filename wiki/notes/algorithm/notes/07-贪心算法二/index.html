@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://infinitepwn.github.io/cs-knowledge-tree/notes/algorithm/notes/07-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%BA%8C/">
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/notes/07-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%BA%8C/">
       
       
       
@@ -1380,6 +1380,57 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bellmanford" class="md-nav__link">
+    <span class="md-ellipsis">
+      扩展练习：Bellman–Ford
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="扩展练习：Bellman–Ford">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#bellman-ford-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么一轮有时能走多条边
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#n-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么扫 \(N-1\) 轮，再多扫一轮就能判负环
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#poj-3259" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wormholes（POJ 3259）任意田地都可以出发
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#poj-1860" class="md-nav__link">
+    <span class="md-ellipsis">
+      Currency Exchange（POJ 1860）同一轮兑换能多拿多少
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
   <a href="#minimum-spanning-tree" class="md-nav__link">
     <span class="md-ellipsis">
       最小生成树（Minimum Spanning Tree）
@@ -1465,7 +1516,7 @@
 <blockquote>
 <p>来源：<code>算法设计与分析 / notes/07-贪心算法二.md</code></p>
 </blockquote>
-<p><a href="../../">课程索引</a> · <a href="../slides/lecture-07.pdf">Lecture 7 课件</a> · <a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法（一）</a></p>
+<p><a href="../../">课程索引</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf">Lecture 7 课件</a> · <a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法（一）</a></p>
 <h2 id="huffman">Huffman 编码<a class="headerlink" href="#huffman" title="Permanent link">&para;</a></h2>
 <h3 id="_1">为什么需要前缀码<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>给常见字符分配短码，给少见字符分配长码，可以减少整段文本所需的位数。为了让变长码能直接拼接，要求任一字符的码字都不能是另一字符码字的前缀</p>
@@ -1519,13 +1570,20 @@ L=\frac{C(T)}{\sum_i f_i}
 </tbody>
 </table>
 <p>总位数为 <span class="arithmatex">\(37\)</span>，平均码长为 <span class="arithmatex">\(37/20=1.85\)</span> 位。若有 <span class="arithmatex">\(n\)</span> 种字符，使用最小堆构树需要 <span class="arithmatex">\(O(n\log n)\)</span> 时间、<span class="arithmatex">\(O(n)\)</span> 空间。这里的构树复杂度以字符种类数计，写出完整码表和编码文本时还要计算相应的输出长度</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="35" data-slide-crop="0.2749206,0.2155848,0.7200302,0.7006507">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=35" aria-label="六个字符的 Huffman 树，内部节点标有子树总频数">查看课件原图</a>
+<figcaption>六个字符的 Huffman 树，内部节点标有子树总频数</figcaption>
+</figure>
+
+<p>图中弹出并合并的两项依次为 <span class="arithmatex">\((5,9),(12,13),(14,16),(25,30),(45,55)\)</span>，新权重依次为 <span class="arithmatex">\(14,25,30,55,100\)</span>。注意 <span class="arithmatex">\(14\)</span> 放回堆后，下一步先取 <span class="arithmatex">\(12\)</span> 和 <span class="arithmatex">\(13\)</span>。沿树读码时，<span class="arithmatex">\(a\)</span> 一步到叶子，对应 <span class="arithmatex">\(1\)</span>。<span class="arithmatex">\(f\)</span> 连续向左走四步，对应 <span class="arithmatex">\(0000\)</span>。例如读到 <span class="arithmatex">\(10000010001\)</span>，每到叶子就回到根，依次取出 <span class="arithmatex">\(1,0000,010,001\)</span>，得到 <span class="arithmatex">\(a,f,c,d\)</span></p>
+<p>每合并一次，两棵子树的全部叶子都加深一层，本轮增加的总位数等于新节点的权重。因此图中的总位数也能直接算成 <span class="arithmatex">\(14+25+30+55+100=224\)</span>，平均每个字符 <span class="arithmatex">\(2.24\)</span> 位，无需求出全部码字</p>
 <h3 id="_2">为什么能先合并最小的两个<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>对于至少两种字符的实例，可以选一棵每个内部节点都有两个孩子的最优树。只要某个内部节点只有一个孩子，就把这个节点压掉，使子树下的所有码字变短一位</p>
 <p>这样的树里，一个最深叶子的兄弟也一定是同深度的叶子。设这对叶子的深度为 <span class="arithmatex">\(D\)</span>。如果把权重较小的字符 <span class="arithmatex">\(a\)</span> 从深度 <span class="arithmatex">\(h\le D\)</span> 换到较重的字符 <span class="arithmatex">\(x\)</span> 所在的深度 <span class="arithmatex">\(D\)</span>，总成本变化为</p>
 <div class="arithmatex">\[
 (f_a-f_x)(D-h)\le0
 \]</div>
-<p>因此可以把权重最小的两个字符 <span class="arithmatex">\(a,b\)</span> 分别换到这对兄弟叶子的位置，同时保持最优。再把这两个叶子折叠成一个权重为 <span class="arithmatex">\(f_a+f_b\)</span> 的字符 <span class="arithmatex">\(z\)</span>，得到规模小一的编码问题。重新展开 <span class="arithmatex">\(z\)</span> 时，<span class="arithmatex">\(a,b\)</span> 各比 <span class="arithmatex">\(z\)</span> 深一层，成本关系为</p>
+<p>因此可以把权重最小的两个字符 <span class="arithmatex">\(a,b\)</span> 分别换到这对兄弟叶子的位置，同时保持最优。如果其中一个已经在这对位置里，就固定它，只换另一个。再把这两个叶子折叠成一个权重为 <span class="arithmatex">\(f_a+f_b\)</span> 的字符 <span class="arithmatex">\(z\)</span>，得到规模小一的编码问题。重新展开 <span class="arithmatex">\(z\)</span> 时，<span class="arithmatex">\(a,b\)</span> 各比 <span class="arithmatex">\(z\)</span> 深一层，成本关系为</p>
 <div class="arithmatex">\[
 C(T)=C(T')+f_a+f_b
 \]</div>
@@ -1546,10 +1604,11 @@ C(T)=C(T')+f_a+f_b
 \text{若 }d[u]+w(u,v)&lt;d[v],\qquad
 d[v]\leftarrow d[u]+w(u,v),\quad \operatorname{prev}[v]\leftarrow u
 \]</div>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="87" data-slide-crop="0.18,0.29,0.82,0.8">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=87" aria-label="Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱">查看课件原图</a>
-<figcaption>取出顶点 6 后，经 1 → 6 → 2 的长度是 3 + 2 = 5，小于原先直达的 10，所以把顶点 2 的暂定距离降到 5，前驱改成 6</figcaption>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="87" data-slide-crop="0.1798353,0.2903046,0.8199387,0.7998687">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=87" aria-label="Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱">查看课件原图</a></p>
+<figcaption>Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱</figcaption>
 </figure>
+<p>取出顶点 <span class="arithmatex">\(6\)</span> 后，经 <span class="arithmatex">\(1\to6\to2\)</span> 的长度是 <span class="arithmatex">\(3+2=5\)</span>，小于原先直达的 <span class="arithmatex">\(10\)</span>，所以把 <span class="arithmatex">\(d[2]\)</span> 从 <span class="arithmatex">\(10\)</span> 降到 <span class="arithmatex">\(5\)</span>，前驱改成 <span class="arithmatex">\(6\)</span></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>d[s] = 0，其余 d[v] = ∞，prev[v] 为空
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>把所有顶点放入以 d 为键的最小优先队列
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -1601,6 +1660,7 @@ d[v]\leftarrow d[u]+w(u,v),\quad \operatorname{prev}[v]\leftarrow u
 </tbody>
 </table>
 <p>怎么知道表里的距离已经确定？看对应的点有没有出队。取出 <span class="arithmatex">\(b\)</span> 后，<span class="arithmatex">\(a\)</span> 的记录降到 <span class="arithmatex">\(3\)</span>，仍是暂定值。下一行取出 <span class="arithmatex">\(a\)</span> 时，<span class="arithmatex">\(3\)</span> 才确定下来。<span class="arithmatex">\(c\)</span> 也一样，先记下 <span class="arithmatex">\(6\)</span>，后来改成 <span class="arithmatex">\(4\)</span>，直到 <span class="arithmatex">\(c\)</span> 自己出队才确定</p>
+<p>按表回溯到 <span class="arithmatex">\(c\)</span> 的路线，先得到 <span class="arithmatex">\(c\gets a\gets b\gets s\)</span>，再把顺序反过来，路径权重为 <span class="arithmatex">\(1+2+1=4\)</span>。如果用只支持插入和弹出最小值的堆，初始化时只把 <span class="arithmatex">\((0,s)\)</span> 放进堆，其余顶点等第一次被松弛成功再入堆。每次找到更短的路就插入一个新条目，例如把 <span class="arithmatex">\(a\)</span> 的距离从 <span class="arithmatex">\(4\)</span> 更新为 <span class="arithmatex">\(3\)</span> 时，插入 <span class="arithmatex">\((3,a)\)</span>。堆里旧的 <span class="arithmatex">\((4,a)\)</span> 之后也可能弹出，此时它的键已经大于 <span class="arithmatex">\(d[a]=3\)</span>，跳过即可。每次成功松弛至多插入一次，这种实现最多维护 <span class="arithmatex">\(O(E+1)\)</span> 个堆条目，时间上界为 <span class="arithmatex">\(O(V+E\log(E+1))\)</span></p>
 <h3 id="_4">为什么出队时可以确定距离<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>如果去队首的点还有一条更短的路，那么走这条路时，总有一步要从已确定的点走到队列中还没确定的点。看它第一次跨出去的那条边，就能拿这条路和队首的记录比较</p>
 <p>源点 <span class="arithmatex">\(s\)</span> 第一个出队，距离为 <span class="arithmatex">\(0\)</span>。记已确定的顶点集合为 <span class="arithmatex">\(S\)</span>。若队首 <span class="arithmatex">\(u\)</span> 的记录有限，取一条从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(u\)</span> 的最短路，设它第一次离开 <span class="arithmatex">\(S\)</span> 时经过边 <span class="arithmatex">\((x,y)\)</span>。<span class="arithmatex">\(x\)</span> 已经出过队，处理它时试过经这条边到 <span class="arithmatex">\(y\)</span>，所以 <span class="arithmatex">\(d[y]\)</span> 至多是这条最短路走到 <span class="arithmatex">\(y\)</span> 时的长度。这段路也必须是到 <span class="arithmatex">\(y\)</span> 的最短路，否则换前半段就能把通往 <span class="arithmatex">\(u\)</span> 的整条路缩短</p>
@@ -1611,7 +1671,8 @@ d[y]\le d[x]+w(x,y)=\delta(s,y)
 <div class="arithmatex">\[
 \delta(s,u)\le d[u]\le d[y]\le\delta(s,y)\le\delta(s,u)
 \]</div>
-<p>左端不等式来自 <span class="arithmatex">\(d[u]\)</span> 本身是一条真实路径的长度。上下界相等，得到 <span class="arithmatex">\(d[u]=\delta(s,u)\)</span>，归纳继续成立</p>
+<p>只要 <span class="arithmatex">\(d[u]\)</span> 有限，它就是一条真实路径的长度，所以给出左端不等式。上下界相等，得到 <span class="arithmatex">\(d[u]=\delta(s,u)\)</span>，归纳继续成立</p>
+<p>队首的键若已经是 <span class="arithmatex">\(\infty\)</span>，就没有剩余的可达点。如果还有一条从 <span class="arithmatex">\(s\)</span> 到队列中某个点的路径，它第一次离开 <span class="arithmatex">\(S\)</span> 时就经过一条已经被松弛的边，相应端点一定有有限的暂定距离</p>
 <p><strong>非负边权用在最后一步</strong>。若图中有 <span class="arithmatex">\(s\to a(2),s\to b(5),b\to a(-4)\)</span>，算法会先以 <span class="arithmatex">\(2\)</span> 确定 <span class="arithmatex">\(a\)</span>，实际最短距离是 <span class="arithmatex">\(1\)</span></p>
 <table>
 <thead>
@@ -1636,15 +1697,96 @@ d[y]\le d[x]+w(x,y)=\delta(s,y)
 </tbody>
 </table>
 <p>时间上界里的 <span class="arithmatex">\(V,E\)</span> 分别表示顶点数、边数。取最小键至多 <span class="arithmatex">\(V\)</span> 次，有效的降键操作至多 <span class="arithmatex">\(E\)</span> 次（对于无向图，按邻接表计至多 <span class="arithmatex">\(2E\)</span> 次），所以更换优先队列会改变整体复杂度</p>
+<h2 id="bellmanford">扩展练习：Bellman–Ford<a class="headerlink" href="#bellmanford" title="Permanent link">&para;</a></h2>
+<p>沿用刚才的松弛操作。Bellman–Ford 每轮扫描一遍所有有向边，若 <span class="arithmatex">\(u\)</span> 已可达，且 <span class="arithmatex">\(d[u]+w(u,v)&lt;d[v]\)</span>，就把 <span class="arithmatex">\(d[v]\)</span> 改成更小的值。允许负边，某个顶点本轮刚更新的距离，后面还可能继续变小</p>
+<h3 id="bellman-ford-rounds">为什么一轮有时能走多条边<a class="headerlink" href="#bellman-ford-rounds" title="Permanent link">&para;</a></h3>
+<p>设图中只有 <span class="arithmatex">\(S\to A\)</span> 和 <span class="arithmatex">\(A\to B\)</span> 两条边，权重分别为 <span class="arithmatex">\(4\)</span> 和 <span class="arithmatex">\(-2\)</span>。初始 <span class="arithmatex">\(d[S]=0\)</span>，<span class="arithmatex">\(d[A]=d[B]=+\infty\)</span>。下面记录每轮结束后的 <span class="arithmatex">\((d[A],d[B])\)</span></p>
+<table>
+<thead>
+<tr>
+<th>更新方式</th>
+<th>第 1 轮</th>
+<th>第 2 轮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双数组，每轮只读上一轮的距离</td>
+<td><span class="arithmatex">\((4,+\infty)\)</span></td>
+<td><span class="arithmatex">\((4,2)\)</span></td>
+</tr>
+<tr>
+<td>原地，先扫 <span class="arithmatex">\(S\to A\)</span> 再扫 <span class="arithmatex">\(A\to B\)</span></td>
+<td><span class="arithmatex">\((4,2)\)</span></td>
+<td><span class="arithmatex">\((4,2)\)</span></td>
+</tr>
+<tr>
+<td>原地，先扫 <span class="arithmatex">\(A\to B\)</span> 再扫 <span class="arithmatex">\(S\to A\)</span></td>
+<td><span class="arithmatex">\((4,+\infty)\)</span></td>
+<td><span class="arithmatex">\((4,2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>双数组做法在每轮开头把旧距离复制到新数组，每条边用旧的 <span class="arithmatex">\(d[u]\)</span> 计算候选值，和新的 <span class="arithmatex">\(d[v]\)</span> 比较。每个候选只在上一轮的走法末尾追加一条边，因此第 <span class="arithmatex">\(r\)</span> 轮得到的是<strong>至多走 <span class="arithmatex">\(r\)</span> 条边</strong>的最短距离</p>
+<p>原地正序扫描时，<span class="arithmatex">\(S\to A\)</span> 刚把 <span class="arithmatex">\(d[A]\)</span> 改成 <span class="arithmatex">\(4\)</span>，后面的 <span class="arithmatex">\(A\to B\)</span> 就能立即用它算出 <span class="arithmatex">\(4-2=2\)</span>，第一轮已经走过两条边。倒序先看到 <span class="arithmatex">\(A\to B\)</span> 时，<span class="arithmatex">\(A\)</span> 还不可达，要等到下一轮才接得上。原地版每轮至少能得到双数组版这轮能得到的距离，也可能提前找到更短的走法</p>
+<h3 id="n-1">为什么扫 <span class="arithmatex">\(N-1\)</span> 轮，再多扫一轮就能判负环<a class="headerlink" href="#n-1" title="Permanent link">&para;</a></h3>
+<p>设 <span class="arithmatex">\(N\)</span> 为顶点数。若源点可达的范围内没有负环，走法里重复经过的顶点会夹出一个总权重非负的环。删掉这个环，起点、终点照旧，总长度也不会变大。这样可以选一条没有重复顶点的最短路，最多只有 <span class="arithmatex">\(N-1\)</span> 条边，所以完整扫描 <span class="arithmatex">\(N-1\)</span> 轮已经够用。若某轮没有任何更新，可以提前结束。时间为 <span class="arithmatex">\(O(NE)\)</span>，其中 <span class="arithmatex">\(E\)</span> 是有向边数，距离数组占 <span class="arithmatex">\(O(N)\)</span> 空间</p>
+<p>若第 <span class="arithmatex">\(N\)</span> 轮还有严格变小的距离，就存在从起点可达的负环。反过来，考虑一个可达负环，环上的各点已经有有限距离。如果环上的每条边都不能松弛，沿环把 <span class="arithmatex">\(d[v]\le d[u]+w(u,v)\)</span> 相加，距离项全部抵消，会得到环权重 <span class="arithmatex">\(\ge0\)</span>，与负环矛盾。普通单源初始化只给 <span class="arithmatex">\(S\)</span> 赋 <span class="arithmatex">\(0\)</span>，其余为 <span class="arithmatex">\(+\infty\)</span>，扫描时跳过不可达的出发点，因此只能检出从 <span class="arithmatex">\(S\)</span> 能走到的负环</p>
+<h3 id="poj-3259">Wormholes（POJ 3259）任意田地都可以出发<a class="headerlink" href="#poj-3259" title="Permanent link">&para;</a></h3>
+<p>耗时 <span class="arithmatex">\(T\)</span> 的普通道路可以双向走，拆成两条权重都是 <span class="arithmatex">\(T\)</span> 的有向边。让时间倒退 <span class="arithmatex">\(T\)</span> 的虫洞只按给定方向加一条权重为 <span class="arithmatex">\(-T\)</span> 的边。样例里一条环的时间是 <span class="arithmatex">\(2+1-3=0\)</span>，恰好回到出发时刻。另一张图里有 <span class="arithmatex">\(3+4-8=-1\)</span> 的环，才能提前回来</p>
+<p>题目允许从任意田地出发，所以把所有 <span class="arithmatex">\(d[v]\)</span> 初始化为 <span class="arithmatex">\(0\)</span>。这等价于先从一个虚拟源点沿零权边到每块田地，再在原图里扫描，所有连通分量都会被检查。第 <span class="arithmatex">\(N\)</span> 轮仍能严格松弛就输出 YES</p>
+<p>用一张只有 3 个点的图检查建边有没有写对。点 1 单独放着，输入给一条普通道路 <span class="arithmatex">\(2\to3\)</span>，耗时 2，再给一条虫洞 <span class="arithmatex">\(2\to3\)</span>，倒退 3。沿虫洞去、沿普通道路回来，净耗时 <span class="arithmatex">\(-3+2=-1\)</span>。从 1 单独出发，或者漏掉道路的反向边 <span class="arithmatex">\(3\to2\)</span>，都会漏掉这个环</p>
+<p>因此 <span class="arithmatex">\(M\)</span> 条道路和 <span class="arithmatex">\(W\)</span> 条虫洞一共要存 <span class="arithmatex">\(2M+W\)</span> 条边。距离只用一维数组，按题目编号开 <span class="arithmatex">\(N+1\)</span> 个位置。每组数据单独判一次，发现负环就结束<strong>当前组</strong>的扫描，下一组还要继续读</p>
+<h3 id="poj-1860">Currency Exchange（POJ 1860）同一轮兑换能多拿多少<a class="headerlink" href="#poj-1860" title="Permanent link">&para;</a></h3>
+<p>这题指定起始币种 <span class="arithmatex">\(S\)</span> 和初始金额 <span class="arithmatex">\(V\)</span>。记 <span class="arithmatex">\(a[u]\)</span> 为目前能换到的最多金额。若当前金额足够付从 <span class="arithmatex">\(u\)</span> 换到 <span class="arithmatex">\(v\)</span> 的手续费 <span class="arithmatex">\(C_{uv}\)</span>，先在原币种扣手续费，再按汇率 <span class="arithmatex">\(R_{uv}\)</span> 换算。更新条件是金额<strong>严格变大</strong></p>
+<div class="arithmatex">\[
+a[u]\ge C_{uv},\qquad
+(a[u]-C_{uv})R_{uv}&gt;a[v]
+\]</div>
+<p>初始只有 <span class="arithmatex">\(a[S]=V\)</span>，其他币种标记为未到达。样例从币种 <span class="arithmatex">\(1\)</span> 的 <span class="arithmatex">\(20\)</span> 出发，付 <span class="arithmatex">\(1\)</span> 手续费按汇率 <span class="arithmatex">\(1.00\)</span> 换成币种 <span class="arithmatex">\(2\)</span> 的 <span class="arithmatex">\(19\)</span>。币种 <span class="arithmatex">\(2\)</span> 和 <span class="arithmatex">\(3\)</span> 的双向汇率都是 <span class="arithmatex">\(1.10\)</span>，每次手续费都是 <span class="arithmatex">\(1\)</span>，走一圈得到</p>
+<div class="arithmatex">\[
+19\xrightarrow{2\to3}19.80\xrightarrow{3\to2}20.68
+\]</div>
+<p>此时换回币种 <span class="arithmatex">\(1\)</span> 只剩 <span class="arithmatex">\(19.68\)</span>，所以还要多走一圈。从 <span class="arithmatex">\(20.68\)</span> 再走一圈得到 <span class="arithmatex">\(22.7128\)</span>，换回币种 <span class="arithmatex">\(1\)</span> 后还有 <span class="arithmatex">\(21.7128&gt;20\)</span>，才真正赚到了原币种的钱。有手续费时只看汇率乘积还不够，例如从币种 <span class="arithmatex">\(2\)</span> 的 <span class="arithmatex">\(10\)</span> 出发，同一圈只剩 <span class="arithmatex">\(\big((10-1)\cdot1.10-1\big)\cdot1.10=9.79\)</span></p>
+<p>实际判断可以在 <span class="arithmatex">\(a[S]&gt;V\)</span> 时直接结束。也可以按 Bellman–Ford 判环，第 <span class="arithmatex">\(N\)</span> 轮仍有金额增加，说明从 <span class="arithmatex">\(S\)</span> 能到达一个可增值的兑换环。一圈的换算可以合写成 <span class="arithmatex">\(f(x)=Rx-C\)</span>，其中 <span class="arithmatex">\(C\ge0\)</span>。走一圈能获利就有 <span class="arithmatex">\(f(x)&gt;x\)</span>，所以 <span class="arithmatex">\(R&gt;1\)</span>。本金越多就越容易付清各步手续费，每圈的净赚金额也会继续变大。题目中每个兑换点都支持反向兑换，金额积累到足够大时就能沿可行路线换回 <span class="arithmatex">\(S\)</span></p>
+<p>写代码时，可以先检查下面三个位置，尤其是样例一读进去就输出 <code>NO</code> 的时候</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>对着样例查哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二行读入就错位</td>
+<td>本金 <code>20.0</code>、汇率 <code>1.10</code> 和手续费都有小数。定义成 <code>double</code>，用 <code>scanf</code> 的 <code>%lf</code> 读取。用 <code>%d</code> 读 <code>20.0</code> 会把 <code>.0</code> 留给下一次读取</td>
+</tr>
+<tr>
+<td>第一轮所有金额都为 0</td>
+<td>先开 <code>N + 1</code> 个位置并清零，再赋 <code>a[S] = V</code>。第一笔成功的兑换应该让 <code>a[2]</code> 从 0 变成 19</td>
+</tr>
+<tr>
+<td>已经看到币种 2 越换越多，最后仍判为亏损</td>
+<td>回到 1 还要扣一次手续费。第 <span class="arithmatex">\(N-1\)</span> 轮时本金可能还没增加，要继续检查第 <span class="arithmatex">\(N\)</span> 轮是否有任意一种货币严格增值</td>
+</tr>
+</tbody>
+</table>
 <h2 id="minimum-spanning-tree">最小生成树（Minimum Spanning Tree）<a class="headerlink" href="#minimum-spanning-tree" title="Permanent link">&para;</a></h2>
 <p>给定连通无向带权图 <span class="arithmatex">\(G=(V,E)\)</span>，目标是选出连接所有顶点且无环的边集，使边权和最小。生成树恰有 <span class="arithmatex">\(|V|-1\)</span> 条边，任意两顶点间有唯一简单路径。等权边可能产生不同的最小生成树</p>
 <h3 id="cut-property">割性质（Cut Property）<a class="headerlink" href="#cut-property" title="Permanent link">&para;</a></h3>
 <p>把顶点分成非空的两部分 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(V\setminus S\)</span>，连着两侧的边称为跨割边。设当前已经选出的边集 <span class="arithmatex">\(X\)</span> 包含在某棵 MST 中，并且 <span class="arithmatex">\(X\)</span> 没有边跨越这个割。从跨割边中取最轻的一条 <span class="arithmatex">\(e\)</span>，则至少有一棵 MST 包含 <span class="arithmatex">\(X\cup\{e\}\)</span></p>
-<p>证明从一棵包含 <span class="arithmatex">\(X\)</span> 的 MST <span class="arithmatex">\(T\)</span> 出发。若 <span class="arithmatex">\(e\)</span> 已经在 <span class="arithmatex">\(T\)</span> 里，结论直接成立。否则加进 <span class="arithmatex">\(e\)</span>，会和 <span class="arithmatex">\(T\)</span> 中连接 <span class="arithmatex">\(e\)</span> 两端的唯一路径组成环。那条路径也必须跨割，所以环上还有一条跨割边 <span class="arithmatex">\(e'\)</span>。因为 <span class="arithmatex">\(X\)</span> 没有跨割边，有 <span class="arithmatex">\(e'\notin X\)</span>。从环上删掉 <span class="arithmatex">\(e'\)</span>，得到新生成树 <span class="arithmatex">\(T'\)</span>，且</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="125" data-slide-crop="0.1901707,0.0881938,0.8199387,0.5499863">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=125" aria-label="割性质的交换，红色虚线为新边，蓝色为可替换的旧边">查看课件原图</a>
+<figcaption>割性质的交换，红色虚线为新边，蓝色为可替换的旧边</figcaption>
+</figure>
+
+<p>证明从一棵包含 <span class="arithmatex">\(X\)</span> 的 MST <span class="arithmatex">\(T\)</span> 出发。若 <span class="arithmatex">\(e\)</span> 已经在 <span class="arithmatex">\(T\)</span> 里，结论直接成立。否则加进红边 <span class="arithmatex">\(e\)</span>，会和 <span class="arithmatex">\(T\)</span> 中连接 <span class="arithmatex">\(u,v\)</span> 的唯一路径组成环。那条路径从 <span class="arithmatex">\(S\)</span> 出发并在 <span class="arithmatex">\(V\setminus S\)</span> 结束，至少要跨割一次，因此可以在路径上找到图中的蓝边 <span class="arithmatex">\(e'\)</span>。因为 <span class="arithmatex">\(X\)</span> 没有跨割边，有 <span class="arithmatex">\(e'\notin X\)</span>。从环上删掉 <span class="arithmatex">\(e'\)</span>，得到新生成树 <span class="arithmatex">\(T'\)</span>，且</p>
 <div class="arithmatex">\[
 w(T')=w(T)+w(e)-w(e')\le w(T)
 \]</div>
 <p>于是 <span class="arithmatex">\(T'\)</span> 仍然最优，并保留 <span class="arithmatex">\(X\)</span> 和新边 <span class="arithmatex">\(e\)</span>。这里的结论是<strong>存在</strong>一棵 MST 可以接纳所选的边。比如三条边等重的三角形，指定的某一条边可以出现在某棵 MST 中，也可以在另一棵 MST 中省掉</p>
+<p>如果 <span class="arithmatex">\(e\)</span> 是该割<strong>唯一</strong>的最轻边，则每棵 MST 都包含 <span class="arithmatex">\(e\)</span>。任取一棵没有 <span class="arithmatex">\(e\)</span> 的 MST，按上面的方法换边会让总权重严格下降，和最优性矛盾</p>
 <h3 id="kruskal">Kruskal：按边权扫描<a class="headerlink" href="#kruskal" title="Permanent link">&para;</a></h3>
 <ol>
 <li>将所有边按权重升序排列，每个顶点初始化为一个独立连通块</li>
@@ -1660,6 +1802,7 @@ w(T')=w(T)+w(e)-w(e')\le w(T)
 \operatorname{key}[v]=\min_{\substack{u\in S\\(u,v)\in E}} w(u,v)
 \]</div>
 <p>并记录提供这条边的 <span class="arithmatex">\(\operatorname{parent}[v]\)</span>。扩展 <span class="arithmatex">\(u\)</span> 时，只检查新进入集合的 <span class="arithmatex">\(u\)</span> 的邻边，把更轻的单边权写进候选键。邻接表加二叉堆用时 <span class="arithmatex">\(O((V+E)\log V)\)</span>，用邻接矩阵和数组扫描则是 <span class="arithmatex">\(O(V^2)\)</span></p>
+<p>例如图的边按权重递增为 <span class="arithmatex">\(AB(1),BC(2),AC(3),AD(4),CD(5)\)</span>。Kruskal 先选 <span class="arithmatex">\(AB,BC\)</span>，此时 <span class="arithmatex">\(A,C\)</span> 已在同一个连通块，跳过 <span class="arithmatex">\(AC\)</span>，然后选 <span class="arithmatex">\(AD\)</span>。Prim 从 <span class="arithmatex">\(D\)</span> 出发，第一次只比较 <span class="arithmatex">\(DA(4),DC(5)\)</span>，选 <span class="arithmatex">\(DA\)</span>。加入 <span class="arithmatex">\(A\)</span> 后，<span class="arithmatex">\(AB(1)\)</span> 才进入割的候选边，再选 <span class="arithmatex">\(AB,BC\)</span>。两者在这个例子里得到同一棵树，但 Prim 每步选中的边权可以下降，因为扩展顶点后，跨割边也随之改变</p>
 <h3 id="prim-dijkstra">用同一张图区分 Prim 和 Dijkstra<a class="headerlink" href="#prim-dijkstra" title="Permanent link">&para;</a></h3>
 <p>三角形的边权为 <span class="arithmatex">\(w(s,a)=2\)</span>、<span class="arithmatex">\(w(s,b)=3\)</span>、<span class="arithmatex">\(w(a,b)=2\)</span>，从 <span class="arithmatex">\(s\)</span> 开始时两个算法都会先选 <span class="arithmatex">\(a\)</span>。接下来，它们对 <span class="arithmatex">\(b\)</span> 的候选值如下</p>
 <table>
@@ -1684,6 +1827,7 @@ w(T')=w(T)+w(e)-w(e')\le w(T)
 </tbody>
 </table>
 <p>Prim 使整棵树的边权和尽量小，Dijkstra 使从 <span class="arithmatex">\(s\)</span> 到每个点的路径长度尽量小。二者都能用最小优先队列，更新键时读的是不同的量</p>
+<script defer src="../../../../assets/course-figures.js"></script>
 
 
 
@@ -1697,7 +1841,6 @@ w(T')=w(T)+w(e)-w(e')\le w(T)
 
 
                 
-              <script defer src="https://infinitepwn.github.io/wiki/assets/course-figures.js"></script>
               </article>
             </div>
           

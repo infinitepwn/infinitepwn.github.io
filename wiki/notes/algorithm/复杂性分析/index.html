@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://infinitepwn.github.io/cs-knowledge-tree/notes/algorithm/%E5%A4%8D%E6%9D%82%E6%80%A7%E5%88%86%E6%9E%90/">
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/%E5%A4%8D%E6%9D%82%E6%80%A7%E5%88%86%E6%9E%90/">
       
       
       
@@ -1315,7 +1315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#linear-expectation" class="md-nav__link">
     <span class="md-ellipsis">
       顺序查找的期望
     </span>
@@ -1323,6 +1323,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      换一个输入分布，平均次数会怎么变？
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
   
@@ -1356,13 +1365,22 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      插入排序一轮里，比较和移动各算几次？
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       五种渐近记号
     </span>
@@ -1372,7 +1390,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       同一个函数可以有多个上界
     </span>
@@ -1381,7 +1399,16 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#nlog-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么比较排序的下界是 \(n\log n\)？
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       两段程序如何合并估计？
     </span>
@@ -1395,7 +1422,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       试除法为什么是指数时间？
     </span>
@@ -1404,7 +1431,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       常见增长率
     </span>
@@ -1414,7 +1441,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       阶乘如何估计？
     </span>
@@ -1423,7 +1450,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       上取整和下取整
     </span>
@@ -1437,7 +1464,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       从式子读出运行时间
     </span>
@@ -1447,7 +1474,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       同一个量级下，常数也影响实际时间
     </span>
@@ -1461,7 +1488,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       自测
     </span>
@@ -1504,7 +1531,7 @@
 <blockquote>
 <p>来源：<code>算法设计与分析 / 复杂性分析.md</code></p>
 </blockquote>
-<p><a href="slides/lecture-02.pdf">本讲课件</a> · <a href="../%E5%BC%95%E8%AE%BA/">上一讲：引论</a> · <a href="../notes/03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">下一讲：级数求和与递推关系</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf">本讲课件</a> · <a href="../%E5%BC%95%E8%AE%BA/">上一讲：引论</a> · <a href="../notes/03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">下一讲：级数求和与递推关系</a></p>
 <h2 id="_1">问题、实例与输入规模<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p><strong>问题</strong>规定参数、取值范围和解应该满足的要求。<strong>实例</strong>是把所有参数赋成具体值。例如，查找问题接收数组 <span class="arithmatex">\(A\)</span> 和目标 <span class="arithmatex">\(x\)</span>，<span class="arithmatex">\(A=[1,3,7,8],x=7\)</span> 就是一个实例。一个正确的确定性算法接收任意合法实例，经过有限步得到满足要求的输出。</p>
 <p>分析运行时间时，先选定<strong>输入规模</strong>以及要计算的<strong>基本操作</strong>。输入规模反映描述实例所需的信息量，基本操作是该分析所采用的计量单位。</p>
@@ -1570,7 +1597,7 @@
 </table>
 <p><strong>平均复杂度要说明输入分布</strong>。例如，对数组头部元素的查询特别多时，顺序查找的平均比较次数会下降。随机算法还可以固定输入，对算法内部的随机选择取期望。</p>
 <p>这个区别在密码学里尤其明显。密码方案运行时，会按规定的分布生成问题实例。如果困难实例只占极少一部分，而且生成过程很少抽到它们，那么一个最坏情况困难的结论就不足以说明生成出的实例有多难解。需要分析的是具体生成分布及其对应的计算任务。</p>
-<h3 id="_3">顺序查找的期望<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="linear-expectation">顺序查找的期望<a class="headerlink" href="#linear-expectation" title="Permanent link">&para;</a></h3>
 <p>每次拿目标 <span class="arithmatex">\(x\)</span> 和一个数组元素比较，返回第一次匹配的位置。下面用 Python 的零基下标，数学计数中仍按第 <span class="arithmatex">\(1\)</span> 到第 <span class="arithmatex">\(n\)</span> 个位置编号。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
@@ -1587,6 +1614,14 @@ A(n)
 \end{aligned}
 \]</div>
 <p>例如 <span class="arithmatex">\(n=5,p=1/2\)</span> 时，命中部分平均比较 <span class="arithmatex">\(3\)</span> 次，未命中部分固定比较 <span class="arithmatex">\(5\)</span> 次，加权得到 <span class="arithmatex">\(A(5)=4\)</span>。在这组假设下，<span class="arithmatex">\(p\)</span> 即使取 <span class="arithmatex">\(1\)</span>，期望也有 <span class="arithmatex">\((n+1)/2\)</span> 次，仍是线性增长。</p>
+<h3 id="_3">换一个输入分布，平均次数会怎么变？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>比较第 <span class="arithmatex">\(i\)</span> 个元素的条件是前 <span class="arithmatex">\(i-1\)</span> 个元素都没有命中。设 <span class="arithmatex">\(q_j\)</span> 为首次命中第 <span class="arithmatex">\(j\)</span> 个位置的概率，就可以从“第 <span class="arithmatex">\(i\)</span> 次比较会不会发生”来求期望</p>
+<div class="arithmatex">\[
+\operatorname{E}[C]
+=\sum_{i=1}^n\Pr[C\ge i]
+=\sum_{i=1}^n\left(1-\sum_{j=1}^{i-1}q_j\right).
+\]</div>
+<p>前面的式子按每个结果的比较次数加权，这个式子按每次比较的发生概率加权。代入 <span class="arithmatex">\(q_j=p/n\)</span> 会得到同一个结果。若以 <span class="arithmatex">\(1-1/n\)</span> 的概率在第一项命中，以 <span class="arithmatex">\(1/n\)</span> 的概率完全缺失，则期望是 <span class="arithmatex">\((1-1/n)\cdot1+(1/n)\cdot n=2-1/n\)</span>，最坏次数仍为 <span class="arithmatex">\(n\)</span>。只改查询分布，平均比较次数就可以从线性变成常数。</p>
 <h2 id="_4">用伪代码找到要证明的性质<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>伪代码把实现写成可以逐行执行的过程，保留赋值、循环、分支和递归。写清下标从哪里开始、循环何时停止、返回什么，后续就可以逐行计数，或者为循环写不变量。</p>
 <h3 id="_5">欧几里得算法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
@@ -1621,6 +1656,7 @@ A(n)
 </tr>
 </tbody>
 </table>
+<p>若以取模为基本操作，可以从余数的缩小速度估计次数。当前除数为 <span class="arithmatex">\(b\)</span>，余数 <span class="arithmatex">\(r\)</span> 若小于等于 <span class="arithmatex">\(b/2\)</span>，这一步就已经减半。若 <span class="arithmatex">\(r&gt;b/2\)</span>，下一步的商为 <span class="arithmatex">\(1\)</span>，新余数为 <span class="arithmatex">\(b-r&lt;b/2\)</span>。所以每至多两次取模，除数至少减半一次，共需 <span class="arithmatex">\(O(\log b)\)</span> 次取模。</p>
 <h3 id="_6">循环中的两个变量在算什么？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>给定多项式系数 <span class="arithmatex">\(P[0],\ldots,P[n]\)</span>，从低次到高次累加。<code>power</code> 从 <span class="arithmatex">\(1\)</span> 开始，每轮乘一次 <span class="arithmatex">\(x\)</span>，更新后的值是 <span class="arithmatex">\(x^i\)</span>。到第 <span class="arithmatex">\(i\)</span> 轮结束时，<code>value</code> 是 <span class="arithmatex">\(\sum_{j=0}^i P[j]x^j\)</span>。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>power ← 1
@@ -1631,8 +1667,40 @@ A(n)
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>return value
 </code></pre></div>
 <p>例如 <span class="arithmatex">\(P=[2,3,4],x=2\)</span>。初始值为 <span class="arithmatex">\(2\)</span>，两轮分别加 <span class="arithmatex">\(3\cdot2\)</span>、<span class="arithmatex">\(4\cdot4\)</span>，得 <span class="arithmatex">\(24\)</span>。这个版本做 <span class="arithmatex">\(2n\)</span> 次标量乘法和 <span class="arithmatex">\(n\)</span> 次加法。若使用 Horner 法，从最高次项往回做 <span class="arithmatex">\(y\leftarrow yx+P[i]\)</span>，乘法可减为 <span class="arithmatex">\(n\)</span> 次，渐近量级仍为 <span class="arithmatex">\(\Theta(n)\)</span>。</p>
-<p>插入排序的外层不变量是“前缀已经有序”，归并排序合并前需要两个子区间分别有序，相应步骤见<a href="../%E5%BC%95%E8%AE%BA/#算法分析初步排序">引论</a>。</p>
-<h2 id="_7">五种渐近记号<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="_7">插入排序一轮里，比较和移动各算几次？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>插入排序开始处理第三项时，前缀 <span class="arithmatex">\([2,4]\)</span> 已经有序，先把待插入的 <span class="arithmatex">\(1\)</span> 存到 <span class="arithmatex">\(x\)</span>。课件中下标从 <span class="arithmatex">\(1\)</span> 开始。</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf" data-slide-page="28" data-slide-crop="0.0,0.0,0.999774,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=28" aria-label="插入排序将 1 插入有序前缀 2、4 的过程">查看课件原图</a></p>
+<figcaption>插入排序将 1 插入有序前缀 2、4 的过程</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">下标 <span class="arithmatex">\(i\)</span></th>
+<th>循环条件的判断</th>
+<th>数组变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
+<td><span class="arithmatex">\(1&lt;4\)</span></td>
+<td>将 <span class="arithmatex">\(4\)</span> 写到第 <span class="arithmatex">\(3\)</span> 项，得到 <span class="arithmatex">\([2,4,4,5,3]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(1&lt;2\)</span></td>
+<td>将 <span class="arithmatex">\(2\)</span> 写到第 <span class="arithmatex">\(2\)</span> 项，得到 <span class="arithmatex">\([2,2,4,5,3]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
+<td><span class="arithmatex">\(i&gt;0\)</span> 为假，退出循环</td>
+<td>把保存的 <span class="arithmatex">\(1\)</span> 写到第 <span class="arithmatex">\(1\)</span> 项，得到 <span class="arithmatex">\([1,2,4,5,3]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>若统计<strong>元素比较</strong>，这里是 <span class="arithmatex">\(2\)</span> 次。第三次判断只检查下标，短路后没有访问 <span class="arithmatex">\(A[0]\)</span>。若统计<strong>数组写入</strong>，则是两次右移和一次填回，共 <span class="arithmatex">\(3\)</span> 次。等到后面写总比较次数的递推式，就能明确每一轮加的是什么。完整的排序过程见<a href="../%E5%BC%95%E8%AE%BA/#sorting">引论</a>。</p>
+<h2 id="_8">五种渐近记号<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>在有序数组 <span class="arithmatex">\([2,4,6,8,10,12,14]\)</span> 里找 <span class="arithmatex">\(15\)</span>。顺序查找要把 <span class="arithmatex">\(7\)</span> 项都看一遍，二分查找依次看 <span class="arithmatex">\(8,12,14\)</span>，比较 <span class="arithmatex">\(3\)</span> 次就知道目标不在数组里。如果数组有 <span class="arithmatex">\(15\)</span> 项，最坏分别要比较 <span class="arithmatex">\(15\)</span> 次和 <span class="arithmatex">\(4\)</span> 次。顺序查找的最坏次数随项数一起增加，是 <span class="arithmatex">\(O(n)\)</span>。二分每比较一次，就把剩余范围缩到原来的一半以内，项数翻倍时最坏只多一次比较，是 <span class="arithmatex">\(O(\log n)\)</span>。</p>
 <p>下面用 <span class="arithmatex">\(f(n)\)</span> 表示要分析的次数，用 <span class="arithmatex">\(g(n)\)</span> 作参照。当 <span class="arithmatex">\(n\)</span> 充分大时，假设 <span class="arithmatex">\(f(n)\ge0\)</span>、<span class="arithmatex">\(g(n)&gt;0\)</span>，令 <span class="arithmatex">\(r_n=f(n)/g(n)\)</span>。下表的不等式要对每个 <span class="arithmatex">\(n\ge n_0\)</span> 成立，起点 <span class="arithmatex">\(n_0\)</span> 可以随所选的常数而变。</p>
 <table>
@@ -1672,53 +1740,65 @@ A(n)
 </tbody>
 </table>
 <p>例如对 <span class="arithmatex">\(n\ge1\)</span>，有 <span class="arithmatex">\(3n+2\le5n\)</span>。从这里就能写出 <span class="arithmatex">\(3n+2=O(n)\)</span>，常数取 <span class="arithmatex">\(5\)</span>，起点取 <span class="arithmatex">\(1\)</span>。<span class="arithmatex">\(O\)</span> 说明所写的是上界。若要说分析的是哪种输入情况，可以写清楚 <span class="arithmatex">\(W(n)\)</span> 或 <span class="arithmatex">\(A(n)\)</span>，例如顺序查找最坏比较 <span class="arithmatex">\(W(n)=n\)</span> 次，因此 <span class="arithmatex">\(W(n)=\Theta(n)\)</span>。</p>
-<h3 id="_8">同一个函数可以有多个上界<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<h3 id="_9">同一个函数可以有多个上界<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>设 <span class="arithmatex">\(f(n)=32n^2+17n+1\)</span>。当 <span class="arithmatex">\(n\ge1\)</span>，有</p>
 <div class="arithmatex">\[
 32n^2\le f(n)\le(32+17+1)n^2=50n^2.
 \]</div>
 <p>于是 <span class="arithmatex">\(f(n)=\Theta(n^2)\)</span>。它也是 <span class="arithmatex">\(O(n^3)\)</span>，因为 <span class="arithmatex">\(n^2\le n^3\)</span>。比值 <span class="arithmatex">\(f(n)/n^3\to0\)</span>，还可以说它是 <span class="arithmatex">\(o(n^3)\)</span>。</p>
 <p>若 <span class="arithmatex">\(\lim r_n=c\)</span> 且 <span class="arithmatex">\(0&lt;c&lt;\infty\)</span>，取误差 <span class="arithmatex">\(c/2\)</span>，最终有 <span class="arithmatex">\(c/2&lt;r_n&lt;3c/2\)</span>，于是 <span class="arithmatex">\(f=\Theta(g)\)</span>。即使普通极限不存在也可能有紧界，比如 <span class="arithmatex">\(f(n)=(2+(-1)^n)n\)</span> 与 <span class="arithmatex">\(g(n)=n\)</span> 的比值在 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(3\)</span> 间交替。从 <span class="arithmatex">\(1\le f(n)/g(n)\le3\)</span> 直接得到 <span class="arithmatex">\(f=\Theta(g)\)</span>。</p>
-<h3 id="_9">两段程序如何合并估计？<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="nlog-n">为什么比较排序的下界是 <span class="arithmatex">\(n\log n\)</span>？<a class="headerlink" href="#nlog-n" title="Permanent link">&para;</a></h3>
+<p>假设有 <span class="arithmatex">\(n\)</span> 个互不相同的键，算法只通过比较获知它们的顺序。每次比较有两个结果，所以可以把一次执行看成沿着二叉决策树走一条路径。最终必须区分 <span class="arithmatex">\(n!\)</span> 种可能的输入顺序，因为每一种顺序都对应不同的输出下标排列。深度最多为 <span class="arithmatex">\(h\)</span> 的二叉树只有至多 <span class="arithmatex">\(2^h\)</span> 个叶子，于是</p>
+<div class="arithmatex">\[
+2^h\ge n!
+\quad\Longrightarrow\quad
+h\ge\log_2(n!)=\Theta(n\log n).
+\]</div>
+<p>比如 <span class="arithmatex">\(n=4\)</span> 时有 <span class="arithmatex">\(24\)</span> 种顺序，<span class="arithmatex">\(4\)</span> 次比较最多区分 <span class="arithmatex">\(16\)</span> 种，因此最坏情况下至少要做 <span class="arithmatex">\(5\)</span> 次比较。这个结论给出比较模型下所有排序算法的<strong>最坏比较次数下界</strong>。要得到某个具体算法的紧界，还要给出该算法的上界。</p>
+<h3 id="_10">两段程序如何合并估计？<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>顺序执行</strong>时相加。若 <span class="arithmatex">\(f_i=O(g_i)\)</span>，则 <span class="arithmatex">\(f_1+f_2=O(\max\{g_1,g_2\})\)</span>，因为 <span class="arithmatex">\(g_1+g_2\le2\max\{g_1,g_2\}\)</span></li>
 <li><strong>等成本重复</strong>时相乘。若共做 <span class="arithmatex">\(O(g_1)\)</span> 次，每次最多 <span class="arithmatex">\(O(g_2)\)</span>，则总量为 <span class="arithmatex">\(O(g_1g_2)\)</span>。每次成本会变时，先写出求和，比如第 <span class="arithmatex">\(i\)</span> 轮做 <span class="arithmatex">\(i\)</span> 次操作，总量为 <span class="arithmatex">\(\sum_{i=1}^n i=n(n+1)/2\)</span></li>
 <li><strong>界可以传递</strong>。若 <span class="arithmatex">\(f=O(g)\)</span> 且 <span class="arithmatex">\(g=O(h)\)</span>，选取两个阈值中较大的一个就有 <span class="arithmatex">\(f(n)\le c_1g(n)\le c_1c_2h(n)\)</span></li>
 </ul>
 <p>多个参数也可以一起写。例如邻接表上的广度优先搜索用 <span class="arithmatex">\(O(n+m)\)</span> 时间，每个顶点最多入队一次，每条邻接记录最多检查一次。若要证明 <span class="arithmatex">\(f(m,n)=O(g(m,n))\)</span>，常数需要独立于 <span class="arithmatex">\(m,n\)</span>。在没有额外关系时，像 <span class="arithmatex">\(32mn^2+17mn+32n^3\)</span> 这样的式子可以化到 <span class="arithmatex">\(\Theta(mn^2+n^3)\)</span>，两个参数项都保留。</p>
-<h2 id="_10">试除法为什么是指数时间？<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>具体取 <span class="arithmatex">\(m=t,n=t^2\)</span> 时，<span class="arithmatex">\(\frac{f(m,n)}{mn^2}\ge32n/m=32t\)</span>。随着 <span class="arithmatex">\(t\)</span> 增长，任何固定常数最终都会被超过，所以 <span class="arithmatex">\(O(mn^2)\)</span> 没法盖住全部输入。反过来取 <span class="arithmatex">\(m=t^2,n=t\)</span>，就有 <span class="arithmatex">\(\frac{f(m,n)}{n^3}\ge32m/n=32t\)</span>，<span class="arithmatex">\(O(n^3)\)</span> 也不成立。只有题目约束了两个参数的关系，例如 <span class="arithmatex">\(n\le m\)</span>，才可以据此把 <span class="arithmatex">\(n^3\)</span> 并入 <span class="arithmatex">\(mn^2\)</span>。</p>
+<h2 id="_11">试除法为什么是指数时间？<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
 <p>若合数 <span class="arithmatex">\(N=ab\)</span> 且 <span class="arithmatex">\(1&lt;a\le b\)</span>，则 <span class="arithmatex">\(a\le\sqrt N\)</span>。所以试除法检查 <span class="arithmatex">\(2,\ldots,\lfloor\sqrt N\rfloor\)</span>，找到因数时提前退出。</p>
 <p>对固定的整数 <span class="arithmatex">\(N\)</span>，至多做 <span class="arithmatex">\(O(\sqrt N)\)</span> 次试除。有些整数立即被小因子整除，例如奇数 <span class="arithmatex">\(N=9(2k+1)\)</span> 只需要试到 <span class="arithmatex">\(3\)</span>。素数则会走完整个区间。</p>
 <p>令 <span class="arithmatex">\(\lambda=\lfloor\log_2N\rfloor+1\)</span>，于是 <span class="arithmatex">\(2^{\lambda-1}\le N&lt;2^\lambda\)</span>。对同样长的 <span class="arithmatex">\(\lambda\)</span> 位输入，最大试除次数是 <span class="arithmatex">\(\Theta(2^{\lambda/2})\)</span>。上界来自 <span class="arithmatex">\(\sqrt N&lt;2^{\lambda/2}\)</span>，下界可用每个充分大的位长都有素数这一事实，由 Bertrand 公设取 <span class="arithmatex">\(2^{\lambda-1}\)</span> 和 <span class="arithmatex">\(2^\lambda\)</span> 之间的素数。这里计的是<strong>取模次数</strong>。若把大整数取模本身的位操作也计入，时间还要加入每次取模的代价。</p>
-<h2 id="_11">常见增长率<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>例如 <span class="arithmatex">\(61\)</span> 和 <span class="arithmatex">\(63\)</span> 都是 <span class="arithmatex">\(6\)</span> 位数，也都有 <span class="arithmatex">\(\lfloor\sqrt N\rfloor=7\)</span>。<span class="arithmatex">\(61\)</span> 从 <span class="arithmatex">\(2\)</span> 试到 <span class="arithmatex">\(7\)</span>，共试 <span class="arithmatex">\(6\)</span> 次，<span class="arithmatex">\(63\)</span> 试到 <span class="arithmatex">\(3\)</span> 就退出。按位长分组以后，两个输入在同一组，最坏情况取该组里较大的代价。位长从 <span class="arithmatex">\(\lambda\)</span> 翻倍到 <span class="arithmatex">\(2\lambda\)</span> 时，主增长项从 <span class="arithmatex">\(2^{\lambda/2}\)</span> 变成 <span class="arithmatex">\(2^{\lambda}\)</span>，比值随 <span class="arithmatex">\(\lambda\)</span> 增大。</p>
+<h2 id="_12">常见增长率<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p>取常量 <span class="arithmatex">\(\alpha,d,c,k\)</span>，其中 <span class="arithmatex">\(0&lt;\alpha&lt;1&lt;d\)</span>、<span class="arithmatex">\(c&gt;1\)</span>、<span class="arithmatex">\(k&gt;1\)</span>。每一项相对于下一项都是小 <span class="arithmatex">\(o\)</span>。</p>
 <div class="arithmatex">\[
 1,\quad \log\log n,\quad \log n,\quad
 (\log n)^k,\quad n^\alpha,\quad n,\quad
 n\log n,\quad n^d,\quad c^n,\quad n!,\quad n^n
 \]</div>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf" data-slide-page="86" data-slide-crop="0.148,0.103,0.858,0.979">
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf" data-slide-page="86" data-slide-crop="0.1481402,0.1028928,0.857835,0.9787061">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=86" aria-label="输入项数与操作次数关系图，依次画出常数、对数、线性、线性对数、平方、指数和阶乘曲线">查看课件原图</a>
-<figcaption>沿横轴向右看，平方曲线比线性对数曲线上升得更快。输入从 1000 项增至 2000 项时，n² 增为原来的 4 倍，n log₂ n 增为原来的约 2.2 倍</figcaption>
+<figcaption>输入项数与操作次数关系图，依次画出常数、对数、线性、线性对数、平方、指数和阶乘曲线</figcaption>
 </figure>
+
+<p>沿横轴向右看，平方曲线比 <span class="arithmatex">\(n\log n\)</span> 更快上升，例如输入从 <span class="arithmatex">\(1000\)</span> 项增至 <span class="arithmatex">\(2000\)</span> 项时，<span class="arithmatex">\(n^2\)</span> 增到原来的 <span class="arithmatex">\(4\)</span> 倍，<span class="arithmatex">\(n\log_2n\)</span> 增到约 <span class="arithmatex">\(2.2\)</span> 倍。</p>
 <ul>
 <li><strong>对数换底</strong>。<span class="arithmatex">\(\log_a n=\log_b n/\log_b a\)</span>，当底数 <span class="arithmatex">\(a,b\)</span> 是大于 <span class="arithmatex">\(1\)</span> 的常数时，只相差一个常数因子</li>
 <li><strong>正次幂快于对数</strong>。对任意 <span class="arithmatex">\(\alpha&gt;0\)</span>，用洛必达法则有 <span class="arithmatex">\(\lim_{x\to\infty}(\ln x)/x^\alpha=\lim_{x\to\infty}1/(\alpha x^\alpha)=0\)</span></li>
 <li><strong>指数快于固定次幂</strong>。<span class="arithmatex">\(\ln(n^d/c^n)=d\ln n-n\ln c\to-\infty\)</span>，所以 <span class="arithmatex">\(n^d/c^n\to0\)</span></li>
 </ul>
-<h3 id="_12">阶乘如何估计？<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_13">阶乘如何估计？<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>Stirling 公式给出</p>
 <div class="arithmatex">\[
 n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n,\qquad
 \ln(n!)=n\ln n-n+O(\ln n).
 \]</div>
 <p>只想证明 <span class="arithmatex">\(\ln(n!)=\Theta(n\ln n)\)</span> 时，可以按最后一半因子估计。上界是 <span class="arithmatex">\(\ln(n!)\le n\ln n\)</span>，下界是 <span class="arithmatex">\(\ln(n!)\ge\lfloor n/2\rfloor\ln(n/2)\)</span>，量级已经确定。</p>
-<p>回到<a href="../%E5%BC%95%E8%AE%BA/#投资回报问题roi">投资回报问题</a>。例如取 <span class="arithmatex">\(m=n-1=k\)</span>，枚举的方案数为中央二项式系数，</p>
+<p>回到<a href="../%E5%BC%95%E8%AE%BA/#roi">投资回报问题</a>。例如取 <span class="arithmatex">\(m=n-1=k\)</span>，枚举的方案数为中央二项式系数，</p>
 <div class="arithmatex">\[
 \binom{2k}{k}\sim\frac{4^k}{\sqrt{\pi k}}.
 \]</div>
 <p>这说明投入枚数和项目数一起增加时，搜索空间可以呈指数增长。固定项目数 <span class="arithmatex">\(n\)</span> 时，方案数 <span class="arithmatex">\(\binom{m+n-1}{n-1}\)</span> 则是关于 <span class="arithmatex">\(m\)</span> 的 <span class="arithmatex">\(n-1\)</span> 次多项式。</p>
-<h3 id="_13">上取整和下取整<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_14">上取整和下取整<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[
 x-1&lt;\lfloor x\rfloor\le x\le\lceil x\rceil&lt;x+1.
 \]</div>
@@ -1733,7 +1813,7 @@ x-1&lt;\lfloor x\rfloor\le x\le\lceil x\rceil&lt;x+1.
 \]</div>
 <p>以下取整为例，左侧给出满足 <span class="arithmatex">\(qb\le\lfloor n/a\rfloor\)</span> 的最大整数 <span class="arithmatex">\(q\)</span>。因为 <span class="arithmatex">\(qb\)</span> 本来就是整数，该条件等价于 <span class="arithmatex">\(qb\le n/a\)</span>，所以最大值就是右侧。</p>
 <p>课件也用密码学中的舍入来说明离散化。以 <span class="arithmatex">\(q&lt;p\)</span> 为例，<span class="arithmatex">\(\lfloor qx/p\rfloor\)</span> 能把 <span class="arithmatex">\(x\in\{0,\ldots,p-1\}\)</span> 的取值压缩到 <span class="arithmatex">\(q\)</span> 个区间。同一区间可能包含多个原值，对应部分信息的丢失。这个例子只描述舍入操作，具体安全性还取决于方案和模型。</p>
-<h2 id="_14">从式子读出运行时间<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<h2 id="_15">从式子读出运行时间<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1786,15 +1866,16 @@ x-1&lt;\lfloor x\rfloor\le x\le\lceil x\rceil&lt;x+1.
 </tbody>
 </table>
 <p>固定 <span class="arithmatex">\(k=17\)</span> 时，<span class="arithmatex">\(n^{17}\)</span> 仍是多项式，但对一般输入可能很慢。若 <span class="arithmatex">\(k\)</span> 本身也随输入增长，就要把它保留在复杂度里，例如 <span class="arithmatex">\(k=n/2\)</span> 时枚举 <span class="arithmatex">\(\binom nk\)</span> 个集合需要指数时间。</p>
-<h3 id="_15">同一个量级下，常数也影响实际时间<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<h3 id="_16">同一个量级下，常数也影响实际时间<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>对同一个 <span class="arithmatex">\(n\)</span> 次多项式求值，前面的逐次累积幂做 <span class="arithmatex">\(2n\)</span> 次乘法，Horner 法做 <span class="arithmatex">\(n\)</span> 次。两者都是 <span class="arithmatex">\(\Theta(n)\)</span>，但如果乘法是主要代价，少做这 <span class="arithmatex">\(n\)</span> 次就有直接收益。比较具体实现时，除了渐近量级，还可以数关键操作或在实际数据规模上测时间。</p>
-<h2 id="_16">自测<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_17">自测<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <ol>
 <li>若 <span class="arithmatex">\(f(n)\)</span> 在偶数处为 <span class="arithmatex">\(n^2\)</span>，奇数处为 <span class="arithmatex">\(n\)</span>，能用哪些渐近界描述它？</li>
 <li>用 <span class="arithmatex">\(n=8,p=1/4\)</span> 代入顺序查找的式子，比较期望次数与最坏次数</li>
 <li>两个同长度的整数，一个能被 <span class="arithmatex">\(3\)</span> 整除，一个是素数，试除次数为什么可能相差很多？</li>
 <li>把正整数的二进制输入长度从 <span class="arithmatex">\(20\)</span> 位增至 <span class="arithmatex">\(40\)</span> 位，试除次数的最坏量级会乘上多少？</li>
 </ol>
+<p><script defer src="../../../assets/course-figures.js"></script></p>
 
 
 
@@ -1808,7 +1889,6 @@ x-1&lt;\lfloor x\rfloor\le x\le\lceil x\rceil&lt;x+1.
 
 
                 
-              <script defer src="https://infinitepwn.github.io/wiki/assets/course-figures.js"></script>
               </article>
             </div>
           
