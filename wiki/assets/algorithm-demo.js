@@ -1151,6 +1151,126 @@
     algorithms.cable = { title: "二分切绳", fields, styles, build, render };
   })();
 
+  (function registerQueens() {
+    const fields = [{ id: "n", label: "棋盘边长 n", value: "4" }];
+    const styles = `
+.q-display { display: grid; gap: 12px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(9em, 1fr); }
+.q-board { display: grid; grid-template-columns: 1.3em repeat(var(--n), 1fr); inline-size: min(100%, 17rem); margin: auto; }
+.q-board span { display: grid; place-items: center; color: var(--muted); font-size: .8em; }
+.q-board .q-cell { aspect-ratio: 1; background: var(--surface); font-size: 1.2em; }
+.q-board .q-shaded { background: var(--line); }
+.q-board .q-ok { color: var(--accent); background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.q-board .q-blocked { color: var(--danger); }
+.q-board .q-queen { background: var(--accent); color: var(--accent-ink); font-weight: bold; }
+.q-info { display: grid; gap: 6px; font-size: .92em; overflow-wrap: anywhere; }
+.q-info strong { color: var(--accent); }
+.q-info small { font-size: .92em; color: var(--muted); }
+@container algorithm-card (max-width: 480px) {
+  .q-display { grid-template-columns: 1fr; }
+  .q-board { inline-size: min(100%, 14rem); }
+}
+`;
+    const vector = rows => "(" + rows.join(", ") + ")";
+
+    function build(values) {
+      const size = String(values.n ?? "").trim();
+      if (!/^[1-6]$/.test(size)) throw new Error("请输入 1 到 6 之间的整数。");
+      const n = Number(size);
+      const frames = [], path = [], answers = [];
+      const rows = Array.from({ length: n }, (_, i) => i + 1);
+      let nodes = 0;
+      function snapshot(title, detail, allowed, tried = 0, final = false) {
+        frames.push({ n, title, detail, nodes, allowed, tried, final,
+          path: path.slice(), answers: answers.slice() });
+      }
+
+      function visit() {
+        // One node per feasible prefix, including the root. Undoing an edge adds no node.
+        ++nodes;
+        const k = path.length;
+        if (k === n) {
+          answers.push(path.slice());
+          snapshot("找到第 " + answers.length + " 个解", "每一列都有皇后，且没有冲突。记下当前向量，再回去找其他摆法。", []);
+          return;
+        }
+        const allowed = rows.filter(r => path.every((q, i) => q !== r && Math.abs(r - q) !== k - i));
+        const label = "第 " + (k + 1) + " 列";
+        const placed = k ? "第 " + k + " 列放在第 " + path[k - 1] + " 行" : "从空棋盘开始";
+        if (!allowed.length) {
+          snapshot(label + "无处可放", "每一行都和已有皇后同行或同斜线。撤销第 " + k + " 列的选择，换一行试试。", allowed);
+          return;
+        }
+        snapshot(placed, label + " 可以选第 " + allowed.join("、") + " 行。先试行号最小的 " + allowed[0] + "。", allowed);
+        for (const row of allowed) {
+          path.push(row);
+          visit();
+          path.pop();
+          const next = allowed.find(r => r > row);
+          const more = next ? "下一步改试第 " + next + " 行。" :
+            (k ? "这一列的选择已经试完，继续退回上一列。" : "第一列的选择已经全部试完。");
+          snapshot("撤销" + label + "的皇后", "第 " + row + " 行这条分支已搜完。" + more, allowed, row);
+        }
+      }
+      visit();
+      snapshot("搜索结束，共 " + answers.length + " 个解",
+        "空棋盘算根结点，每放下一个合法的皇后记一个新结点，撤销时不重复计数。共访问 " + nodes + " 个结点。", [], 0, true);
+      return frames;
+    }
+
+    function render(stage, f) {
+      function element(tag, cls, text = "") {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = text;
+        return el;
+      }
+      const wrap = element("div", "q-display");
+      const board = element("div", "q-board");
+      board.style.setProperty("--n", f.n);
+      board.setAttribute("role", "img");
+      const shown = f.final && f.answers.length ? f.answers[0] : f.path;
+      board.setAttribute("aria-label", shown.length ? "从左到右的皇后行号 " + shown.join("、") : "空棋盘");
+      for (let r = f.n; r >= 1; r--) {
+        board.append(element("span", "", String(r)));
+        for (let c = 0; c < f.n; c++) {
+          let cls = "q-cell" + ((c + r) % 2 ? " q-shaded" : "");
+          let marker = "";
+          if (shown[c] === r) {
+            cls += " q-queen";
+            marker = "♛";
+          } else if (!f.final && c === shown.length) {
+            if (!f.allowed.includes(r)) {
+              cls += " q-blocked";
+              marker = "×";
+            } else if (r <= f.tried) {
+              marker = "✓";
+            } else {
+              cls += " q-ok";
+              marker = "○";
+            }
+          }
+          board.append(element("span", cls, marker));
+        }
+      }
+      board.append(element("span", ""));
+      for (let c = 1; c <= f.n; c++) board.append(element("span", "", String(c)));
+      const info = element("div", "q-info");
+      info.append(element("strong", "", "已访问 " + f.nodes + " 个结点 · " + f.answers.length + " 个解"));
+      if (f.final) {
+        info.append(element("span", "", f.answers.length ? "棋盘展示第一组解。全部行号向量如下。" : "这个大小的棋盘无解。"));
+        f.answers.forEach(answer => info.append(element("span", "mono", vector(answer))));
+      } else {
+        info.append(element("span", "", "按列读行号 " + (shown.length ? vector(shown) : "（空）")),
+          element("small", "", "○ 可选　× 冲突　✓ 已试"),
+          element("small", "", "从左到右放置，行号从下向上数。"));
+      }
+      wrap.append(board, info);
+      stage.replaceChildren(wrap);
+    }
+
+    algorithms.queens = { title: "四皇后回溯", fields, styles, build, render };
+  })();
+
   const cardStyles = `
 :host {
   display: block;
@@ -1374,6 +1494,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
   const selector = ".algorithm-demo[data-algorithm]";
   const instances = new Map();
   const hints = {
+    queens: "输入 1 到 6 的整数，比较不同大小的棋盘有几种解。",
     quickselect: "用逗号分隔整数，k 从 1 开始。",
     interval: "写成 起点-终点，用逗号分隔任务。",
     lcs: "每个字符串最多 9 个字符，也可以留空。",
@@ -1450,7 +1571,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
       input.autocomplete = "off";
       input.spellcheck = false;
       input.setAttribute("aria-describedby", "format error");
-      if (field.id === "k") input.inputMode = "numeric";
+      if (field.id === "k" || field.id === "n") input.inputMode = "numeric";
       label.append(prompt, input);
       get("fields").append(label);
     }

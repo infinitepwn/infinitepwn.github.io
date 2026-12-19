@@ -1,0 +1,2163 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+        <meta name="description" content="A personal computer science knowledge tree for systems, networking, cryptography, and engineering practice.">
+
+
+
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/notes/11-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%B8%80/">
+
+
+
+
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+
+
+
+        <title>Lecture 11 · 回溯算法（一） - CS Knowledge Tree</title>
+
+
+
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.6f8fc17f.min.css">
+
+
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+
+
+
+      <link rel="stylesheet" href="../../../../assets/stylesheets/extra.css">
+
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+
+  </head>
+
+
+
+
+
+
+
+
+
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#lecture-11" class="md-skip">
+          跳转至
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="CS Knowledge Tree" class="md-header__button md-logo" aria-label="CS Knowledge Tree" data-md-component="logo">
+
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CS Knowledge Tree
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Lecture 11 · 回溯算法（一）
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+        <form class="md-header__option" data-md-component="palette">
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+
+
+</form>
+
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+      <label class="md-header__button md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="md-header__source">
+        <a href="https://github.com/infinitepwn/cs-knowledge-tree" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    infinitepwn/cs-knowledge-tree
+  </div>
+</a>
+      </div>
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+
+
+
+
+  首页
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../../../roadmap/" class="md-tabs__link">
+
+
+
+
+  学习路线
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../knowledge/computer-systems/" class="md-tabs__link">
+
+
+  知识树
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../stacks/systems/" class="md-tabs__link">
+
+
+  技术栈
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../courses/" class="md-tabs__link">
+
+
+  课程仓库
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../" class="md-tabs__link">
+
+
+  课程笔记
+
+        </a>
+      </li>
+
+
+
+
+    </ul>
+  </div>
+</nav>
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CS Knowledge Tree" class="md-nav__button md-logo" aria-label="CS Knowledge Tree" data-md-component="logo">
+
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    CS Knowledge Tree
+  </label>
+
+    <div class="md-nav__source">
+      <a href="https://github.com/infinitepwn/cs-knowledge-tree" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    infinitepwn/cs-knowledge-tree
+  </div>
+</a>
+    </div>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    学习路线
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+
+
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    知识树
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            知识树
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学与安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/programming/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    编程与工程实践
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+
+
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    技术栈
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            技术栈
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    系统方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/security/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    安全方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/backend/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    后端方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/embedded/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    嵌入式方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    课程仓库
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            课程仓库
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    总览
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/computer-networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/operating-system/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    操作系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cryptography/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学引论
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统原理
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/algorithm/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    算法设计与分析
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cryptanalysis/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码分析学
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/machine-learning/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    机器学习
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cybersecurity-lab/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全实验
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/finite-field/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    有限域
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/rag/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    RAG
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    课程笔记
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            课程笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    总览
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../computer-networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../operating-system/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    操作系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cryptography/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学引论
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统原理
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    算法设计与分析
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cryptanalysis/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码分析学
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../machine-learning/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    机器学习
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cybersecurity-lab/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全实验
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../finite-field/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    有限域
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../rag/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    RAG
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      搜索到一半，凭什么敢停？
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      八皇后怎样变成一棵树
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="八皇后怎样变成一棵树">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#4032092-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      40320、92 和 12 分别数了什么
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      四皇后怎样一步步退回来
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#queens-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      四皇后逐步回溯
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      旅行商为什么只有六条路线要试
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#0-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      0-1 背包每一层只做一次取舍
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      走哪条边，何时退回去
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#domino" class="md-nav__link">
+    <span class="md-ellipsis">
+      Domino 性质怎样保证没漏解
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="Domino 性质怎样保证没漏解">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      带负号的反例
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      把判断写进递归
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      两艘船装货，为什么只要搜索第一艘
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="两艘船装货，为什么只要搜索第一艘">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      先把问题变成一次子集选择
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#150-130-152" class="md-nav__link">
+    <span class="md-ellipsis">
+      从 150 退回 130，换来 152
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      不用递归，怎样找到回溯点
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      图着色怎样提前发现无解
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="图着色怎样提前发现无解">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      顺着图找到第一个解
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      对称性和向前检查各省掉什么
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      会议室为什么也可以用颜色表示
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      只走一条路，怎样估计整棵树有多大
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="只走一条路，怎样估计整棵树有多大">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#17-21-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      四皇后的真实值是 17，为什么会估成 21 或 13
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#40" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 40 页的平均数怎样核对
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么长期平均可以信
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+
+
+
+
+    <a href="https://github.com/infinitepwn/cs-knowledge-tree/edit/main/docs/notes/algorithm/notes/11-回溯算法一.md" title="编辑此页" class="md-content__button md-icon">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+
+
+
+
+
+    <a href="https://github.com/infinitepwn/cs-knowledge-tree/raw/main/docs/notes/algorithm/notes/11-回溯算法一.md" title="查看本页的源代码" class="md-content__button md-icon">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+
+
+
+<h1 id="lecture-11">Lecture 11 · 回溯算法（一）<a class="headerlink" href="#lecture-11" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>来源：<code>算法设计与分析 / notes/11-回溯算法一.md</code></p>
+</blockquote>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf">Lecture 11 课件</a></p>
+<p>课件页脚从 1 编到 40，分步演示展开后是 54 页 PDF。下文按页脚编号，点击页码或插图可以直接看对应的课件。</p>
+<h2 id="_1">搜索到一半，凭什么敢停？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=1">课件第 1–3 页</a></p>
+<p>把四个皇后摆上棋盘。如果前两个皇后已经在同一条斜线上，第三、第四个摆到哪里都救不了它们。这时可以拿走第二个皇后，换个位置再试。一次判断就省掉了后面两列的所有尝试。</p>
+<p><a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">上一讲</a>用记忆化省掉的是重复计算。同一道子题再出现，直接取上次的结果。<strong>回溯（backtracking）</strong>则把答案一项一项地填出来，一旦确认当前选择无法产生需要的答案，就撤销选择，退到还有其他选项的位置。跳过整棵子树叫<strong>剪枝</strong>。</p>
+<p>课件把剪枝分成两步学。本讲先问“还能不能得到合法解”，用 Domino 性质证明剪枝安全。<a href="../12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">下一讲</a>再问“即使合法，能不能超过手上已有的答案”，引出分支定界。</p>
+<h2 id="_2">八皇后怎样变成一棵树<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=4">课件第 4–7 页</a></p>
+<p>在 <span class="arithmatex">\(n\times n\)</span> 的棋盘上放 <span class="arithmatex">\(n\)</span> 个皇后，任意两个都不能同行、同列或同斜线。因为恰好有 <span class="arithmatex">\(n\)</span> 列，每列至多一个，所以每列都得放一个。这让我们可以从左到右填写一个向量。</p>
+<div class="arithmatex">\[
+(x_1,x_2,\ldots,x_n),\qquad x_i=\text{第 }i\text{ 列皇后所在的行号}.
+\]</div>
+<p>例如第 4 页的棋盘从下往上数行，从左到右读出 <span class="arithmatex">\((5,3,1,7,2,8,6,4)\)</span>。只看向量也能检查冲突。假设前 <span class="arithmatex">\(i-1\)</span> 列已摆好，想在第 <span class="arithmatex">\(i\)</span> 列放到第 <span class="arithmatex">\(r\)</span> 行，对所有 <span class="arithmatex">\(j&lt;i\)</span> 检查两件事。</p>
+<ul>
+<li><span class="arithmatex">\(r\ne x_j\)</span>。这一行还没人占。</li>
+<li><span class="arithmatex">\(\lvert r-x_j\rvert\ne i-j\)</span>。横向和纵向移动的格数相同，两个位置就在同一条斜线上。</li>
+</ul>
+<p>实现时可以分别记录用过的行号、行号减列号、行号加列号。后两个数各标识一个方向的斜线。试一个位置只需查三个标记，放下就标记，拿走就清掉。若用数组存“行减列”，加上 <span class="arithmatex">\(n-1\)</span> 就能把负下标平移到非负范围。</p>
+<h3 id="4032092-12">40320、92 和 12 分别数了什么<a class="headerlink" href="#4032092-12" title="Permanent link">&para;</a></h3>
+<p>若只规定每列一个皇后，每列都可任选一行，得到 <span class="arithmatex">\(n^n\)</span> 种填法。再规定每行只能用一次，第 <span class="arithmatex">\(i\)</span> 列就至多有 <span class="arithmatex">\(n-i+1\)</span> 行可选。八皇后只需考虑 <span class="arithmatex">\(8!=40320\)</span> 个排列，继续排掉斜线冲突，剩下 <strong>92 个合法摆法</strong>。</p>
+<p>把棋盘旋转或翻转后能重合的摆法归为一类，只剩 <strong>12 个基本解</strong>（fundamental solutions）。有些棋盘旋转后和自身相同，同一类中不同摆法的数量可能少于 8，直接拿 <span class="arithmatex">\(92\)</span> 除以 <span class="arithmatex">\(8\)</span> 就会出错。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">棋盘边长 <span class="arithmatex">\(n\)</span></th>
+<th style="text-align: right;">基本解</th>
+<th style="text-align: right;">全部合法解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">352</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">724</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">2,789,712,466,510,289</td>
+<td style="text-align: right;">22,317,699,616,364,044</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">29,363,495,934,315,694</td>
+<td style="text-align: right;">234,907,967,154,122,528</td>
+</tr>
+</tbody>
+</table>
+<p>对正整数 <span class="arithmatex">\(n\)</span>，只有 <span class="arithmatex">\(n=2,3\)</span> 时无解。判断“有没有解”和数清“总共有多少解”难度差别很大。上表按课件第 5 页摘录，第 6 页提到的完整枚举纪录是 <span class="arithmatex">\(27\times27\)</span>。第 6 页还讨论了求精确解数的公式和解数随 <span class="arithmatex">\(n\)</span> 增大时的增长速度。两者是不同的问题，即使能估计增长速度，也不能直接算出表里每一位数字。</p>
+<p>1848 年 Max Bezzel 提出八皇后问题。1850 年 Nauck 给出解法并把问题推广到 <span class="arithmatex">\(n\)</span> 皇后，高斯也研究过它。后来 Dijkstra 用这个问题展示深度优先回溯怎样节省搜索。下面把棋盘缩到 <span class="arithmatex">\(4\times4\)</span>，可以手算完整过程。</p>
+<h3 id="_3">四皇后怎样一步步退回来<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="7" data-slide-crop="0.132,0.1,0.858,0.546">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=7" aria-label="课件第 7 页。每往下一层多放一个皇后，右侧路径依次选了第 2、4、1、3 行">查看课件原图</a></p>
+<figcaption>课件第 7 页。每往下一层多放一个皇后，右侧路径依次选了第 2、4、1、3 行</figcaption>
+</figure>
+<p>从空棋盘开始，每列都按行号从小到大试。树上一个深度为 <span class="arithmatex">\(k\)</span> 的结点记录了前 <span class="arithmatex">\(k\)</span> 列的位置，这段已经填好的向量叫<strong>前缀</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>已经选了哪些行</th>
+<th>下一列发生了什么</th>
+<th>接下来怎么走</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\((1)\)</span></td>
+<td>第 2 列的第 1 行已占，第 2 行在斜线上</td>
+<td>可选 3、4，先试 3</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1,3)\)</span></td>
+<td>第 3 列只剩行 2、4，都与第 2 列的皇后斜着相邻</td>
+<td>退回第 2 列，把 3 改成 4</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1,4)\)</span></td>
+<td>第 3 列只剩行 2、3，行 3 被行 4 的皇后攻击</td>
+<td>试 2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1,4,2)\)</span></td>
+<td>第 4 列只剩行 3，与第 3 列的皇后冲突</td>
+<td>第 3、2 列都没有别的选择，退回第 1 列</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((2)\)</span></td>
+<td>第 2 列只剩行 4，第 3 列只剩行 1</td>
+<td>走到 <span class="arithmatex">\((2,4,1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((2,4,1)\)</span></td>
+<td>第 4 列的行 3 安全</td>
+<td>得到 <span class="arithmatex">\((2,4,1,3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>若题目要求全部解，记录后还要继续退。把第一个解上下翻转，每个行号 <span class="arithmatex">\(r\)</span> 都换成 <span class="arithmatex">\(5-r\)</span>，就得到另一个解 <span class="arithmatex">\((3,1,4,2)\)</span>。这两个是四皇后的全部解。</p>
+<p>观察 <span class="arithmatex">\((1,3)\)</span> 很有用。已放好的两个皇后互不攻击，下一列却无处可放。<strong>通过眼前的检查，只代表值得再往下试。</strong></p>
+<h3 id="queens-trace">四皇后逐步回溯<a class="headerlink" href="#queens-trace" title="Permanent link">&para;</a></h3>
+<p>先点两次“下一步”，看看 <span class="arithmatex">\((1,3)\)</span> 之后的第 3 列。每一行的叉号都能在前两列找到原因。再走一步，第 2 列的第 3 行变成已试过的选项，下一步只能改放第 4 行。</p>
+<div class="algorithm-demo" data-algorithm="queens" data-n="4" markdown="0">
+<p>逐列试放四个皇后。对照上表，从 (1, 3) 退回 (1)，再试 (1, 4)。</p>
+</div>
+
+<script defer src="../../../../assets/algorithm-demo.js"></script>
+
+<p>把进度条拖到最后，核对两组解和访问过的结点数。再把边长改成 3，观察每一条路在哪里停下。后面课件第 36–40 页会用这棵树解释怎样估计搜索量。</p>
+<h2 id="_4">旅行商为什么只有六条路线要试<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=8">课件第 8–9 页</a></p>
+<p>旅行商问题（TSP）要求把 <span class="arithmatex">\(n\)</span> 个城市各访问一次，最后回到出发地，总路程尽可能短。用排列 <span class="arithmatex">\((k_1,\ldots,k_n)\)</span> 记录顺序，城市 <span class="arithmatex">\(c_i,c_j\)</span> 之间的距离为 <span class="arithmatex">\(d(c_i,c_j)\)</span>。目标是最小化</p>
+<div class="arithmatex">\[
+\sum_{i=1}^{n-1}d(c_{k_i},c_{k_{i+1}})+d(c_{k_n},c_{k_1}).
+\]</div>
+<p>最后一项是回程。课件给出的四城距离是 <span class="arithmatex">\(d_{12}=5\)</span>、<span class="arithmatex">\(d_{13}=9\)</span>、<span class="arithmatex">\(d_{14}=4\)</span>、<span class="arithmatex">\(d_{23}=13\)</span>、<span class="arithmatex">\(d_{24}=2\)</span>、<span class="arithmatex">\(d_{34}=7\)</span>，往返距离相同。</p>
+<p>环路可以从任何城市开始记。固定从 1 出发，剩下 3 个城市有 <span class="arithmatex">\(3!=6\)</span> 种顺序。课件第 9 页的树先分 3 叉，再分 2 叉，末尾只剩一个城市。无向图中反过来走长度也相同，所以六条可以成对算。</p>
+<table>
+<thead>
+<tr>
+<th>从 1 出发再回到 1</th>
+<th>反向走法</th>
+<th style="text-align: right;">总路程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1\to2\to3\to4\to1\)</span></td>
+<td><span class="arithmatex">\(1\to4\to3\to2\to1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(5+13+7+4=29\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\to2\to4\to3\to1\)</span></td>
+<td><span class="arithmatex">\(1\to3\to4\to2\to1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(5+2+7+9=23\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\to3\to2\to4\to1\)</span></td>
+<td><span class="arithmatex">\(1\to4\to2\to3\to1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(9+13+2+4=28\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>红点对应向量 <span class="arithmatex">\((1,2,4,3)\)</span>，路程 <strong>23</strong>。一般地，已访问 <span class="arithmatex">\(i\)</span> 个城市时还有 <span class="arithmatex">\(n-i\)</span> 个可选，固定起点后有 <span class="arithmatex">\((n-1)!\)</span> 个有向顺序。固定起点消除了循环移位带来的重复，正走和反走仍占两个叶子。</p>
+<h2 id="0-1">0-1 背包每一层只做一次取舍<a class="headerlink" href="#0-1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=10">课件第 10–12 页</a></p>
+<p>有 <span class="arithmatex">\(n\)</span> 件物品，物品 <span class="arithmatex">\(i\)</span> 的价值为 <span class="arithmatex">\(v_i\)</span>、重量为 <span class="arithmatex">\(w_i\)</span>。令 <span class="arithmatex">\(x_i=1\)</span> 表示拿，<span class="arithmatex">\(x_i=0\)</span> 表示不拿。要求在 <span class="arithmatex">\(\sum_i w_ix_i\le W\)</span> 下让 <span class="arithmatex">\(\sum_i v_ix_i\)</span> 尽可能大。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="11" data-slide-crop="0.123,0.14,0.874,0.917">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=11" aria-label="课件第 11 页。容量 13 的背包，向左不拿，向右拿。绿色叶子和红色叶子分别表示两套可行方案">查看课件原图</a>
+<figcaption>课件第 11 页。容量 13 的背包，向左不拿，向右拿。绿色叶子和红色叶子分别表示两套可行方案</figcaption>
+</figure>
+
+<p>四件物品的重量是 <span class="arithmatex">\((8,6,4,3)\)</span>，价值是 <span class="arithmatex">\((12,11,9,8)\)</span>。沿着图中的路径走一遍，就能解释两个彩色叶子。</p>
+<ul>
+<li>绿色 <span class="arithmatex">\((0,1,1,1)\)</span> 跳过第 1 件，后三件恰好重 <span class="arithmatex">\(6+4+3=13\)</span>，价值 <span class="arithmatex">\(11+9+8=28\)</span>。</li>
+<li>红色 <span class="arithmatex">\((1,0,1,0)\)</span> 拿第 1、3 件，重 <span class="arithmatex">\(8+4=12\)</span>，价值 <span class="arithmatex">\(12+9=21\)</span>。</li>
+</ul>
+<p>为什么能确定 28 最优？拿第 1 件之后只剩 5 的容量，最多再拿第 3 件，价值上限是 21。跳过第 1 件，后三件全部装得下且价值都为正，最多就是 28。根结点的两种选择都检查到了。</p>
+<p>这里有三个容易混的词。四个位置都填满得到一个<strong>候选解</strong>，不超重才是<strong>可行解</strong>，在所有可行解中价值最高才是<strong>最优解</strong>。例如 <span class="arithmatex">\((1,1,0,0)\)</span> 是候选解，前两件已经重 14，连继续填后两位的必要都没有。</p>
+<p>皇后和旅行商按顺序挑未用的行或城市，形成<strong>排列树</strong>。背包每件都问“拿不拿”，未剪枝时是深度 <span class="arithmatex">\(n\)</span>、有 <span class="arithmatex">\(2^n\)</span> 个叶子的满二叉树。剪枝以后，有的分支会提前结束，不能把所有叶子都当成答案。</p>
+<h2 id="_5">走哪条边，何时退回去<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=13">课件第 13–15 页</a></p>
+<p>同一棵树，换一下访问顺序，会改变先看到哪个解。图中从左到右访问兄弟结点。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="15" data-slide-crop="0.148,0.552,0.804,0.998">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=15" aria-label="课件第 15 页。刚访问完 8 时，黑点已经处理完，灰点还在递归栈里，白点尚未访问">查看课件原图</a>
+<figcaption>课件第 15 页。刚访问完 8 时，黑点已经处理完，灰点还在递归栈里，白点尚未访问</figcaption>
+</figure>
+
+<ul>
+<li><strong>深度优先（DFS）</strong>先沿一条路往下走，走完再退回来。图中的顺序是 <span class="arithmatex">\(1\to2\to3\to5\to8\to9\to6\to7\to4\)</span>。</li>
+<li><strong>广度优先（BFS）</strong>用队列按层访问，顺序是 <span class="arithmatex">\(1\to2\to3\to4\to5\to6\to7\to8\to9\)</span>。</li>
+<li><strong>最佳优先（best-first）</strong>按某个评价标准，先展开当前最有希望的结点。</li>
+</ul>
+<p>图里刚处理完 8。黑色的 2、8 已经搜索完毕，灰色的 1、3、5 还在等待子树搜完，白色的 9、6、7、4 尚未访问。此时再退一步就回到 5，它的下一个孩子是 9。递归调用栈恰好保存着这条返回路径。</p>
+<h2 id="domino">Domino 性质怎样保证没漏解<a class="headerlink" href="#domino" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=16">课件第 16–17 页</a></p>
+<p>用 <span class="arithmatex">\(P(x_1,\ldots,x_k)\)</span> 表示“前 <span class="arithmatex">\(k\)</span> 个选择通过检查”，通过记为 1，失败记为 0。要把一次失败当作剪掉整棵子树的理由，先验证两个条件。</p>
+<ol>
+<li>每个真正的完整解都必须通过 <span class="arithmatex">\(P\)</span>。</li>
+<li>通过检查的前缀，去掉最后一项之后仍然通过。这就是课件中的 <strong>Domino property</strong>。</li>
+</ol>
+<div class="arithmatex">\[
+P(x_1,\ldots,x_k,x_{k+1})=1\ \Longrightarrow\ P(x_1,\ldots,x_k)=1.
+\]</div>
+<p>写成逆否命题，更接近实际代码。</p>
+<div class="arithmatex">\[
+P(x_1,\ldots,x_k)=0\ \Longrightarrow\ P(x_1,\ldots,x_k,x_{k+1})=0.
+\]</div>
+<p>右边对<strong>任意</strong>下一步都成立。反复使用这句话，就能从“当前这一步失败”推出“所有完整后代都失败”。例如两个皇后已经同行，继续放皇后不能改变这两枚的位置。剪枝时最值得问的一句就是，<strong>后面还有没有办法补救这次失败？</strong></p>
+<h3 id="_6">带负号的反例<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=21">课件第 17 页</a></p>
+<p>找出满足下式的整数解。</p>
+<div class="arithmatex">\[
+5x_1+4x_2-x_3\le10,\qquad 1\le x_1,x_2,x_3\le3.
+\]</div>
+<p>照搬背包的检查“部分和大于 10 就退”会丢解。先选 <span class="arithmatex">\((1,2)\)</span>，部分和 <span class="arithmatex">\(5+8=13\)</span> 已经超过 10。可最后一项是减法，选 <span class="arithmatex">\(x_3=3\)</span> 就得到 <span class="arithmatex">\(13-3=10\)</span>。所以 <span class="arithmatex">\((1,2,3)\)</span> 是合法解，它的前缀却没通过检查，Domino 性质失效了。</p>
+<p>课件的办法是先把能减掉的最大值 3 算进去。令 <span class="arithmatex">\(x'_3=3-x_3\)</span>，它表示“离最多能减掉的量还差多少”。代回去得到</p>
+<div class="arithmatex">\[
+5x_1+4x_2-(3-x'_3)\le10
+\quad\Longleftrightarrow\quad
+5x_1+4x_2+x'_3\le13,\qquad 0\le x'_3\le2.
+\]</div>
+<p>现在每一步增加的量都非负。前缀 <span class="arithmatex">\((1,2)\)</span> 恰好达到 13，还能试 <span class="arithmatex">\(x'_3=0\)</span>，还原成 <span class="arithmatex">\(x_3=3\)</span>。若前缀是 <span class="arithmatex">\((2,1)\)</span>，部分和 <span class="arithmatex">\(10+4=14\)</span>，即使后面加 0 也超过 13，这次就能放心剪。</p>
+<p>页末还给出了 2022 级同学的推广。取任意整数 <span class="arithmatex">\(M\ge3\)</span>，令 <span class="arithmatex">\(x'_3=M-x_3\)</span>，新范围是 <span class="arithmatex">\(M-3\le x'_3\le M-1\)</span>，右端改成 <span class="arithmatex">\(10+M\)</span>。所有增量依旧非负。若只按部分和比较，取 <span class="arithmatex">\(M=3\)</span> 最紧，选得更大可能让一些无望的分支多走一步。</p>
+<h2 id="_7">把判断写进递归<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=22">课件第 18–19 页</a></p>
+<p>先定向量中每个位置的原始取值范围 <span class="arithmatex">\(X_k\)</span>。前 <span class="arithmatex">\(k-1\)</span> 项定下来之后，用检查条件算出第 <span class="arithmatex">\(k\)</span> 项还能试的集合</p>
+<div class="arithmatex">\[
+A_k=\{a\in X_k\mid P(x_1,\ldots,x_{k-1},a)=1\}.
+\]</div>
+<p>例如四皇后的 <span class="arithmatex">\(X_2=\{1,2,3,4\}\)</span>，若第一列放在行 1，<span class="arithmatex">\(A_2=\{3,4\}\)</span>。确认剪枝满足 Domino 性质后，再决定搜索顺序和怎样保存路径。第 19 页用深度优先，最后一层直接枚举 <span class="arithmatex">\(A_n\)</span> 中的值。下面把最后一层也写成普通循环，填完才输出，便于看清每次撤销。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Explore(k):
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    if k == n + 1:
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        if 满足全部约束:
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            输出 x 的副本
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        return
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    A = 根据 x[1..k-1] 算出当前层可用的值
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    for a in A:
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        x[k] = a
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        标记 a 占用的资源
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        Explore(k + 1)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        撤销这次标记
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>Explore(1)
+</code></pre></div>
+<p>集合为空时，循环一次也不会执行，自然回到上一层。若 <span class="arithmatex">\(P\)</span> 只是必要条件，到了末层还得检查完整约束。如果要最优解，就在末层比较目标值，保留目前最好的方案。</p>
+<p>课件特别提醒传值和传引用的区别。每层各自保存 <span class="arithmatex">\(A\)</span>，就不会因为深一层删掉了某个选项，退回来时上一层也丢了这个选项。行号和斜线标记若共用同一份数组，递归回来必须撤销。保存答案时也要复制向量，否则后面的尝试会改掉已经记录的解。</p>
+<h2 id="_8">两艘船装货，为什么只要搜索第一艘<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=24">课件第 20–23 页</a></p>
+<p>有 <span class="arithmatex">\(n\)</span> 个不能拆开的集装箱，重量分别是 <span class="arithmatex">\(w_i\)</span>，两艘船的载重上限为 <span class="arithmatex">\(W_1,W_2\)</span>。所有箱子总重 <span class="arithmatex">\(W=\sum_iw_i\)</span>。已知 <span class="arithmatex">\(W\le W_1+W_2\)</span>，能否把每个箱子都运走？如果能，还要给出分配方案。</p>
+<p>总容量够用仍可能失败。比如两艘船各能装 5，箱子重 4、4、2。两个 4 只能分开放，剩下的两个空位各只有 1，谁也装不下重 2 的箱子。</p>
+<h3 id="_9">先把问题变成一次子集选择<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>令 <span class="arithmatex">\(x_i=1\)</span> 表示箱子 <span class="arithmatex">\(i\)</span> 上第一艘船，<span class="arithmatex">\(x_i=0\)</span> 表示留给第二艘。只要第一艘船的实际载重 <span class="arithmatex">\(C\)</span> 落在以下区间，分配就成功了。</p>
+<div class="arithmatex">\[
+W-W_2\le C\le W_1.
+\]</div>
+<p>右边保证船 1 没超重，左边等价于 <span class="arithmatex">\(W-C\le W_2\)</span>，保证剩下的都能上船 2。课件在所有 <span class="arithmatex">\(C\le W_1\)</span> 的子集中找最大的载重 <span class="arithmatex">\(W_1^*\)</span>。</p>
+<ul>
+<li>若 <span class="arithmatex">\(W-W_1^*\le W_2\)</span>，直接把剩下的箱子放上船 2。</li>
+<li>若 <span class="arithmatex">\(W-W_1^*&gt;W_2\)</span>，其他选法的 <span class="arithmatex">\(C\)</span> 只会更小或相等，留给船 2 的重量只会更多或相等。此时再怎么换箱子都无解。</li>
+</ul>
+<p>这个证明也给出了提前停止条件。只要找到一个 <span class="arithmatex">\(C\ge W-W_2\)</span> 且不超载的方案，就能回答能否装下。若还要报告第一艘船的最大载重，则要继续证明没有更大的可行值。</p>
+<h3 id="150-130-152">从 150 退回 130，换来 152<a class="headerlink" href="#150-130-152" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=32">课件第 23 页</a></p>
+<p>课件给出 <span class="arithmatex">\(W_1=152\)</span>、<span class="arithmatex">\(W_2=130\)</span>，七个箱子依次重 <span class="arithmatex">\((90,80,40,30,20,12,10)\)</span>。总重 <span class="arithmatex">\(282=152+130\)</span>，两艘船都必须恰好装满。图里 <strong>1 表示装上船 1，0 表示留给船 2</strong>。本图先试 1，和前面背包图的左右标法相反。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="32" data-slide-crop="0.047,0.084,0.789,0.994">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=32" aria-label="课件第 23 页。橙色数字是超载尝试，蓝色 150 是第一个完整选择，红线把重 20 的箱子换成 12 和 10">查看课件原图</a>
+<figcaption>课件第 23 页。橙色数字是超载尝试，蓝色 150 是第一个完整选择，红线把重 20 的箱子换成 12 和 10</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">当前载重</th>
+<th>试哪个箱子</th>
+<th>决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>1 号，重 90</td>
+<td>装，变成 90</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td>2 号，重 80</td>
+<td><span class="arithmatex">\(90+80=170\)</span> 超载，跳过</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td>3 号，重 40</td>
+<td>装，变成 130</td>
+</tr>
+<tr>
+<td style="text-align: right;">130</td>
+<td>4 号，重 30</td>
+<td><span class="arithmatex">\(130+30=160\)</span> 超载，跳过</td>
+</tr>
+<tr>
+<td style="text-align: right;">130</td>
+<td>5 号，重 20</td>
+<td>装，变成 150</td>
+</tr>
+<tr>
+<td style="text-align: right;">150</td>
+<td>6、7 号分别尝试</td>
+<td>加 12 得 162，加 10 得 160，都跳过</td>
+</tr>
+</tbody>
+</table>
+<p>第一次走到底，船 1 装了 150，船 2 要装 <span class="arithmatex">\(282-150=132\)</span>，超出 2。<strong>回溯到哪里？</strong> 最后两位已经是 0，往前找到最近的 1，也就是第 5 个箱子。把它改成 0，船 1 的载重从 150 退到 130。原先装不下的 6、7 号现在都能装了。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+(1,0,1,0,1,0,0)&amp;\longrightarrow(1,0,1,0,0,1,1),\\
+\text{船 1}\quad 90+40+12+10&amp;=152,\\
+\text{船 2}\quad 80+30+20&amp;=130.
+\end{aligned}
+\]</div>
+<p>这也说明为什么“能装就装”只能用来决定先试哪边。若走到底就结束，会误以为没有分配方案。</p>
+<h3 id="_10">不用递归，怎样找到回溯点<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=29">课件第 22 页</a></p>
+<p>用一个数组 <span class="arithmatex">\(x\)</span> 记录当前路径。每层先试装入，放不下就记 0。走到底之后，从右往左找最近的 1，把它改成 0，再从下一位开始尝试。这样每次退回去，都能找到一条还没检查的分支。</p>
+<blockquote>
+<p><strong>课件下标勘误</strong>　按第 22 页第 3、4 行，填完第 <span class="arithmatex">\(n\)</span> 位后 <span class="arithmatex">\(i=n+1\)</span>。若第 7 行直接查看 <span class="arithmatex">\(x[i]\)</span> 就会越界。原条件 <span class="arithmatex">\(i&gt;1\)</span> 也无法退到第 8 行检查的 <span class="arithmatex">\(i=0\)</span>。下面先把指针移到 <span class="arithmatex">\(n\)</span>，再允许它越过第 1 项退到 0。</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>C = 0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>best = 0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>plan = 全 0 向量
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>i = 1
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>while true:
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    while i &lt;= n:
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        x[i] = 0
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        if C + w[i] &lt;= W1:
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>            x[i] = 1
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>            C = C + w[i]
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        i = i + 1
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    if C &gt; best:
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        best = C
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        plan = x 的副本
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    i = n
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    while i &gt;= 1 and x[i] == 0:
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        i = i - 1
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    if i == 0:
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        return best, plan
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    x[i] = 0
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    C = C - w[i]
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    i = i + 1
+</code></pre></div>
+<p>按课件口径，二叉树至多有 <span class="arithmatex">\(2^{n+1}-1\)</span> 个结点。每条边向下和退回各走一次，用加减法维护 <span class="arithmatex">\(C\)</span>，搜索本身耗时 <span class="arithmatex">\(O(2^n)\)</span>，路径占 <span class="arithmatex">\(O(n)\)</span> 空间。若每次刷新纪录都复制整条路径，另有每次 <span class="arithmatex">\(O(n)\)</span> 的复制开销。也可以先只求最大重量，再按这个目标重走一次，找到匹配的路径时只复制一次。</p>
+<h2 id="_11">图着色怎样提前发现无解<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=33">课件第 24–28 页</a></p>
+<p>给无向图 <span class="arithmatex">\(G=(V,E)\)</span> 的每个顶点选一种颜色，共有 <span class="arithmatex">\(m\)</span> 种可用颜色。相邻顶点必须异色。题目要求输出<strong>所有</strong>合法方案，没有方案时输出 <code>no</code>。</p>
+<p>把顶点按 <span class="arithmatex">\(1,\ldots,n\)</span> 排好，<span class="arithmatex">\(x_i\in\{1,\ldots,m\}\)</span> 表示顶点 <span class="arithmatex">\(i\)</span> 的颜色。每层最多有 <span class="arithmatex">\(m\)</span> 条分支。已经着色的两个相邻顶点一旦同色，以后给其他顶点涂什么颜色都无法消除这次冲突，符合 Domino 性质。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="40" data-slide-crop="0.153,0.126,0.852,0.795">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=40" aria-label="课件第 28 页。左图是 7 个顶点的着色，右图每一层代表一个顶点，虚线表示尝试后被排除的选择">查看课件原图</a>
+<figcaption>课件第 28 页。左图是 7 个顶点的着色，右图每一层代表一个顶点，虚线表示尝试后被排除的选择</figcaption>
+</figure>
+
+<h3 id="_12">顺着图找到第一个解<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>把红、蓝、绿编号为 1、2、3。外圈是 <span class="arithmatex">\(1,2,3,4,5,6,1\)</span>，<strong>中心顶点 7 只连着 1、2、3、6</strong>。轮到顶点 <span class="arithmatex">\(k\)</span> 时，从全部颜色里删掉已经着色的邻居用过的颜色。</p>
+<div class="arithmatex">\[
+A_k=\{1,\ldots,m\}\setminus\{x_j\mid j&lt;k,\ (j,k)\in E\}.
+\]</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">顶点</th>
+<th>已经上色的邻居</th>
+<th>还可以选</th>
+<th>先试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>无</td>
+<td>红、蓝、绿</td>
+<td>红</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>1 红</td>
+<td>蓝、绿</td>
+<td>蓝</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>2 蓝</td>
+<td>红、绿</td>
+<td>红</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>3 红</td>
+<td>蓝、绿</td>
+<td>蓝</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>4 蓝</td>
+<td>红、绿</td>
+<td>红</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>1 红、5 红</td>
+<td>蓝、绿</td>
+<td>蓝</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>1 红、2 蓝、3 红、6 蓝</td>
+<td>绿</td>
+<td>绿</td>
+</tr>
+</tbody>
+</table>
+<p>得到课件中的第一个解 <span class="arithmatex">\((1,2,1,2,1,2,3)\)</span>。若接着枚举，先把顶点 6 从蓝改为绿。这时 7 的邻居中已有红、蓝、绿三色，<span class="arithmatex">\(A_7\)</span> 为空，只好继续退。这个例子也说明，邻居有四个并不妨碍用三种颜色，关键在于邻居总共用掉几种不同的颜色。</p>
+<h3 id="_13">对称性和向前检查各省掉什么<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=42">课件第 29 页</a></p>
+<p><strong>对称性。</strong> 颜色只是名字。顶点 1 可用三色，顶点 2 与它相邻，可以用另两色。任意一套方案都可以通过重命名颜色，变成“1 红、2 蓝”。因此固定这两步，只需搜索原来六种开头中的一种。若题目把颜色名称不同的方案分开计数，就要把找到的每个代表按 <span class="arithmatex">\(3!=6\)</span> 种方式换色输出。</p>
+<p><strong>向前检查。</strong> 试着把 1、2、3 分别涂成红、蓝、绿。这三个点之间没有同色的相邻点，眼前是合法的。可它们都连着 7，所以 7 必定无色可用。现在就能退回第 3 层，省掉给 4、5、6 试色的工作。检查更多未来顶点也有代价，只有省下的搜索量值得时才划算。</p>
+<p><strong>最坏情况。</strong> 深度 <span class="arithmatex">\(n\)</span> 的完整 <span class="arithmatex">\(m\)</span> 叉树有 <span class="arithmatex">\(m^n\)</span> 个叶子。对 <span class="arithmatex">\(m\ge2\)</span>，结点总数 <span class="arithmatex">\(1+m+\cdots+m^n=O(m^n)\)</span>。每试一个颜色，扫描至多 <span class="arithmatex">\(n\)</span> 个已着色顶点检查冲突，得到课件的 <span class="arithmatex">\(O(nm^n)\)</span> 时间上界。按深度优先只保存当前颜色向量和每层下一个要试的颜色，除输入图和输出外占 <span class="arithmatex">\(O(n)\)</span> 空间。若每层都另存完整颜色集合，则最多要 <span class="arithmatex">\(O(nm)\)</span>。</p>
+<h3 id="_14">会议室为什么也可以用颜色表示<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=44">课件第 30 页</a></p>
+<p>每场会议画成一个顶点，两场会议的时间重叠就连一条边。每个房间对应一种颜色，相邻点异色就保证时间冲突的会议分开。把全部会议安排好，用到的颜色越少，房间就越少。</p>
+<p>例如会议甲从 9 点开到 10 点，乙从 9 点半开到 10 点半，丙从 10 点开到 11 点。若结束时房间可立即复用，甲和丙可以同房，乙必须单独用一间。图上只有甲乙、乙丙两条边，两种颜色足够。这里要安排<strong>全部会议</strong>，和只用一个房间、尽量多选几场会议的区间调度目标不同。</p>
+<h2 id="_15">只走一条路，怎样估计整棵树有多大<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=45">课件第 31–35 页</a></p>
+<p>想知道剪枝到底省下多少工作，最直接的办法是数一遍搜索树。但若为了估算就先把全树走一遍，几乎已经把题做完了。第 32 页给出一种蒙特卡洛（Monte Carlo）估算方法。虽然该页标题提到叶子，公式中连根和中间各层都加进去了，估计的是<strong>剪枝后整棵树的结点总数</strong>。</p>
+<ol>
+<li>从根出发，数当前结点有几个合法孩子。只从这些孩子中<strong>等概率</strong>抽一个继续走。</li>
+<li>直到不能再扩展，记下沿途各步的分支数 <span class="arithmatex">\(b_1,b_2,\ldots,b_h\)</span>。</li>
+<li>假设同一层的其他结点也有这么多孩子，把每层的估计数量相加。独立重复 <span class="arithmatex">\(t\)</span> 次，取平均。</li>
+</ol>
+<div class="arithmatex">\[
+\widehat N=1+b_1+b_1b_2+\cdots+\prod_{i=1}^h b_i.
+\]</div>
+<p>最前面的 1 是根。比如上一层估计有 2 个结点，抽到的这个结点有 3 个合法孩子，就估计下一层有 <span class="arithmatex">\(2\times3=6\)</span> 个结点。第 34 页的 <span class="arithmatex">\(r_{\mathrm{prev}}\)</span> 和 <span class="arithmatex">\(r_{\mathrm{current}}\)</span> 记录的就是这两个数，<span class="arithmatex">\(\ell\)</span> 累计到目前为止的估计总数。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Estimate(n):
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    x = 空前缀
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    level = 1
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    total = 1
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    for k = 1 .. n:
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        A = 当前前缀下第 k 项的合法选择
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        if A 为空:
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            break
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        level = level * size(A)
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        total = total + level
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        在 A 中等概率选一项，追加到 x
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    return total
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>MonteCarlo(n, t):
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    sum = 0
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    repeat t times:
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        sum = sum + Estimate(n)
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    return sum / t
+</code></pre></div>
+<p>一次只走一条路径，最多走 <span class="arithmatex">\(n\)</span> 步，但每一步还要找出全部合法孩子。以皇后为例，用行和两种斜线标记，每层检查 <span class="arithmatex">\(n\)</span> 行，一次估算最多花 <span class="arithmatex">\(O(n^2)\)</span> 时间。重复 <span class="arithmatex">\(t\)</span> 次是 <span class="arithmatex">\(O(tn^2)\)</span>，每次可以复用 <span class="arithmatex">\(O(n)\)</span> 的存储空间。</p>
+<h3 id="17-21-13">四皇后的真实值是 17，为什么会估成 21 或 13<a class="headerlink" href="#17-21-13" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=50">课件第 36–39 页</a></p>
+<p>先数真实的树。第 0 层是空棋盘，第 1 层有 4 个选项。第一列放在行 1 或 4 时，第二列各有 2 个选项，放在行 2 或 3 时各有 1 个，共 <span class="arithmatex">\(2+1+1+2=6\)</span>。再往下只剩 4 个合法的三列前缀，最后有 2 个完整解。所以总数为 <span class="arithmatex">\(1+4+6+4+2=17\)</span>。</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="51" data-slide-crop="0.102,0.124,0.927,0.894">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=51" aria-label="课件第 37 页。左边红线抽到路径 (1,4,2)，右边按它的分支数推算出 21 个结点">查看课件原图</a></p>
+<figcaption>课件第 37 页。左边红线抽到路径 (1,4,2)，右边按它的分支数推算出 21 个结点</figcaption>
+</figure>
+<p>图中抽到 <span class="arithmatex">\((1,4,2)\)</span>。第一列有 4 种放法，选中了行 1。此时第二列有 2 种放法，估算时把其他三种开头也都当成有 2 种，于是这一层估成 8，比真实的 6 多。选中行 4 后第三列只有 1 个选择，再下一列无处可放，估算就在这里停下。</p>
+<table>
+<thead>
+<tr>
+<th>课件中的路径</th>
+<th>依次观察到的分支数</th>
+<th>估计的各层结点数之和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=51">第 37 页</a> <span class="arithmatex">\((1,4,2)\)</span></td>
+<td><span class="arithmatex">\(4,2,1\)</span></td>
+<td><span class="arithmatex">\(1+4+8+8=21\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=52">第 38 页</a> <span class="arithmatex">\((2,4,1,3)\)</span></td>
+<td><span class="arithmatex">\(4,1,1,1\)</span></td>
+<td><span class="arithmatex">\(1+4+4+4+4=17\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=53">第 39 页</a> <span class="arithmatex">\((1,3)\)</span></td>
+<td><span class="arithmatex">\(4,2\)</span></td>
+<td><span class="arithmatex">\(1+4+8=13\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>第二条路径碰巧得到 17，可它把第 2 层少算了 2 个，把第 4 层多算了 2 个。单次估计即使总数正确，也未必还原了每一层的真实情况。</p>
+<h3 id="40">第 40 页的平均数怎样核对<a class="headerlink" href="#40" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=54">课件第 40 页</a></p>
+<p>先算随机抽取时三种结果的真实概率。第一列选中间两行之一的概率是 <span class="arithmatex">\(2/4\)</span>，此后一路都只有一种走法，必得 17。选外侧两行之一的概率也是 <span class="arithmatex">\(2/4\)</span>，随后在两个孩子中各以 <span class="arithmatex">\(1/2\)</span> 的概率选择，分别得到 13 或 21。对称的路径一起计算，就有</p>
+<div class="arithmatex">\[
+\Pr(\widehat N=13)=\tfrac14,\qquad
+\Pr(\widehat N=17)=\tfrac12,\qquad
+\Pr(\widehat N=21)=\tfrac14.
+\]</div>
+<p>所以<strong>理论期望</strong>为</p>
+<div class="arithmatex">\[
+\mathbb E[\widehat N]=\frac{13+2\times17+21}{4}=17.
+\]</div>
+<blockquote>
+<p><strong>课件算术勘误</strong>　第 40 页列出的 case 编号与前面三页的估计值没有一一对应。按第 37–39 页的顺序，若三种情况实际抽到了 1、1、2 次，那么这四次的<strong>样本均值</strong>是 <span class="arithmatex">\((21\times1+17\times1+13\times2)/4=16\)</span>。课件把这个算式写成了 17。理论期望确实是 17，但任意四次抽样未必刚好平均到 17。</p>
+</blockquote>
+<h3 id="_16">为什么长期平均可以信<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>任选树上一个结点 <span class="arithmatex">\(v\)</span>。假设从根到它要经过的分支数是 <span class="arithmatex">\(b_1,\ldots,b_k\)</span>，每次都等概率选一个孩子，所以一次抽样恰好经过它的概率为</p>
+<div class="arithmatex">\[
+p_v=\frac{1}{b_1b_2\cdots b_k}.
+\]</div>
+<p>经过它时，公式会在这一层加上 <span class="arithmatex">\(b_1\cdots b_k=1/p_v\)</span>。没经过它时，它贡献 0。于是它平均贡献 <span class="arithmatex">\(p_v\times(1/p_v)=1\)</span>。根也总是贡献 1。把每个结点的期望贡献相加，正好是真实结点数。</p>
+<p>这解释了为什么树长得不对称也能用这个估计。单次结果可能偏得很远，尤其是某条很少抽到的路径下藏着很大的子树时。独立重复并取平均可以降低抽样误差，次数增多后样本均值会趋近真实总数。</p>
+<p>回头看本讲的三个数字就能区分三件事。四皇后有 <strong>2 个完整解</strong>，剪枝后的树有 <strong>17 个结点</strong>，一次随机估算却可能得到 <strong>13 或 21</strong>。写题时先想清楚自己在数哪一个。</p>
+<p><a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">上一讲 · 动态规划（三）</a> · <a href="../12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">下一讲 · 回溯算法（二）</a></p>
+<script defer src="../../../../assets/course-figures.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+
+      </main>
+
+        <footer class="md-footer">
+
+
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+        <div class="md-social">
+
+
+
+
+
+
+
+
+    <a href="https://github.com/infinitepwn" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.action.edit", "content.action.view", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+
+
+      <script src="../../../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+
+        <script src="../../../../assets/javascripts/mathjax.js"></script>
+
+        <script src="../../../../assets/javascripts/mathjax/tex-svg.js"></script>
+
+
+  </body>
+</html>

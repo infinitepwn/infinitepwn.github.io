@@ -1363,7 +1363,7 @@
 
 
 <h1 id="_1">算法设计与分析<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/index.html">课程主页</a> · <a href="../">笔记总览</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/index.html">课程主页</a> · <a href="../">笔记总览</a> · <a href="%E8%AF%BE%E7%A8%8B%E5%B0%8F%E7%BB%93%E4%B8%8E%E8%80%83%E8%AF%95%E8%AF%B4%E6%98%8E/#exam">考试题型与范围</a></p>
 <h2 id="_2">按课件顺序阅读<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>各节标注课件右下角的页码。点击页码或插图，可打开原版 PDF 对应的那一页。课件中的分步演示会占用多个 PDF 页面，所以两种页码有时不同。</p>
 <table>
@@ -1430,6 +1430,31 @@
 <td><a href="10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">动态规划（三）</a></td>
 <td>投资回报、完全与 0-1 背包、最长公共子序列、编辑距离</td>
 </tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td><a href="11-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%B8%80/">回溯算法（一）</a></td>
+<td>四皇后、装载、图着色、剪枝条件与搜索树规模估计</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td><a href="12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">回溯算法（二）</a></td>
+<td>分支定界、背包上界、最大团与旅行商下界</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td><a href="13-%E8%AE%A1%E7%AE%97%E5%A4%8D%E6%9D%82%E6%80%A7%E7%90%86%E8%AE%BA%E5%88%9D%E6%AD%A5/">计算复杂性理论初步</a></td>
+<td>图灵机、P 与 NP、多项式时间归约与 NP 完全性</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td><a href="14-%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/">随机算法</a></td>
+<td>期望、全域散列、随机快排、素性检测、恒等测试</td>
+</tr>
+<tr>
+<td style="text-align: center;">小结</td>
+<td><a href="%E8%AF%BE%E7%A8%8B%E5%B0%8F%E7%BB%93%E4%B8%8E%E8%80%83%E8%AF%95%E8%AF%B4%E6%98%8E/">课程小结与考试说明</a></td>
+<td>课程回顾、题型与分值、算法设计题的四项要求和追踪解示例</td>
+</tr>
 </tbody>
 </table>
 <h2 id="poj">补充练习 · POJ<a class="headerlink" href="#poj" title="Permanent link">&para;</a></h2>
@@ -1449,6 +1474,7 @@
 <li><strong><a href="04-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%B8%80/#quickselect">快速选择</a></strong>　把目标从第 5 小改成第 4 小，看第二轮能否直接结束。</li>
 <li><strong><a href="06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/#interval">区间调度</a></strong>　把 4–7 改成 3–7，看它还能不能接在 1–4 后面。</li>
 <li><strong><a href="10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/#lcs-trace">最长公共子序列</a></strong>　将两个串改为 ABC 和 AC，观察回溯时哪个字符被跳过。</li>
+<li><strong><a href="11-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%B8%80/#queens-trace">四皇后回溯</a></strong>　先试 3 阶棋盘，再换成 4 阶。走到哪一列时需要退回去？</li>
 </ul>
 <h2 id="_4">自测<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>从 S 到 A 的边长为 4，从 A 到 B 的边长为 −2。第一轮先看 A 到 B，再看 S 到 A。能算出 S 到 B 的距离吗？把两条边的扫描顺序反过来再试一次。写下两轮的结果，再核对<a href="07-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%BA%8C/#bellman-ford-rounds">第 7 讲的两轮对照表</a>。</p>

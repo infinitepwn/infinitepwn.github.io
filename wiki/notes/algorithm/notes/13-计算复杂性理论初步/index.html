@@ -1,0 +1,2171 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+        <meta name="description" content="A personal computer science knowledge tree for systems, networking, cryptography, and engineering practice.">
+
+
+
+        <link rel="canonical" href="https://infinitepwn.github.io/wiki/notes/algorithm/notes/13-%E8%AE%A1%E7%AE%97%E5%A4%8D%E6%9D%82%E6%80%A7%E7%90%86%E8%AE%BA%E5%88%9D%E6%AD%A5/">
+
+
+
+
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+
+
+
+        <title>Lecture 13 · 计算复杂性理论初步 - CS Knowledge Tree</title>
+
+
+
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.6f8fc17f.min.css">
+
+
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+
+
+
+      <link rel="stylesheet" href="../../../../assets/stylesheets/extra.css">
+
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+
+  </head>
+
+
+
+
+
+
+
+
+
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#lecture-13" class="md-skip">
+          跳转至
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="CS Knowledge Tree" class="md-header__button md-logo" aria-label="CS Knowledge Tree" data-md-component="logo">
+
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CS Knowledge Tree
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Lecture 13 · 计算复杂性理论初步
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+        <form class="md-header__option" data-md-component="palette">
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+
+
+
+
+
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+
+
+</form>
+
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+      <label class="md-header__button md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="md-header__source">
+        <a href="https://github.com/infinitepwn/cs-knowledge-tree" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    infinitepwn/cs-knowledge-tree
+  </div>
+</a>
+      </div>
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+
+
+
+
+  首页
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../../../roadmap/" class="md-tabs__link">
+
+
+
+
+  学习路线
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../knowledge/computer-systems/" class="md-tabs__link">
+
+
+  知识树
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../stacks/systems/" class="md-tabs__link">
+
+
+  技术栈
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../../courses/" class="md-tabs__link">
+
+
+  课程仓库
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../../" class="md-tabs__link">
+
+
+  课程笔记
+
+        </a>
+      </li>
+
+
+
+
+    </ul>
+  </div>
+</nav>
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="CS Knowledge Tree" class="md-nav__button md-logo" aria-label="CS Knowledge Tree" data-md-component="logo">
+
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    CS Knowledge Tree
+  </label>
+
+    <div class="md-nav__source">
+      <a href="https://github.com/infinitepwn/cs-knowledge-tree" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    infinitepwn/cs-knowledge-tree
+  </div>
+</a>
+    </div>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    首页
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    学习路线
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+
+
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    知识树
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            知识树
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学与安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../knowledge/programming/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    编程与工程实践
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+
+
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    技术栈
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            技术栈
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    系统方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/security/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    安全方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/backend/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    后端方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../stacks/embedded/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    嵌入式方向
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+
+
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    课程仓库
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            课程仓库
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    总览
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/computer-networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/operating-system/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    操作系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cryptography/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学引论
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统原理
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/algorithm/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    算法设计与分析
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cryptanalysis/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码分析学
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/machine-learning/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    机器学习
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/cybersecurity-lab/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全实验
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/finite-field/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    有限域
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../../courses/rag/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    RAG
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+
+
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+
+
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+
+
+  <span class="md-ellipsis">
+    课程笔记
+  </span>
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            课程笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    总览
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../computer-networking/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机网络
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../operating-system/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    操作系统
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cryptography/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码学引论
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../computer-systems/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    计算机系统原理
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    算法设计与分析
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cryptanalysis/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    密码分析学
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../machine-learning/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    机器学习
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cybersecurity/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../cybersecurity-lab/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    网络安全实验
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../finite-field/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    有限域
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../../rag/" class="md-nav__link">
+
+
+  <span class="md-ellipsis">
+    RAG
+  </span>
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      把一道题写成“是或否”
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      图灵机怎样走一步
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="图灵机怎样走一步">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      从图读懂七元组和运行时间
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      同一个局面允许有两种下一步呢
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#p-np" class="md-nav__link">
+    <span class="md-ellipsis">
+      P 与 NP 分别要求谁做什么
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="P 与 NP 分别要求谁做什么">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#np" class="md-nav__link">
+    <span class="md-ellipsis">
+      NP 的第二种定义更方便做题
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      课件里的三组验证例子
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="课件里的三组验证例子">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      素数和合数
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#3-sat" class="md-nav__link">
+    <span class="md-ellipsis">
+      3-SAT 中的一份答案能证明什么
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      哈密顿路径
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      能验证就一定能求解吗
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      归约往哪边写
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="归约往哪边写">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      补一个图上的例子
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#np-np" class="md-nav__link">
+    <span class="md-ellipsis">
+      NP 困难和 NP 完全差在哪一步
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#conp" class="md-nav__link">
+    <span class="md-ellipsis">
+      coNP 关心怎样证明“没有”
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="coNP 关心怎样证明“没有”">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      两条常考的推论
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      随机选一条路和存在一条路
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#bpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      BPP 为什么要独立运行再投票
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="BPP 为什么要独立运行再投票">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      要投多少票
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#pp" class="md-nav__link">
+    <span class="md-ellipsis">
+      PP 只看是否过半
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      单边错误、零错误和随机算法的范围
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      时间花得多，空间也一定大吗
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      只肯回答“是或否”，怎样找出具体的解
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="只肯回答“是或否”，怎样找出具体的解">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      给问题加一个上界
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么找第一个“是”后还要减一
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      换一个问题，先看输入和输出
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      最坏情况和平均情况分别对谁取值
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      相关笔记
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+
+
+
+
+    <a href="https://github.com/infinitepwn/cs-knowledge-tree/edit/main/docs/notes/algorithm/notes/13-计算复杂性理论初步.md" title="编辑此页" class="md-content__button md-icon">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+
+
+
+
+
+    <a href="https://github.com/infinitepwn/cs-knowledge-tree/raw/main/docs/notes/algorithm/notes/13-计算复杂性理论初步.md" title="查看本页的源代码" class="md-content__button md-icon">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+
+
+
+<h1 id="lecture-13">Lecture 13 · 计算复杂性理论初步<a class="headerlink" href="#lecture-13" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>来源：<code>算法设计与分析 / notes/13-计算复杂性理论初步.md</code></p>
+</blockquote>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf">Lecture 13 课件</a></p>
+<p><a href="../12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">上一讲</a>用回溯在图上找解。一条路线递过来，检查它有没有漏掉哪个顶点很快。只给一张图，要自己找到这样的路线，可能得试很多条。<strong>能很快检查一份答案，能否保证也能很快解出这道题？</strong> 这一讲从这个差别讲起。</p>
+<p>课件页脚从 1 编到 72，逐步显示的内容展开后共 173 页。下文按页脚编号，点击页码或图片可跳到对应的 PDF 页面。</p>
+<h2 id="_1">把一道题写成“是或否”<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=4">课件第 3–4 页 · Decision Problem</a></p>
+<p>给你一个整数，问它是不是素数。这叫<strong>判定问题</strong>，也叫决定问题。每次输入只需要回答“是”或“否”。课件用三个符号把这样的题写成了集合。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>在素数问题里</th>
+<th>一般含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X\)</span></td>
+<td>所有自然数的编码</td>
+<td>允许输入的所有字符串</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x\)</span></td>
+<td>比如整数 <span class="arithmatex">\(13\)</span> 的二进制编码 <span class="arithmatex">\(1101\)</span></td>
+<td>这一次拿到的输入，叫一个实例</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(L\)</span></td>
+<td><span class="arithmatex">\(2,3,5,7,11,13,\ldots\)</span> 的编码组成的集合</td>
+<td>所有答案为“是”的实例，叫语言</td>
+</tr>
+</tbody>
+</table>
+<p>判定 <span class="arithmatex">\(L\)</span> 就是判断 <span class="arithmatex">\(x\in L\)</span> 是否成立。换成图问题，<span class="arithmatex">\(X\)</span> 可以是所有合法的图编码，<span class="arithmatex">\(L\)</span> 可以是其中存在哈密顿路径的那些图。</p>
+<p>要讨论“快速”，先确定输入有多长。正整数 <span class="arithmatex">\(N\)</span> 写成二进制占 <span class="arithmatex">\(n=\lfloor\log_2 N\rfloor+1\)</span> 位。数到 <span class="arithmatex">\(N\)</span> 看着只用了 <span class="arithmatex">\(N\)</span> 步，可当 <span class="arithmatex">\(N=2^n-1\)</span> 时，这已经是关于<strong>输入长度</strong> <span class="arithmatex">\(n\)</span> 的指数步数。还得约定什么算一步，于是课件接下来引入图灵机。</p>
+<h2 id="_2">图灵机怎样走一步<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=8">课件第 6–9 页 · Turing Machine</a></p>
+<p>1936 年，Alan Turing 在关于可计算数与判定问题的论文里提出了这个计算模型。可以把它想成一个按规则在纸上演算的人。他能记住的内部状态有限，草稿纸可以一直往下用，每次只能读写笔尖对着的那一格。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="14" data-slide-crop="0.06,0.088,0.86,0.95">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=14" aria-label="课件第 8 页。读写头对着第一个 a，写入 b 后左移，控制状态由 q1 变为 q2">查看课件原图</a>
+<figcaption>课件第 8 页。读写头对着第一个 a，写入 b 后左移，控制状态由 q1 变为 q2</figcaption>
+</figure>
+
+<p>从上往下看图。纸带上原来是 <span class="arithmatex">\(b\,b\,a\,a\,1\,0\)</span>。读写头正对着第三格的 <span class="arithmatex">\(a\)</span>，机器在状态 <span class="arithmatex">\(q_1\)</span>。箭头上的 <span class="arithmatex">\(a:b/L\)</span> 表示读到 <span class="arithmatex">\(a\)</span>，在<strong>原位置</strong>写下 <span class="arithmatex">\(b\)</span>，向左挪一格。现在纸带变成 <span class="arithmatex">\(b\,b\,b\,a\,1\,0\)</span>，读写头停在第二格，状态变为 <span class="arithmatex">\(q_2\)</span>。写入的格子和下一步要读的格子就这样分开了。</p>
+<h3 id="_3">从图读懂七元组和运行时间<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=19">课件第 10–12 页 · Formal Definition</a></p>
+<p>把机器写成 <span class="arithmatex">\(M=(Q,\Sigma,\Gamma,\delta,q_0,q_{\rm acc},q_{\rm rej})\)</span>，七项恰好回答四个问题。</p>
+<ul>
+<li>机器可能处于哪些状态？<span class="arithmatex">\(Q\)</span> 是有限状态集。</li>
+<li>可以读写什么？输入字母表是 <span class="arithmatex">\(\Sigma\)</span>。纸带能用的符号更多，工作字母表 <span class="arithmatex">\(\Gamma\)</span> 包含 <span class="arithmatex">\(\Sigma\)</span> 和空白符 <span class="arithmatex">\(\bot\)</span>。</li>
+<li>从哪里开始，何时结束？从 <span class="arithmatex">\(q_0\)</span> 开始，进入 <span class="arithmatex">\(q_{\rm acc}\)</span> 接受，进入 <span class="arithmatex">\(q_{\rm rej}\)</span> 拒绝。</li>
+<li>还没结束时下一步做什么？转移函数 <span class="arithmatex">\(\delta\)</span> 由当前状态和所读符号，确定下一状态、写入符号和移动方向。刚才那一步就是 <span class="arithmatex">\(\delta(q_1,a)=(q_2,b,L)\)</span>。</li>
+</ul>
+<p>若机器对每个输入都会停机，记它在输入 <span class="arithmatex">\(x\)</span> 上走的步数为 <span class="arithmatex">\(T_M(x)\)</span>。长度相同的输入也可能需要不同的时间。课件取其中最慢的一次，得到最坏情况运行时间</p>
+<div class="arithmatex">\[
+t_M(n)=\max_{|x|=n}T_M(x).
+\]</div>
+<p>若存在固定常数 <span class="arithmatex">\(k\)</span> 使 <span class="arithmatex">\(t_M(n)=O(n^k)\)</span>，就称它在多项式时间内运行。第 12 页的<strong>扩展丘奇–图灵论题</strong>把经典计算中的高效算法与确定性图灵机上的多项式时间联系起来。这是一种关于计算模型的假设。实际运行时，次数和常数仍然会影响算法是否好用。</p>
+<h3 id="_4">同一个局面允许有两种下一步呢<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=26">课件第 13–15 页 · Non-deterministic TM 与 Universal TM</a></p>
+<p>确定性图灵机（DTM）每一步只有一个后继。非确定性图灵机（NDTM）可以有多个后继，课件把选择简化成每次二选一。把所有选择画出来，就得到一棵计算树。</p>
+<ul>
+<li><strong>接受条件</strong>是至少有一条分支接受。若所有分支都停机并拒绝，就拒绝。</li>
+<li><strong>多项式时间要求</strong>约束每条分支的长度。深度为 <span class="arithmatex">\(t\)</span> 的二叉树最多有 <span class="arithmatex">\(2^t\)</span> 个叶子，树高很小也可能有很多分支。</li>
+<li>确定性机器可以用广度优先搜索逐层模拟这些分支。两种机器能识别的语言相同，但这种模拟可能付出指数级时间。非确定性是一种理论模型。</li>
+</ul>
+<p>机器的状态和规则只有有限条，所以可以把机器本身写成有限的二进制串 <span class="arithmatex">\(\langle M\rangle\)</span>。不同编码可以描述同一台机器，也可以约定把不符合格式的串解释成一台总是拒绝的机器。</p>
+<p><strong>通用图灵机</strong> <span class="arithmatex">\(U\)</span> 把程序和数据都当成输入，读入 <span class="arithmatex">\(\langle M\rangle\)</span> 与 <span class="arithmatex">\(x\)</span>，模拟 <span class="arithmatex">\(M\)</span> 在 <span class="arithmatex">\(x\)</span> 上的运行。课件拿计算器应用打比方。应用程序给出了运算规则，输入的两个数是数据，通用机器可以按这份程序算出乘积。</p>
+<h2 id="p-np">P 与 NP 分别要求谁做什么<a class="headerlink" href="#p-np" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=41">课件第 18–21 页 · P、NP 与验证器</a></p>
+<p>一台机器<strong>判定</strong>语言 <span class="arithmatex">\(L\)</span>，必须对所有输入都停机，并且恰好在 <span class="arithmatex">\(x\in L\)</span> 时接受。假如它遇到“是”能找到答案，遇到“否”就永远跑下去，这还不能叫判定。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>机器</th>
+<th>对长度 <span class="arithmatex">\(n\)</span> 的输入有什么保证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\mathrm P\)</span></td>
+<td>确定性图灵机</td>
+<td>多项式时间内直接判定</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\mathrm{NP}\)</span></td>
+<td>非确定性图灵机</td>
+<td>每条分支在多项式时间内结束，至少一条接受就判“是”</td>
+</tr>
+</tbody>
+</table>
+<p>课件把这两个定义写作</p>
+<div class="arithmatex">\[
+\mathrm P=\bigcup_{k\ge1}\mathrm{TIME}(n^k),\qquad
+\mathrm{NP}=\bigcup_{k\ge1}\mathrm{NTIME}(n^k).
+\]</div>
+<p>并集允许不同问题的时间上界用不同的固定次数。判断二进制数是不是偶数，只需查看最后一位，走到末尾也只用线性时间。素数判定有确定性多项式时间的 AKS 算法。这两道题都属于 <span class="arithmatex">\(\mathrm P\)</span>。<strong>NP 的 N 代表 non-deterministic（非确定性）</strong>，属于 NP 的题也可能有多项式时间算法。</p>
+<h3 id="np">NP 的第二种定义更方便做题<a class="headerlink" href="#np" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=52">课件第 21 页 · Modern Definition</a></p>
+<p>想象有人给你一份候选答案 <span class="arithmatex">\(w\)</span>。你只管拿原题 <span class="arithmatex">\(x\)</span> 和这份答案去核对。设核对程序 <span class="arithmatex">\(V\)</span> 是确定性的，运行时间有多项式上界。若存在一个多项式 <span class="arithmatex">\(p\)</span>，使得</p>
+<div class="arithmatex">\[
+x\in L \iff \exists w,\quad |w|\le p(|x|)\ \land\ V(x,w)=1,
+\]</div>
+<p>就有 <span class="arithmatex">\(L\in\mathrm{NP}\)</span>。这里的 <span class="arithmatex">\(w\)</span> 叫<strong>证书</strong>或<strong>见证</strong>，<span class="arithmatex">\(V\)</span> 叫<strong>验证器</strong>。做证明时要检查正反两面。</p>
+<ul>
+<li>原题答案为“是”，至少有一份足够短的证书能通过核对。</li>
+<li>原题答案为“否”，任何允许长度内的证书都不能蒙混过关。只看一份错误答案，无法确定题目无解。</li>
+</ul>
+<p>这与计算树的定义恰好吻合。把一条接受分支上每次选左或选右的决定记成一串比特，就有了一份短证书。验证器按它重走一遍即可。反过来，非确定性机器可以逐位猜一份证书，再运行验证器。只要存在合格的证书，就有一条分支接受。</p>
+<h2 id="_5">课件里的三组验证例子<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="_6">素数和合数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=56">课件第 22 页 · Composites</a></p>
+<p>把输入范围限定为不小于 2 的整数，素数和合数正好互补。运行素数判定算法后，把“是”与“否”对调，就能判断是不是合数。两者都属于 <span class="arithmatex">\(\mathrm P\)</span>，当然也属于 <span class="arithmatex">\(\mathrm{NP}\)</span>。若题目允许输入 <span class="arithmatex">\(0\)</span>、<span class="arithmatex">\(1\)</span>，要先把这两个既非素数也非合数的例外处理掉。</p>
+<h3 id="3-sat">3-SAT 中的一份答案能证明什么<a class="headerlink" href="#3-sat" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=58">课件第 23 页 · SAT and 3-SAT</a></p>
+<p>课件用合取范式（CNF）讲布尔可满足性。一个变量或它的否定叫<strong>文字</strong>。括号里用“或”连接若干文字，叫一个<strong>子句</strong>。括号之间用“且”连接。每个子句至少有一个文字为真，整个公式才为真。3-SAT 限定每个子句恰有三个文字。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="58" data-slide-crop="0.04,0.248,0.85,0.74">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=58" aria-label="课件第 23 页。含四个变量和三个子句的公式，以及一份满足赋值 1100">查看课件原图</a>
+<figcaption>课件第 23 页。含四个变量和三个子句的公式，以及一份满足赋值 1100</figcaption>
+</figure>
+
+<p>给定 <span class="arithmatex">\(w=(x_1,x_2,x_3,x_4)=(1,1,0,0)\)</span>，上横线表示取反。逐句代入就能看出这份证书为什么有效。</p>
+<table>
+<thead>
+<tr>
+<th>子句</th>
+<th>代入后</th>
+<th>哪一项使它为真</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\neg x_1\lor x_2\lor x_3\)</span></td>
+<td><span class="arithmatex">\(0\lor1\lor0\)</span></td>
+<td><span class="arithmatex">\(x_2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x_1\lor\neg x_2\lor x_3\)</span></td>
+<td><span class="arithmatex">\(1\lor0\lor0\)</span></td>
+<td><span class="arithmatex">\(x_1\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\neg x_1\lor x_2\lor x_4\)</span></td>
+<td><span class="arithmatex">\(0\lor1\lor0\)</span></td>
+<td><span class="arithmatex">\(x_2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>如果把第一位改成 <span class="arithmatex">\(0\)</span>，得到 <span class="arithmatex">\(0100\)</span>，第二个子句就变成 <span class="arithmatex">\(0\lor0\lor0\)</span>。这只说明 <span class="arithmatex">\(0100\)</span> 不行，刚才的 <span class="arithmatex">\(1100\)</span> 依旧有效。</p>
+<p>若有 <span class="arithmatex">\(n\)</span> 个变量、<span class="arithmatex">\(m\)</span> 个三文字子句，证书只占 <span class="arithmatex">\(n\)</span> 位。在能按编号直接查变量值的模型下，检查所有子句只需查看至多 <span class="arithmatex">\(3m\)</span> 个文字。自己穷举则有 <span class="arithmatex">\(2^n\)</span> 份候选赋值可试。</p>
+<h3 id="_7">哈密顿路径<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=59">课件第 24 页 · Hamilton Path</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="59" data-slide-crop="0.04,0.114,0.96,0.924">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=59" aria-label="课件第 24 页。无向图中的红边给出遍历全部顶点的路线，虚线是没有选用的边">查看课件原图</a>
+<figcaption>课件第 24 页。无向图中的红边给出遍历全部顶点的路线，虚线是没有选用的边</figcaption>
+</figure>
+
+<p>题目问有没有一条简单路径，把每个顶点都访问恰好一次。图中的红边甚至围成了一个环，去掉其中任意一条红边，沿剩下的红边走，就能得到一条哈密顿路径。</p>
+<p>证书可以写成顶点序列 <span class="arithmatex">\((v_1,\ldots,v_k)\)</span>。先检查 <span class="arithmatex">\(k=|V|\)</span>，再用标记数组检查每个顶点合法且没有重复，最后逐对检查 <span class="arithmatex">\((v_i,v_{i+1})\in E\)</span>。<strong>只核对顶点没有漏掉还不够</strong>，列表里相邻的两个点可能根本没有边。若改问哈密顿<strong>回路</strong>，还要多验一条 <span class="arithmatex">\((v_k,v_1)\)</span>。</p>
+<h2 id="_8">能验证就一定能求解吗<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=62">课件第 25–31 页 · P vs. NP</a></p>
+<p>先看确定的部分。若 <span class="arithmatex">\(L\in\mathrm P\)</span>，验证器完全可以忽略证书，自己运行判定算法。它在所有“是”实例上接受，在所有“否”实例上拒绝。这样就证明了 <span class="arithmatex">\(\mathrm P\subseteq\mathrm{NP}\)</span>。</p>
+<p>反方向才是 <strong>P 与 NP 问题</strong>。每道有短证书且容易核对的判定题，是否都能在没有证书时直接用确定性多项式时间判定？课件把历史线索串到了 1956 年 Gödel 的信、1965 年 Edmonds 对多项式时间的讨论、1971 年 Cook 的工作和 1973 年 Levin 的独立工作。</p>
+<p>如果两类相等，像 3-SAT 这样的判定题就都有多项式时间算法。甚至能用判定结果逐步缩小范围，找到具体的满足赋值，第 66 页会演示。即便是多项式时间，若次数很高，也未必适合实际规模。</p>
+<p>课件介绍的主流猜想是 <span class="arithmatex">\(\mathrm P\ne\mathrm{NP}\)</span>。注意猜想和证明的距离。<strong>穷举有 <span class="arithmatex">\(2^n\)</span> 种选择，只说明这一种算法的开销</strong>。要排除多项式时间算法，得排除所有可能更聪明的做法，包括还没被想到的做法。</p>
+<h2 id="_9">归约往哪边写<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=81">课件第 33–34 页 · Karp Reduction</a></p>
+<p>假设手头有一个能判定 <span class="arithmatex">\(B\)</span> 的程序，想拿它来解决 <span class="arithmatex">\(A\)</span>。先把任意一个 <span class="arithmatex">\(A\)</span> 的实例 <span class="arithmatex">\(x\)</span> 改写成一个 <span class="arithmatex">\(B\)</span> 的实例 <span class="arithmatex">\(R(x)\)</span>，再直接返回 <span class="arithmatex">\(B\)</span> 给出的答案。若 <span class="arithmatex">\(R\)</span> 在确定性多项式时间内完成，并且</p>
+<div class="arithmatex">\[
+x\in A\iff R(x)\in B,
+\]</div>
+<p>就记为 <span class="arithmatex">\(A\le_p B\)</span>，叫<strong>多项式时间多对一归约</strong>，也叫 Karp 归约。双向都能归约才写 <span class="arithmatex">\(A\equiv_p B\)</span>。</p>
+<p><strong>箭头顺着题目改写的方向走。</strong> 如果 <span class="arithmatex">\(B\)</span> 有快速算法，<span class="arithmatex">\(A\)</span> 就能借来用。如果已知 <span class="arithmatex">\(A\)</span> 很难，那么能解决 <span class="arithmatex">\(A\)</span> 的 <span class="arithmatex">\(B\)</span> 至少也一样难。</p>
+<h3 id="_10">补一个图上的例子<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>给定简单无向图 <span class="arithmatex">\(G\)</span> 和整数 <span class="arithmatex">\(k\)</span>，问能否选出 <span class="arithmatex">\(k\)</span> 个点，让它们两两相邻。这是团问题（CLIQUE）。现在只有一个程序能判断能否选出 <span class="arithmatex">\(k\)</span> 个两两<strong>不相邻</strong>的点，即独立集问题（INDEPENDENT SET）。</p>
+<p>把 <span class="arithmatex">\(G\)</span> 变成补图 <span class="arithmatex">\(\overline G\)</span>。每对不同顶点之间，有边就删掉，没边就加上。原来的三角形在补图中会变成三个互不相邻的点，反过来也成立。于是对于同一组顶点 <span class="arithmatex">\(S\)</span>，</p>
+<div class="arithmatex">\[
+S\text{ 是 }G\text{ 的团}\iff S\text{ 是 }\overline G\text{ 的独立集}.
+\]</div>
+<p>把 <span class="arithmatex">\(k\)</span> 原封不动带过去，构造补图只要检查 <span class="arithmatex">\(\binom{|V|}{2}\)</span> 对顶点。这就证明了 <span class="arithmatex">\(\mathrm{CLIQUE}\le_p\mathrm{INDEPENDENT\ SET}\)</span>。改写了输入，输出的“是”或“否”可以照抄。</p>
+<h2 id="np-np">NP 困难和 NP 完全差在哪一步<a class="headerlink" href="#np-np" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=88">课件第 35–37 页 · NP-Hard 与 NP-Complete</a></p>
+<table>
+<thead>
+<tr>
+<th>要证明的结论</th>
+<th>需要证明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(B\)</span> 属于 NP</td>
+<td>给出短证书和多项式时间验证器，说明正、反两面</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B\)</span> 是 NP 困难的（NP-hard）</td>
+<td>每个 <span class="arithmatex">\(A\in\mathrm{NP}\)</span> 都满足 <span class="arithmatex">\(A\le_p B\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(B\)</span> 是 NP 完全的（NPC）</td>
+<td>同时满足上面两条</td>
+</tr>
+</tbody>
+</table>
+<p>NP 困难的定义没有要求 <span class="arithmatex">\(B\)</span> 自己属于 NP。要证明一道新题 <span class="arithmatex">\(B\)</span> 是 NP 完全的，通常先交代如何验证，再找一个已知 NP 完全的 <span class="arithmatex">\(C\)</span>，证明 <strong><span class="arithmatex">\(C\le_p B\)</span></strong>。这样任意 <span class="arithmatex">\(A\in\mathrm{NP}\)</span> 都可以先转成 <span class="arithmatex">\(C\)</span>，再转成 <span class="arithmatex">\(B\)</span>。两次多项式时间的改写合起来仍是多项式时间。若只写成 <span class="arithmatex">\(B\le_p C\)</span>，得到的是借助 <span class="arithmatex">\(C\)</span> 能解 <span class="arithmatex">\(B\)</span>，证明不了 <span class="arithmatex">\(B\)</span> 有多难。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=98">课件第 38–40 页 · Complexity Hierarchy 与 Cook–Levin 定理</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="98" data-slide-crop="0.086,0.277,0.91,0.745">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=98" aria-label="课件第 38 页。左图假设 P 与 NP 不等，P 与 NPC 分开。右图假设 P 与 NP 相等">查看课件原图</a>
+<figcaption>课件第 38 页。左图假设 P 与 NP 不等，P 与 NPC 分开。右图假设 P 与 NP 相等</figcaption>
+</figure>
+
+<p>图里画了两种可能性。对任意一个已知 NP 完全的问题 <span class="arithmatex">\(Y\)</span>，有</p>
+<div class="arithmatex">\[
+Y\in\mathrm P\iff\mathrm P=\mathrm{NP}.
+\]</div>
+<p>从左往右，任意 NP 问题都可归约到 <span class="arithmatex">\(Y\)</span>。若 <span class="arithmatex">\(Y\)</span> 有多项式时间算法，所有 NP 问题都能在多项式时间内解决。从右往左更直接，<span class="arithmatex">\(Y\)</span> 本来就在 NP 里。读第 39 页右图时要留意，严格说，若 <span class="arithmatex">\(\mathrm P=\mathrm{NP}\)</span>，每个<strong>非平凡</strong>的 NP 语言都是 NP 完全的。空语言和全体字符串这两个例外无法同时接收“是”和“否”两种实例。</p>
+<p>第一道已知的 NP 完全问题从哪里来？<strong>Cook–Levin 定理</strong>证明了 SAT 是 NP 完全的。直觉上，可以把验证器的一步步运行写成布尔约束，要求起点正确、相邻两步符合规则、最后接受。这些约束同时可满足，当且仅当存在一份能通过验证的证书。课件还列出了图的三着色问题和哈密顿回路问题。</p>
+<h2 id="conp">coNP 关心怎样证明“没有”<a class="headerlink" href="#conp" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=107">课件第 42–43 页 · Motivation for co-NP</a></p>
+<p>在输入范围 <span class="arithmatex">\(X\)</span> 内，<span class="arithmatex">\(\overline L=X\setminus L\)</span> 把“是”和“否”全部对调。定义</p>
+<div class="arithmatex">\[
+L\in\mathrm{coNP}\iff\overline L\in\mathrm{NP}.
+\]</div>
+<p>因此，若 <span class="arithmatex">\(L\)</span> 属于 coNP，原题答案为“否”时就有短证书可以验证。coNP 中的 “co” 指<strong>把语言取补</strong>。一个问题可以同时属于 NP 和 coNP。</p>
+<table>
+<thead>
+<tr>
+<th>原题</th>
+<th>一份正例证书</th>
+<th>补问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SAT</td>
+<td>一份使所有子句为真的赋值</td>
+<td>UNSAT，是否每一份赋值都失败？</td>
+</tr>
+<tr>
+<td>HAM-CYCLE</td>
+<td>一个经过每个顶点恰好一次的回路</td>
+<td>NO-HAM-CYCLE，是否根本不存在这样的回路？</td>
+</tr>
+</tbody>
+</table>
+<p>举个小例子，<span class="arithmatex">\(x_1\land\neg x_1\)</span> 无论 <span class="arithmatex">\(x_1\)</span> 取什么值都不成立，两个互相矛盾的要求就足以说明它不可满足。真正的问题是，能否为<strong>每一个</strong>不可满足的公式都找到多项式长度、能快速检查的证明？</p>
+<blockquote>
+<p><strong>第 43 页的归约符号容易误读。</strong> 有 SAT 判定程序，调用它一次再把答案取反，确实能判定 UNSAT。这允许在查询后处理结果，属于图灵归约。第 34 页的 Karp 归约要求改写输入后直接保留答案。若按那个定义理解第 43 页的 <span class="arithmatex">\(\mathrm{SAT}\equiv_p\mathrm{UNSAT}\)</span>，就会推出 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>，目前没有这样的结论。哈密顿回路与它的补问题也有同一区别。</p>
+</blockquote>
+<h3 id="_11">两条常考的推论<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=119">课件第 44–45 页 · NP 与 coNP 的交集</a></p>
+<p><strong>第一条，<span class="arithmatex">\(\mathrm{NP}\ne\mathrm{coNP}\)</span> 能推出 <span class="arithmatex">\(\mathrm P\ne\mathrm{NP}\)</span>。</strong> 看逆否命题。确定性判定程序把答案翻转就能判定补语言，所以 <span class="arithmatex">\(\mathrm P\)</span> 对取补封闭。若 <span class="arithmatex">\(\mathrm P=\mathrm{NP}\)</span>，NP 也就对取补封闭，从而 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>。</p>
+<p><strong>第二条，只要有一个 NP 完全问题 <span class="arithmatex">\(L\)</span> 也属于 coNP，就有 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>。</strong> 任取 <span class="arithmatex">\(A\in\mathrm{NP}\)</span>，由完全性找到 <span class="arithmatex">\(R\)</span>。把等价式两边同时取反，得到</p>
+<div class="arithmatex">\[
+x\in A\iff R(x)\in L
+\quad\Longrightarrow\quad
+x\in\overline A\iff R(x)\in\overline L.
+\]</div>
+<p>由于 <span class="arithmatex">\(\overline L\in\mathrm{NP}\)</span>，先算 <span class="arithmatex">\(R(x)\)</span> 再验证 <span class="arithmatex">\(\overline L\)</span> 的证书即可说明 <span class="arithmatex">\(\overline A\in\mathrm{NP}\)</span>。于是 NP 对取补封闭，两类相等。</p>
+<p>课件引用 Edmonds 的 <em>good characterization</em>，说的是一道题若在 <span class="arithmatex">\(\mathrm{NP}\cap\mathrm{coNP}\)</span> 里，无论真实答案是哪一边，都有一份简短、可核查的理由。我们知道 <span class="arithmatex">\(\mathrm P\subseteq\mathrm{NP}\cap\mathrm{coNP}\)</span>，还不能据此推出能快速找出这些理由。</p>
+<h2 id="_12">随机选一条路和存在一条路<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=122">课件第 47–49 页 · Probabilistic Turing Machine</a></p>
+<p>从大群体里抽样、模拟带随机因素的系统，都可能让程序在计算过程中抛硬币。课件给普通图灵机再加一条随机纸带，上面预先写着独立、等概率的 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(1\)</span>。每读一个新位，就可以作一次随机选择。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="123" data-slide-crop="0.138,0.228,0.86,0.89">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=123" aria-label="课件第 48 页。概率图灵机上方读取随机位，下方读写工作纸带">查看课件原图</a>
+<figcaption>课件第 48 页。概率图灵机上方读取随机位，下方读写工作纸带</figcaption>
+</figure>
+
+<p>假设每条分支都读取 <span class="arithmatex">\(t\)</span> 位，提前结束的分支可以忽略余下的位。总共有 <span class="arithmatex">\(2^t\)</span> 种等可能的随机串。如果 <span class="arithmatex">\(t=3\)</span>，八条路中只有一条通向接受，会怎样？</p>
+<ul>
+<li>非确定性图灵机看<strong>有没有</strong>接受分支，有一条就接受。</li>
+<li>概率图灵机（PTM）实际随机走一条路，<strong>接受概率</strong>只有 <span class="arithmatex">\(1/8\)</span>。如果原题答案为“是”，这台机器单次就有 <span class="arithmatex">\(7/8\)</span> 的概率答错。</li>
+</ul>
+<p>所以，从“存在一份正确证书”还推不出“随便猜一份就有不小概率猜中”。</p>
+<h2 id="bpp">BPP 为什么要独立运行再投票<a class="headerlink" href="#bpp" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=127">课件第 51–53 页 · Bounded Error 与 Error Reduction</a></p>
+<p>BPP 要求概率图灵机在多项式时间内结束，而且对<strong>每一个固定输入</strong>，答对的概率都比抛硬币猜测高出一段明显的差距 <span class="arithmatex">\(\varepsilon\)</span>。通常取 <span class="arithmatex">\(\varepsilon=1/6\)</span>。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x\in L&amp;\Rightarrow \Pr[M(x)=1]\ge \tfrac12+\varepsilon,\\
+x\notin L&amp;\Rightarrow \Pr[M(x)=1]\le \tfrac12-\varepsilon.
+\end{aligned}
+\]</div>
+<p>比如一次答对的概率恰好是 <span class="arithmatex">\(2/3\)</span>。换上独立的随机位运行三次，三次里至少两次对，多数票就对。概率为</p>
+<div class="arithmatex">\[
+\binom{3}{2}\left(\frac23\right)^2\frac13+
+\left(\frac23\right)^3=\frac{20}{27}&gt;\frac23.
+\]</div>
+<p>若改成“三次都答是才答是”，对一个本应答“是”的输入，正确率会掉到 <span class="arithmatex">\((2/3)^3=8/27\)</span>。第 53 页提醒我们，BPP 两边都可能犯错，不能只顾着压低把“否”错判成“是”的概率。重复时也得换随机位，否则同一个错误可能原样重演。</p>
+<h3 id="_13">要投多少票<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=130">课件第 52 页 · Chernoff Bound</a></p>
+<p>令 <span class="arithmatex">\(X_i\)</span> 表示第 <span class="arithmatex">\(i\)</span> 次是否答对，答对为 <span class="arithmatex">\(1\)</span>，答错为 <span class="arithmatex">\(0\)</span>。独立运行奇数次 <span class="arithmatex">\(m\)</span>，令 <span class="arithmatex">\(X=\sum_{i=1}^{m}X_i\)</span>。多数票答错意味着 <span class="arithmatex">\(X\le m/2\)</span>，而期望答对次数至少是 <span class="arithmatex">\(m/2+m\varepsilon\)</span>。课件用 Chernoff 下尾界估计这种偏离的概率。</p>
+<div class="arithmatex">\[
+\Pr[X\le m/2]\le e^{-\varepsilon^2m/2}.
+\]</div>
+<p>要让右边不超过 <span class="arithmatex">\(2^{-n}\)</span>，取 <span class="arithmatex">\(m\ge 2n\ln 2/\varepsilon^2\)</span> 并向上取到奇数就够了。即使 <span class="arithmatex">\(\varepsilon=n^{-c}\)</span>，所需次数也只是 <span class="arithmatex">\(O(n^{2c+1})\)</span>，仍是多项式。这个计算解释了为什么 BPP 定义里的常数可以调整。</p>
+<h3 id="pp">PP 只看是否过半<a class="headerlink" href="#pp" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=133">课件第 54–56 页 · PP 与 BPP</a></p>
+<p>PP 仍要求多项式时间。对“是”实例，接受概率严格大于 <span class="arithmatex">\(1/2\)</span>。对“否”实例，接受概率小于等于 <span class="arithmatex">\(1/2\)</span>，<strong>恰好一半算“否”</strong>。于是 <span class="arithmatex">\(\mathrm{BPP}\subseteq\mathrm{PP}\)</span>。</p>
+<p>差别出在过半多少。如果优势只有 <span class="arithmatex">\(2^{-n}\)</span>，将它代入上一节的重复次数公式，得到的充分次数就是 <span class="arithmatex">\(O(n4^n)\)</span> 量级。直观上，投 <span class="arithmatex">\(m\)</span> 票，预期领先半数约 <span class="arithmatex">\(m\varepsilon\)</span> 票，而接近公平的独立投票本身就有约 <span class="arithmatex">\(\sqrt m\)</span> 量级的波动。优势太小时，多项式次数的多数投票无法保证把两种情况可靠分开。</p>
+<h2 id="_14">单边错误、零错误和随机算法的范围<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=140">课件第 57–60 页 · About BPP</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="141" data-slide-crop="0.04,0.081,0.938,0.982">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=141" aria-label="课件第 58 页。RP、coRP 和 ZPP 对错误方向及运行时间的要求">查看课件原图</a>
+<figcaption>课件第 58 页。RP、coRP 和 ZPP 对错误方向及运行时间的要求</figcaption>
+</figure>
+
+<p>从程序输出看，最实用的辨别方法是问“哪一种回答一定可信”。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>程序说“是”</th>
+<th>程序说“否”</th>
+<th>时间保证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RP</td>
+<td>一定可信</td>
+<td>可能漏报</td>
+<td>每次多项式时间</td>
+</tr>
+<tr>
+<td>coRP</td>
+<td>可能误报</td>
+<td>一定可信</td>
+<td>每次多项式时间</td>
+</tr>
+<tr>
+<td>BPP</td>
+<td>可能误报</td>
+<td>可能漏报</td>
+<td>每次多项式时间</td>
+</tr>
+<tr>
+<td>ZPP</td>
+<td>一定可信</td>
+<td>一定可信</td>
+<td>对每个输入，期望时间为多项式</td>
+</tr>
+</tbody>
+</table>
+<p>图中 RP 对真“是”至少以 <span class="arithmatex">\(2/3\)</span> 的概率接受，对真“否”永不接受。coRP 对真“是”一定接受，对真“否”最多以 <span class="arithmatex">\(1/3\)</span> 的概率误接收。BPP 是允许小概率答错的 Monte Carlo 型，ZPP 是答案始终正确、耗时会波动的 Las Vegas 型。</p>
+<p>为什么 <span class="arithmatex">\(\mathrm{ZPP}=\mathrm{RP}\cap\mathrm{coRP}\)</span>？如果两套单边算法都有，轮流运行它们。RP 一旦说“是”便可以收工，coRP 一旦说“否”也可以收工。否则换新的随机位再来一轮。无论真实答案是什么，每轮至少有 <span class="arithmatex">\(2/3\)</span> 的概率得到确定答案，平均至多需要 <span class="arithmatex">\(3/2\)</span> 轮。</p>
+<p>反过来，若零错误算法的期望时间至多是 <span class="arithmatex">\(p(n)\)</span>，给它 <span class="arithmatex">\(3p(n)\)</span> 步，按 Markov 不等式，超时概率至多为 <span class="arithmatex">\(1/3\)</span>。超时默认答“否”，得到 RP 算法。超时默认答“是”，得到 coRP 算法。因此</p>
+<div class="arithmatex">\[
+\mathrm P\subseteq\mathrm{ZPP}
+=\mathrm{RP}\cap\mathrm{coRP}
+\subseteq\mathrm{BPP}\subseteq\mathrm{PP}.
+\]</div>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=142">课件第 59–60 页 · BQP 与 Limits of BPP</a></p>
+<ul>
+<li>BQP 是量子计算模型中允许有界错误、多项式时间判定问题的类。</li>
+<li><span class="arithmatex">\(\mathrm P=\mathrm{BPP}\)</span> 是一个猜想。素数判定曾是典型的例子，后来 AKS 给出了确定性多项式时间算法。课件还提到多项式恒等测试（PIT），给定一个可求值的多项式，问它是否恒等于零。某个点算出非零就能排除恒等于零，只在一个点算出零却不够。</li>
+<li>第 60 页给出一个条件推论。若有 NP 完全问题属于 BPP，按归约就有 <span class="arithmatex">\(\mathrm{NP}\subseteq\mathrm{BPP}\)</span>。Adleman 定理给出 <span class="arithmatex">\(\mathrm{BPP}\subseteq\mathrm{P/poly}\)</span>，后者允许每种输入长度各用一套多项式大小的布尔电路。再由 Karp–Lipton 定理，多项式层级 PH 将坍缩到第二层。因此，在假设 PH 不坍缩时，可以排除这种可能。</li>
+</ul>
+<h2 id="_15">时间花得多，空间也一定大吗<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=145">课件第 62–63 页 · PSPACE</a></p>
+<p>PSPACE 限制的是确定性机器用过的工作空间。想象一只 <span class="arithmatex">\(n\)</span> 位的二进制里程表，从全 <span class="arithmatex">\(0\)</span> 数到全 <span class="arithmatex">\(1\)</span>。它显示过 <span class="arithmatex">\(2^n\)</span> 个不同的数，面板却只需要 <span class="arithmatex">\(n\)</span> 位，因为每次加一都复用了原来的位置。</p>
+<p>拿这只计数器做 3-SAT。依次把当前的 <span class="arithmatex">\(n\)</span> 位当作赋值，检查所有子句。成功就接受，否则把计数器加一，直到全部失败才拒绝。最坏要试 <span class="arithmatex">\(2^n\)</span> 次，但没必要把已经试过的赋值存下来，计数器和检查过程都只用多项式空间。</p>
+<ul>
+<li>多项式步数里至多访问多项式个新格子，所以 <span class="arithmatex">\(\mathrm P\subseteq\mathrm{PSPACE}\)</span>。</li>
+<li>任意 NP 问题都能在多项式时间内归约到 3-SAT，转换结果的长度也是多项式。再用上面的计数器，得到 <span class="arithmatex">\(\mathrm{NP}\subseteq\mathrm{PSPACE}\)</span>。也可以直接枚举所有允许长度的证书，每次复用验证器的工作区。</li>
+<li>确定性空间算法停机后交换接受和拒绝，用到的空间不变，因此 <span class="arithmatex">\(\mathrm{coNP}\subseteq\mathrm{PSPACE}\)</span>。</li>
+</ul>
+<h2 id="_16">只肯回答“是或否”，怎样找出具体的解<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=151">课件第 65–66 页 · Decision vs. Search</a></p>
+<p><strong>判定</strong>只问某个 3-CNF 公式 <span class="arithmatex">\(\varphi\)</span> 有没有满足赋值。<strong>搜索</strong>要求在有解时写出一份赋值。假设已经有一个快速判定 3-SAT 的程序，它每次只返回一位。第 66 页用二分查找，让这一位一位的回答提供足够多的信息。</p>
+<h3 id="_17">给问题加一个上界<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=157">课件第 66 页 · Example of 3-SAT</a></p>
+<p>把赋值 <span class="arithmatex">\(w=(x_1,\ldots,x_n)\)</span> 当作一个 <span class="arithmatex">\(n\)</span> 位二进制整数，范围从 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(2^n-1\)</span>。给定一个用二进制表示的门槛 <span class="arithmatex">\(r\)</span>，问</p>
+<div class="arithmatex">\[
+Q(r)=\text{“是否存在满足 }\varphi(w)=1\text{ 且 }w&lt;r\text{ 的赋值？”}
+\]</div>
+<p>这个新问题仍在 NP 中。拿到 <span class="arithmatex">\(w\)</span> 后，代入公式，再和 <span class="arithmatex">\(r\)</span> 比大小，两步都能快速完成。因为 3-SAT 是 NP 完全的，每个这样的新问题都能在多项式时间内转回普通 3-SAT，再交给刚才的判定程序。</p>
+<h3 id="_18">为什么找第一个“是”后还要减一<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>先问 <span class="arithmatex">\(Q(2^n)\)</span>。如果答“否”，所有赋值都不行，直接报告无解。否则，随 <span class="arithmatex">\(r\)</span> 增大，允许的候选只增不减。一旦答“是”，再增大 <span class="arithmatex">\(r\)</span> 也一直答“是”。可以在 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(2^n\)</span> 之间二分查找第一个“是”的位置 <span class="arithmatex">\(r_*\)</span>。</p>
+<p>假设某道四变量题最小的满足赋值是 <span class="arithmatex">\(0101\)</span>，也就是十进制的 <span class="arithmatex">\(5\)</span>。先确认 <span class="arithmatex">\(Q(16)\)</span> 为“是”，再看二分时得到的回答。</p>
+<table>
+<thead>
+<tr>
+<th>还可能是第一个“是”的位置</th>
+<th style="text-align: right;">问哪个 <span class="arithmatex">\(r\)</span></th>
+<th>回答</th>
+<th>下一轮保留</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\([1,16]\)</span></td>
+<td style="text-align: right;">8</td>
+<td>是</td>
+<td><span class="arithmatex">\([1,8]\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\([1,8]\)</span></td>
+<td style="text-align: right;">4</td>
+<td>否</td>
+<td><span class="arithmatex">\([5,8]\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\([5,8]\)</span></td>
+<td style="text-align: right;">6</td>
+<td>是</td>
+<td><span class="arithmatex">\([5,6]\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\([5,6]\)</span></td>
+<td style="text-align: right;">5</td>
+<td>否</td>
+<td><span class="arithmatex">\([6,6]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(Q(6)\)</span> 说有一个解小于 <span class="arithmatex">\(6\)</span>，<span class="arithmatex">\(Q(5)\)</span> 又说没有解小于 <span class="arithmatex">\(5\)</span>，夹在中间的唯一整数就是 <span class="arithmatex">\(5\)</span>。一般地，<span class="arithmatex">\(Q(r_*)\)</span> 为真而 <span class="arithmatex">\(Q(r_*-1)\)</span> 为假，得到的解是 <strong><span class="arithmatex">\(r_*-1\)</span></strong>，写成 <span class="arithmatex">\(n\)</span> 位时记得补齐前导零。若 <span class="arithmatex">\(r_*=1\)</span>，<span class="arithmatex">\(Q(0)\)</span> 显然为假，解就是全 <span class="arithmatex">\(0\)</span>。</p>
+<p>回到第 23 页的原式，试着代入 <span class="arithmatex">\(0000\)</span>。三个子句分别由 <span class="arithmatex">\(\neg x_1\)</span>、<span class="arithmatex">\(\neg x_2\)</span>、<span class="arithmatex">\(\neg x_1\)</span> 满足，所以这里第一个“是”恰好是 <span class="arithmatex">\(Q(1)\)</span>。课件给的 <span class="arithmatex">\(1100\)</span> 也是正确证书，只是没有要求它最小。</p>
+<p>二分只需 <span class="arithmatex">\(\log_2(2^n)=n\)</span> 次查询，外加开头的一次可满足性检查。每次转换和判定若都是多项式时间，总时间也是多项式。这里用了两件事，带上界的判定题仍在 NP 中，而且可以归约回 3-SAT。仅凭一道题有判定算法，不能直接跳到“它的搜索版也同样快”。</p>
+<h3 id="_19">换一个问题，先看输入和输出<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>第 67–69 页把判定与搜索的区别带到密码学场景。这里取它的一般问题形式，用第 11 讲的图着色来对照。先把题目中的已知条件圈出来，再看题目让你交什么。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>已经给了什么</th>
+<th>需要交什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证一个候选解</td>
+<td>一张图和一套具体的三色涂法</td>
+<td>这套涂法是否合法</td>
+</tr>
+<tr>
+<td>判定是否有解</td>
+<td>只有一张图</td>
+<td>是否存在某套合法的三色涂法</td>
+</tr>
+<tr>
+<td>搜索一个解</td>
+<td>只有一张图</td>
+<td>有解时写出每个顶点的颜色</td>
+</tr>
+</tbody>
+</table>
+<p>同样只回答“是或否”，第一行和第二行的输入却不同。第一行沿每条边检查一次就能完成。要是别人给的一套涂法恰好让相邻两点同色，你能否据此断定整张图无法三着色？想想只有一条边的图，两端都涂红色会失败，改成一红一蓝就成功了。</p>
+<h2 id="_20">最坏情况和平均情况分别对谁取值<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=169">课件第 70–71 页 · 最坏情况与平均情况</a></p>
+<p>固定输入长度 <span class="arithmatex">\(n\)</span>。最坏情况取所有该长度输入中耗时的最大值。平均情况要先说明输入按什么分布 <span class="arithmatex">\(D_n\)</span> 出现，再取加权平均。</p>
+<div class="arithmatex">\[
+T_{\rm worst}(n)=\max_{|x|=n} T(x),\qquad
+T_{\rm avg}(n)=\mathbb E_{x\sim D_n}[T(x)].
+\]</div>
+<p>举个例子。假设在 <span class="arithmatex">\(2^n\)</span> 个等可能输入里，只有一个耗时 <span class="arithmatex">\(2^n\)</span> 步，其他都耗时 <span class="arithmatex">\(n\)</span> 步。最坏情况是 <span class="arithmatex">\(2^n\)</span>，平均耗时却只有 <span class="arithmatex">\(1+(1-2^{-n})n\)</span>。如果经常抽到那个特殊输入，平均耗时就会变。这就是讲“平均”之前必须说明分布的原因。</p>
+<p>还要和前面的 ZPP 区分开。这里是<strong>换不同输入</strong>取平均。ZPP 是<strong>固定同一个输入</strong>，每次换一串随机位，对程序自身的随机选择取期望。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=173">课件第 72 页 · References</a> 列出 Agrawal、Kayal 和 Saxena 于 2004 年发表的论文 <em>PRIMES is in P</em>，对应前面两次提到的 AKS 算法。</p>
+<h2 id="_21">相关笔记<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">回溯算法（二）</a></li>
+<li><a href="../14-%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/">随机算法</a></li>
+</ul>
+<p><script defer src="../../../../assets/course-figures.js"></script></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+
+      </main>
+
+        <footer class="md-footer">
+
+
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+        <div class="md-social">
+
+
+
+
+
+
+
+
+    <a href="https://github.com/infinitepwn" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.action.edit", "content.action.view", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+
+
+      <script src="../../../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+
+        <script src="../../../../assets/javascripts/mathjax.js"></script>
+
+        <script src="../../../../assets/javascripts/mathjax/tex-svg.js"></script>
+
+
+  </body>
+</html>
