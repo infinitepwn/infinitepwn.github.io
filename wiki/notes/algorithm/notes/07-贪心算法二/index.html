@@ -1374,52 +1374,10 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bellmanford" class="md-nav__link">
-    <span class="md-ellipsis">
-      扩展练习：Bellman–Ford
-    </span>
-  </a>
-
-    <nav class="md-nav" aria-label="扩展练习：Bellman–Ford">
-      <ul class="md-nav__list">
-
           <li class="md-nav__item">
-  <a href="#bellman-ford-rounds" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      为什么一轮有时能走多条边
-    </span>
-  </a>
-
-</li>
-
-          <li class="md-nav__item">
-  <a href="#n-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      为什么扫 \(N-1\) 轮，再多扫一轮就能判负环
-    </span>
-  </a>
-
-</li>
-
-          <li class="md-nav__item">
-  <a href="#poj-3259" class="md-nav__link">
-    <span class="md-ellipsis">
-      Wormholes（POJ 3259）任意田地都可以出发
-    </span>
-  </a>
-
-</li>
-
-          <li class="md-nav__item">
-  <a href="#poj-1860" class="md-nav__link">
-    <span class="md-ellipsis">
-      Currency Exchange（POJ 1860）同一轮兑换能多拿多少
+      同一套方法还能优化什么
     </span>
   </a>
 
@@ -1427,50 +1385,110 @@
 
       </ul>
     </nav>
-
+  
 </li>
-
+      
         <li class="md-nav__item">
   <a href="#minimum-spanning-tree" class="md-nav__link">
     <span class="md-ellipsis">
       最小生成树（Minimum Spanning Tree）
     </span>
   </a>
-  
+
     <nav class="md-nav" aria-label="最小生成树（Minimum Spanning Tree）">
       <ul class="md-nav__list">
-        
+
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      怎么判断一张图是树
+    </span>
+  </a>
+
+</li>
+
           <li class="md-nav__item">
   <a href="#cut-property" class="md-nav__link">
     <span class="md-ellipsis">
       割性质（Cut Property）
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#kruskal" class="md-nav__link">
     <span class="md-ellipsis">
       Kruskal：按边权扫描
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#prim" class="md-nav__link">
     <span class="md-ellipsis">
       Prim：从一个顶点扩展
     </span>
   </a>
-  
+
 </li>
-        
+
           <li class="md-nav__item">
   <a href="#prim-dijkstra" class="md-nav__link">
     <span class="md-ellipsis">
       用同一张图区分 Prim 和 Dijkstra
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#bellmanford" class="md-nav__link">
+    <span class="md-ellipsis">
+      扩展练习：Bellman–Ford
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="扩展练习：Bellman–Ford">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bellman-ford-rounds" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么一轮有时能走多条边
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#n-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么扫 \(N-1\) 轮，再多扫一轮就能判负环
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#poj-3259" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wormholes（POJ 3259）任意田地都可以出发
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#poj-1860" class="md-nav__link">
+    <span class="md-ellipsis">
+      Currency Exchange（POJ 1860）同一轮兑换能多拿多少
     </span>
   </a>
   
@@ -1518,17 +1536,26 @@
 </blockquote>
 <p><a href="../../">课程索引</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf">Lecture 7 课件</a> · <a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法（一）</a></p>
 <h2 id="huffman">Huffman 编码<a class="headerlink" href="#huffman" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=3">课件第 3–34 页</a></p>
 <h3 id="_1">为什么需要前缀码<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<p>给常见字符分配短码，给少见字符分配长码，可以减少整段文本所需的位数。为了让变长码能直接拼接，要求任一字符的码字都不能是另一字符码字的前缀</p>
+<p>把文件中的符号转换成二进制码字，接收端才能根据码表读回原来的符号。给字母表 <span class="arithmatex">\(\Gamma\)</span> 中的 <span class="arithmatex">\(n\)</span> 种符号用定长编码，每个码字要占 <span class="arithmatex">\(\lceil\log_2 n\rceil\)</span> 位。变长编码可以给常见字符分配短码，给少见字符分配长码，从而减少整段文本所需的位数</p>
+<p>码字长度不一样时，需要知道该在哪儿切开。比如给 <span class="arithmatex">\(a,b,c,d\)</span> 分别编码为 <span class="arithmatex">\(001,00,010,01\)</span>，收到 <span class="arithmatex">\(0100001\)</span> 时，按 <span class="arithmatex">\(01\mid00\mid001\)</span> 切得到 <span class="arithmatex">\(d,b,a\)</span>，按 <span class="arithmatex">\(010\mid00\mid01\)</span> 切得到 <span class="arithmatex">\(c,b,d\)</span>。为让接收端直接读出边界，约定任一字符的码字都不能是另一字符码字的前缀，这样的编码就叫<strong>前缀码</strong>。码字各不相同的定长编码天然满足这个条件</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="13" data-slide-crop="0.04,0.17,0.74,0.61">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=13" aria-label="同一串 0100001 可以切成两组不同的码字，分别读出 dba 和 cbd">查看课件原图</a>
+<figcaption>同一串 0100001 可以切成两组不同的码字，分别读出 dba 和 cbd</figcaption>
+</figure>
+
 <p>把码字画成二叉树，每一条左边记 <span class="arithmatex">\(0\)</span>，右边记 <span class="arithmatex">\(1\)</span>，从根到叶子的路径就是码字。解码时每读一位就沿对应方向走，到达叶子便输出字符，再回根继续。由于字符都在叶子上，可以边读取边确定码字边界</p>
 <p>对于频数 <span class="arithmatex">\(f_i\)</span>，叶子深度 <span class="arithmatex">\(d_i\)</span> 就是字符 <span class="arithmatex">\(i\)</span> 的码长。编码总位数及平均码长分别为</p>
 <div class="arithmatex">\[
 C(T)=\sum_i f_i d_i,\qquad
 L=\frac{C(T)}{\sum_i f_i}
 \]</div>
-<p>若输入给出的是概率 <span class="arithmatex">\(p_i\)</span>，则平均码长直接写成 <span class="arithmatex">\(\sum_i p_i d_i\)</span></p>
+<p>若输入给出的是概率 <span class="arithmatex">\(p_i\)</span>，则平均码长直接写成 <span class="arithmatex">\(\sum_i p_i d_i\)</span>。课件给出的四字符树使用概率 <span class="arithmatex">\(0.60,0.05,0.10,0.25\)</span>，对应深度 <span class="arithmatex">\(1,3,3,2\)</span>，平均码长为 <span class="arithmatex">\(0.60+3(0.05+0.10)+2(0.25)=1.55\)</span> 位，四字符定长编码需要 <span class="arithmatex">\(2\)</span> 位</p>
+<p>还有一种数树的权重的方法。令每个内部节点的权重等于两个孩子的权重之和，把<strong>根以外的全部节点</strong>加起来，也能得到 <span class="arithmatex">\(C(T)\)</span>。因为每个叶子的权重恰好会在它的根到叶路径上累加 <span class="arithmatex">\(d_i\)</span> 次，每条边对应下面那个节点的权重</p>
 <h3 id="huffman_1">怎么构造 Huffman 树<a class="headerlink" href="#huffman_1" title="Permanent link">&para;</a></h3>
 <p>把每个字符放进一个最小堆，键是它的频数。每次弹出权重最小的两棵树，用一个新根把它们接起来，再把新树按权重之和放回堆。直到只剩一棵树，沿树取出各码字</p>
+<p>这里用到了最小优先队列的建立、插入和取最小操作。每轮取出两项、放回一项，所以 <span class="arithmatex">\(n\)</span> 个字符会合并 <span class="arithmatex">\(n-1\)</span> 次。也可以给新节点依次编号为 <span class="arithmatex">\(n+1,\ldots,2n-1\)</span>，每轮记录两个孩子的编号，最后从根向下就能恢复整棵树</p>
 <p>例如四个字符的频数是 <span class="arithmatex">\(a:2,b:3,c:7,d:8\)</span>。合并过程是</p>
 <div class="arithmatex">\[
 2+3=5,\qquad 5+7=12,\qquad 8+12=20
@@ -1570,6 +1597,7 @@ L=\frac{C(T)}{\sum_i f_i}
 </tbody>
 </table>
 <p>总位数为 <span class="arithmatex">\(37\)</span>，平均码长为 <span class="arithmatex">\(37/20=1.85\)</span> 位。若有 <span class="arithmatex">\(n\)</span> 种字符，使用最小堆构树需要 <span class="arithmatex">\(O(n\log n)\)</span> 时间、<span class="arithmatex">\(O(n)\)</span> 空间。这里的构树复杂度以字符种类数计，写出完整码表和编码文本时还要计算相应的输出长度</p>
+<p>输入权重若已经排好，可以把原始叶子放在一个队列，新合并的节点放在另一个队列。后者按生成顺序也是非递减的。每次合并了 <span class="arithmatex">\(a\le b\)</span> 后，队列里剩下的节点权重都至少为 <span class="arithmatex">\(b\)</span>，新节点 <span class="arithmatex">\(a+b\)</span> 也至少为 <span class="arithmatex">\(b\)</span>，所以之后合并的权重之和至少为 <span class="arithmatex">\(2b\ge a+b\)</span>。这样每次只比较两个队首，就能用 <span class="arithmatex">\(O(n)\)</span> 构树</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="35" data-slide-crop="0.2749206,0.2155848,0.7200302,0.7006507">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=35" aria-label="六个字符的 Huffman 树，内部节点标有子树总频数">查看课件原图</a>
 <figcaption>六个字符的 Huffman 树，内部节点标有子树总频数</figcaption>
@@ -1577,6 +1605,7 @@ L=\frac{C(T)}{\sum_i f_i}
 
 <p>图中弹出并合并的两项依次为 <span class="arithmatex">\((5,9),(12,13),(14,16),(25,30),(45,55)\)</span>，新权重依次为 <span class="arithmatex">\(14,25,30,55,100\)</span>。注意 <span class="arithmatex">\(14\)</span> 放回堆后，下一步先取 <span class="arithmatex">\(12\)</span> 和 <span class="arithmatex">\(13\)</span>。沿树读码时，<span class="arithmatex">\(a\)</span> 一步到叶子，对应 <span class="arithmatex">\(1\)</span>。<span class="arithmatex">\(f\)</span> 连续向左走四步，对应 <span class="arithmatex">\(0000\)</span>。例如读到 <span class="arithmatex">\(10000010001\)</span>，每到叶子就回到根，依次取出 <span class="arithmatex">\(1,0000,010,001\)</span>，得到 <span class="arithmatex">\(a,f,c,d\)</span></p>
 <p>每合并一次，两棵子树的全部叶子都加深一层，本轮增加的总位数等于新节点的权重。因此图中的总位数也能直接算成 <span class="arithmatex">\(14+25+30+55+100=224\)</span>，平均每个字符 <span class="arithmatex">\(2.24\)</span> 位，无需求出全部码字</p>
+<p>课件用 Shannon 熵 <span class="arithmatex">\(H(\Gamma)=\sum_{p_i&gt;0}p_i\log_2(1/p_i)\)</span> 来衡量二进制编码的压缩下界。它约束的是<strong>平均码长</strong>，例如图中的概率分布有 <span class="arithmatex">\(H(\Gamma)\approx2.22\)</span> 位，Huffman 平均用 <span class="arithmatex">\(2.24\)</span> 位。Huffman 在研究生课程中得到从树底部合并最小权重的构造，并于 1952 年发表。课件举的压缩应用包括 DEFLATE 和 JPEG</p>
 <h3 id="_2">为什么能先合并最小的两个<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>对于至少两种字符的实例，可以选一棵每个内部节点都有两个孩子的最优树。只要某个内部节点只有一个孩子，就把这个节点压掉，使子树下的所有码字变短一位</p>
 <p>这样的树里，一个最深叶子的兄弟也一定是同深度的叶子。设这对叶子的深度为 <span class="arithmatex">\(D\)</span>。如果把权重较小的字符 <span class="arithmatex">\(a\)</span> 从深度 <span class="arithmatex">\(h\le D\)</span> 换到较重的字符 <span class="arithmatex">\(x\)</span> 所在的深度 <span class="arithmatex">\(D\)</span>，总成本变化为</p>
@@ -1587,7 +1616,7 @@ L=\frac{C(T)}{\sum_i f_i}
 <div class="arithmatex">\[
 C(T)=C(T')+f_a+f_b
 \]</div>
-<p>后面的选择只需把缩小后的问题解到最优。若折叠出的树还可以降低成本，展开后原问题也会获得更低的成本。每次合并最轻两棵树，正好重复了这个过程</p>
+<p>后面的选择只需把缩小后的问题解到最优。若折叠出的树还可以降低成本，展开后原问题也会获得更低的成本。两个字符时，用 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(1\)</span> 已经达到每个字符至少一位的下界。由此对字符数归纳，每次合并最轻两棵树都能构造出最优前缀码</p>
 <h3 id="optimal-file-merge">最优文件归并（Optimal File Merge）<a class="headerlink" href="#optimal-file-merge" title="Permanent link">&para;</a></h3>
 <p>有 <span class="arithmatex">\(n\)</span> 个已排序文件，每次合并两个。长度为 <span class="arithmatex">\(a,b\)</span> 的非空文件归并需要写出 <span class="arithmatex">\(a+b\)</span> 个元素，键比较次数的最坏值为 <span class="arithmatex">\(a+b-1\)</span>。归并树中，每个原文件 <span class="arithmatex">\(i\)</span> 的 <span class="arithmatex">\(s_i\)</span> 个元素会被处理 <span class="arithmatex">\(d_i\)</span> 次，所以总写入量为</p>
 <div class="arithmatex">\[
@@ -1595,11 +1624,20 @@ C(T)=C(T')+f_a+f_b
 \]</div>
 <p>而每棵二叉归并树都恰好做 <span class="arithmatex">\(n-1\)</span> 次合并，因此用各步最坏比较次数之和作为代价时，总量为 <span class="arithmatex">\(\sum_i s_i d_i-(n-1)\)</span>。两个目标都由 Huffman 的合并规则最小化</p>
 <p>例如文件长度仍用 <span class="arithmatex">\(2,3,7,8\)</span>，每次合并最短两个，写入量为 <span class="arithmatex">\(5+12+20=37\)</span>。若先合并长度 <span class="arithmatex">\(7,8\)</span> 的文件，再连续并入长度 <span class="arithmatex">\(3,2\)</span> 的文件，写入量是 <span class="arithmatex">\(15+18+20=53\)</span></p>
+<p>课件的六个文件长度是 <span class="arithmatex">\(21,10,32,41,18,70\)</span>。按输入顺序把各相邻两份一组先合并，得到 <span class="arithmatex">\(31,73,88\)</span>，随后得到 <span class="arithmatex">\(104,192\)</span>，最坏比较次数为 <span class="arithmatex">\(31+73+88+104+192-5=483\)</span>。每次合并最短两个得到 <span class="arithmatex">\(28,49,73,119,192\)</span>，次数降到 <span class="arithmatex">\(28+49+73+119+192-5=456\)</span></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="69" data-slide-crop="0.044,0.132,0.79,0.89">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=69" aria-label="六个文件的最优归并树，叶子是输入长度，内部节点是合并后的长度">查看课件原图</a>
+<figcaption>六个文件的最优归并树，叶子是输入长度，内部节点是合并后的长度</figcaption>
+</figure>
+
+<p>当文件数恰好是 <span class="arithmatex">\(2^k\)</span> 且每份一样长时，两两配对、逐层归并就会得到所有叶子深度都是 <span class="arithmatex">\(k\)</span> 的树。这说明归并排序的合并形状在这种等长文件模型下达到最优</p>
 <h2 id="dijkstra">Dijkstra 单源最短路<a class="headerlink" href="#dijkstra" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=72">课件第 36–51 页</a></p>
 <p>从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(a\)</span>，直走要 <span class="arithmatex">\(4\)</span>。如果先花 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(b\)</span>，再花 <span class="arithmatex">\(2\)</span> 到 <span class="arithmatex">\(a\)</span>，总共只要 <span class="arithmatex">\(3\)</span>。所以刚看到直达边时，可以先把 <span class="arithmatex">\(4\)</span> 写下来，等算到经 <span class="arithmatex">\(b\)</span> 的路线再把它改成 <span class="arithmatex">\(3\)</span></p>
 <p>Dijkstra 算法用来求单源最短路，有向图和无向图都适用，要求每条边的权重满足 <span class="arithmatex">\(w(u,v)\ge0\)</span>。记 <span class="arithmatex">\(\delta(s,v)\)</span> 为从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(v\)</span> 的实际最短距离，<span class="arithmatex">\(d[v]\)</span> 为当前找到的最短路线的长度，称为<strong>暂定距离</strong>。每次取出暂定距离最小的未确定点，确定它的最短距离，再用它去更新相邻顶点</p>
+<p>地图导航中，边权可以是行驶时间。给定一个出发点，算法输出它到每个可达点的最短时间，也可以用前驱恢复路线。课件提到，Dijkstra 为了展示早期计算机 ARMAC，曾考虑用荷兰城市间的寻路作演示。他于 1972 年获得图灵奖</p>
 <h3 id="_3">松弛与优先队列<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<p>刚才把 <span class="arithmatex">\(4\)</span> 改成 <span class="arithmatex">\(3\)</span> 的操作叫<strong>松弛</strong>。设到 <span class="arithmatex">\(u\)</span> 已有一条长度为 <span class="arithmatex">\(d[u]\)</span> 的路，就试着接上边 <span class="arithmatex">\(u\to v\)</span>。若这条路更短，就记下新长度，并把 <span class="arithmatex">\(v\)</span> 的前驱改成 <span class="arithmatex">\(u\)</span>，方便最后把整条路径找回来</p>
+<p>刚才尝试经 <span class="arithmatex">\(b\)</span> 到 <span class="arithmatex">\(a\)</span>，把 <span class="arithmatex">\(4\)</span> 改成了 <span class="arithmatex">\(3\)</span>。用一条边尝试缩短到达距离，这一步叫<strong>松弛</strong>。设到 <span class="arithmatex">\(u\)</span> 已有一条长度为 <span class="arithmatex">\(d[u]\)</span> 的路，就试着接上边 <span class="arithmatex">\(u\to v\)</span>。若这条路更短，就记下新长度，并把 <span class="arithmatex">\(v\)</span> 的前驱改成 <span class="arithmatex">\(u\)</span>，方便最后把整条路径找回来</p>
 <div class="arithmatex">\[
 \text{若 }d[u]+w(u,v)&lt;d[v],\qquad
 d[v]\leftarrow d[u]+w(u,v),\quad \operatorname{prev}[v]\leftarrow u
@@ -1609,6 +1647,12 @@ d[v]\leftarrow d[u]+w(u,v),\quad \operatorname{prev}[v]\leftarrow u
 <figcaption>Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱</figcaption>
 </figure>
 <p>取出顶点 <span class="arithmatex">\(6\)</span> 后，经 <span class="arithmatex">\(1\to6\to2\)</span> 的长度是 <span class="arithmatex">\(3+2=5\)</span>，小于原先直达的 <span class="arithmatex">\(10\)</span>，所以把 <span class="arithmatex">\(d[2]\)</span> 从 <span class="arithmatex">\(10\)</span> 降到 <span class="arithmatex">\(5\)</span>，前驱改成 <span class="arithmatex">\(6\)</span></p>
+<p>继续按图计算，取出的顺序为 <span class="arithmatex">\(1,6,5,2,4,3\)</span>，确定的距离依次是 <span class="arithmatex">\(0,3,4,5,9,12\)</span>。顶点 <span class="arithmatex">\(3\)</span> 的距离第一次更新来自 <span class="arithmatex">\(1\to6\to2\to3\)</span>，长度为 <span class="arithmatex">\(5+7=12\)</span>。后来试过经顶点 <span class="arithmatex">\(4\)</span> 的路线，长度为 <span class="arithmatex">\(9+4=13\)</span>，因此前驱仍然是 <span class="arithmatex">\(2\)</span></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="91" data-slide-crop="0.166,0.295,0.814,0.811">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=91" aria-label="红边记录最终前驱。从 3 号点往回查，依次经过 2、6，回到起点 1">查看课件原图</a>
+<figcaption>红边记录最终前驱。从 3 号点往回查，依次经过 2、6，回到起点 1</figcaption>
+</figure>
+
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>d[s] = 0，其余 d[v] = ∞，prev[v] 为空
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>把所有顶点放入以 d 为键的最小优先队列
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -1691,12 +1735,104 @@ d[y]\le d[x]+w(x,y)=\delta(s,y)
 <td><span class="arithmatex">\(O((V+E)\log V)\)</span></td>
 </tr>
 <tr>
+<td><span class="arithmatex">\(b\)</span> 叉堆，邻接表遍历</td>
+<td><span class="arithmatex">\(O((E+bV)\log_b V)\)</span></td>
+</tr>
+<tr>
 <td>Fibonacci 堆，邻接表遍历</td>
 <td><span class="arithmatex">\(O(E+V\log V)\)</span>，使用摊还代价</td>
+</tr>
+<tr>
+<td>Brodal 优先队列，邻接表遍历</td>
+<td><span class="arithmatex">\(O(E+V\log V)\)</span></td>
 </tr>
 </tbody>
 </table>
 <p>时间上界里的 <span class="arithmatex">\(V,E\)</span> 分别表示顶点数、边数。取最小键至多 <span class="arithmatex">\(V\)</span> 次，有效的降键操作至多 <span class="arithmatex">\(E\)</span> 次（对于无向图，按邻接表计至多 <span class="arithmatex">\(2E\)</span> 次），所以更换优先队列会改变整体复杂度</p>
+<p>稀疏图上，二叉堆能省下反复遍历整个数组找最小值的成本。边数接近 <span class="arithmatex">\(V^2\)</span> 时，数组版也能做到 <span class="arithmatex">\(O(V^2)\)</span>。<span class="arithmatex">\(b\)</span> 叉堆把高度降到 <span class="arithmatex">\(O(\log_b V)\)</span>，代价是弹出最小键后，每往下一层都要比较至多 <span class="arithmatex">\(b\)</span> 个孩子</p>
+<h3 id="_5">同一套方法还能优化什么<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>最大容量路径</strong>。路线的容量由沿途最窄的一条边决定。经 <span class="arithmatex">\(u\)</span> 到 <span class="arithmatex">\(v\)</span> 的候选容量为 <span class="arithmatex">\(\min\{\operatorname{cap}[u],w(u,v)\}\)</span>，保留较大的值，每次优先确定当前容量最大的点。例如两条边的容量是 <span class="arithmatex">\(7\)</span> 和 <span class="arithmatex">\(4\)</span>，这条路只能通过 <span class="arithmatex">\(4\)</span></li>
+<li><strong>最大可靠性路径</strong>。若各边独立成功，一条路线的成功概率是各边概率的乘积，例如 <span class="arithmatex">\(0.9\times0.8=0.72\)</span>。松弛时用已有概率乘上新边的成功概率，保留较大的值，每次优先确定当前概率最大的点</li>
+</ul>
+<p>两种做法都利用了同一个条件。多走一条边只会让路线容量或成功概率减小，或保持原值。课件还列出两篇最短路研究，一篇讨论 Dijkstra 在特定堆模型中的最优性，另一篇讨论有向单源最短路的排序瓶颈。比较复杂度时要先看论文的计算模型和所求输出</p>
+<h2 id="minimum-spanning-tree">最小生成树（Minimum Spanning Tree）<a class="headerlink" href="#minimum-spanning-tree" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=97">课件第 53–90 页</a></p>
+<p>如果要把所有电脑接入同一个网络，可以把电脑看成顶点，把可接的线路看成无向边，维护成本就是边权。若选中的线路形成了环，拆掉环上一条边，两个端点仍可以沿环的另一侧连通。维护成本为正时，这样拆一条边就能省钱，于是最省钱的连通方案是一棵树</p>
+<p>给定连通无向带权图 <span class="arithmatex">\(G=(V,E)\)</span>，生成树保留全部顶点，选出一组边使图连通且无环。最小生成树（MST）要求这组边的权重之和最小。课件的六点例子可以取 <span class="arithmatex">\(AC,CD,BD,CF,EF\)</span>，权重之和为 <span class="arithmatex">\(1+2+4+4+5=16\)</span>。把 <span class="arithmatex">\(BD\)</span> 换成同权的 <span class="arithmatex">\(AB\)</span>，顶点 <span class="arithmatex">\(B\)</span> 仍能接入，得到另一棵同样重的生成树</p>
+<p>在聚类中，也可以先用距离作边权建一棵最小生成树，再切掉较长的边，把连在一起的点分到同一组。课件还列举了电网设计、路网提取和 TSP 近似等用途</p>
+<h3 id="_6">怎么判断一张图是树<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>一张无向图是树，等价于它连通且有 <span class="arithmatex">\(|V|-1\)</span> 条边，也等价于任意两个顶点之间恰有一条简单路径</p>
+<ul>
+<li>给树的边逐条加回去，每条边一定会合并两个连通块，否则就会成环。从 <span class="arithmatex">\(|V|\)</span> 个孤立点合并成一个连通块，刚好要加 <span class="arithmatex">\(|V|-1\)</span> 条边</li>
+<li>反过来，如果连通图已经只有 <span class="arithmatex">\(|V|-1\)</span> 条边，其中仍有环，就还能删掉一条边继续保持连通。这与要把 <span class="arithmatex">\(|V|\)</span> 个顶点连起来至少需要 <span class="arithmatex">\(|V|-1\)</span> 条边矛盾</li>
+<li>连通性给出至少一条路径。若两点间还有另一条简单路径，就能从两条路径的分岔和会合处找到环。反过来，环上的两个点总能沿两个方向互达</li>
+</ul>
+<p>因此，给生成树加一条新边会形成唯一的环，由新边和它两个端点之间的原路径组成。删掉这个环上的任一条边，图仍连通，边数也回到 <span class="arithmatex">\(|V|-1\)</span>。下面的割性质会用这个办法换边</p>
+<h3 id="cut-property">割性质（Cut Property）<a class="headerlink" href="#cut-property" title="Permanent link">&para;</a></h3>
+<p>把顶点分成非空的两部分 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(V\setminus S\)</span>，连着两侧的边称为跨割边。设当前已经选出的边集 <span class="arithmatex">\(X\)</span> 包含在某棵 MST 中，并且 <span class="arithmatex">\(X\)</span> 没有边跨越这个割。从跨割边中取最轻的一条 <span class="arithmatex">\(e\)</span>，则至少有一棵 MST 包含 <span class="arithmatex">\(X\cup\{e\}\)</span></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="125" data-slide-crop="0.1901707,0.0881938,0.8199387,0.5499863">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=125" aria-label="割性质的交换，红色虚线为新边，蓝色为可替换的旧边">查看课件原图</a>
+<figcaption>割性质的交换，红色虚线为新边，蓝色为可替换的旧边</figcaption>
+</figure>
+
+<p>证明从一棵包含 <span class="arithmatex">\(X\)</span> 的 MST <span class="arithmatex">\(T\)</span> 出发。若 <span class="arithmatex">\(e\)</span> 已经在 <span class="arithmatex">\(T\)</span> 里，结论直接成立。否则加进红边 <span class="arithmatex">\(e\)</span>，会和 <span class="arithmatex">\(T\)</span> 中连接 <span class="arithmatex">\(u,v\)</span> 的唯一路径组成环。那条路径从 <span class="arithmatex">\(S\)</span> 出发并在 <span class="arithmatex">\(V\setminus S\)</span> 结束，至少要跨割一次，因此可以在路径上找到图中的蓝边 <span class="arithmatex">\(e'\)</span>。因为 <span class="arithmatex">\(X\)</span> 没有跨割边，有 <span class="arithmatex">\(e'\notin X\)</span>。从环上删掉 <span class="arithmatex">\(e'\)</span>，得到新生成树 <span class="arithmatex">\(T'\)</span>，且</p>
+<div class="arithmatex">\[
+w(T')=w(T)+w(e)-w(e')\le w(T)
+\]</div>
+<p>于是 <span class="arithmatex">\(T'\)</span> 仍然最优，并保留 <span class="arithmatex">\(X\)</span> 和新边 <span class="arithmatex">\(e\)</span>。这里的结论是<strong>存在</strong>一棵 MST 可以接纳所选的边。比如三条边等重的三角形，指定的某一条边可以出现在某棵 MST 中，也可以在另一棵 MST 中省掉</p>
+<p>如果 <span class="arithmatex">\(e\)</span> 是该割<strong>唯一</strong>的最轻边，则每棵 MST 都包含 <span class="arithmatex">\(e\)</span>。任取一棵没有 <span class="arithmatex">\(e\)</span> 的 MST，按上面的方法换边会让总权重严格下降，和最优性矛盾</p>
+<p>课件例子中已选边是 <span class="arithmatex">\(AC,AB,EF\)</span>。把点分成 <span class="arithmatex">\(\{A,B,C,D\}\)</span> 和 <span class="arithmatex">\(\{E,F\}\)</span> 后，已选边都留在各自一侧。跨割边 <span class="arithmatex">\(CE\)</span> 和 <span class="arithmatex">\(DE\)</span> 都重 <span class="arithmatex">\(3\)</span>。如果一棵 MST 用的是 <span class="arithmatex">\(CE\)</span>，也可以沿环换成 <span class="arithmatex">\(DE\)</span>，最终权重保持相同</p>
+<p>这给出了通用的选边法。开始时边集为空，每轮挑一个没有已选边跨越的割，再加入这道割上最轻的边。只要还没选够 <span class="arithmatex">\(|V|-1\)</span> 条边，已选边就还有多个连通块，任取其中一个都能构造这样的割。割性质保证每一步都能继续扩成一棵 MST。Kruskal 和 Prim 对割的选法不同</p>
+<h3 id="kruskal">Kruskal：按边权扫描<a class="headerlink" href="#kruskal" title="Permanent link">&para;</a></h3>
+<ol>
+<li>将所有边按权重升序排列，每个顶点初始化为一个独立连通块</li>
+<li>扫描一条边 <span class="arithmatex">\((u,v)\)</span>，用并查集检查两个端点是否在不同的连通块。若是，就选入这条边，并合并两个块</li>
+<li>选到 <span class="arithmatex">\(|V|-1\)</span> 条边时得到 MST</li>
+</ol>
+<p>当某条边 <span class="arithmatex">\((u,v)\)</span> 被选中时，取 <span class="arithmatex">\(S\)</span> 为 <span class="arithmatex">\(u\)</span> 当时所在的连通块。<span class="arithmatex">\(X\)</span> 无边跨越这个割。若存在更轻的跨割边，它应该更早被扫描，当时两端的块也一定不同，因为并查集只会合并，不会拆分。这样它早已把两端并到同一个块中，与现在仍跨割矛盾。因此 <span class="arithmatex">\((u,v)\)</span> 是这个割的一条最轻边</p>
+<p>并查集用一个代表元素表示一个连通块。初始化时每个顶点各自成块。对边 <span class="arithmatex">\((u,v)\)</span>，查两次代表，代表相同就说明两端已经有路相连，加上新边会成环。代表不同则选边，再合并两个块。排序后的每条边只检查一次，整棵树只做 <span class="arithmatex">\(|V|-1\)</span> 次合并</p>
+<p>课件演示先选 <span class="arithmatex">\(BC(1),CD(2),CF(3)\)</span>，把 <span class="arithmatex">\(B,C,D,F\)</span> 放到同一块。扫描权重为 <span class="arithmatex">\(4\)</span> 的边时，<span class="arithmatex">\(BD,DF\)</span> 的端点已经连通，跳过。<span class="arithmatex">\(EF,AD\)</span> 分别把 <span class="arithmatex">\(E,A\)</span> 接进来，最后权重和为 <span class="arithmatex">\(14\)</span></p>
+<p>排序成本为 <span class="arithmatex">\(O(E\log E)\)</span>，路径压缩加按秩合并的并查集总成本为 <span class="arithmatex">\(O((V+E)\alpha(V))\)</span>，其中 <span class="arithmatex">\(\alpha\)</span> 是反阿克曼函数。对连通图，总时间由排序主导</p>
+<h3 id="prim">Prim：从一个顶点扩展<a class="headerlink" href="#prim" title="Permanent link">&para;</a></h3>
+<p>从任意顶点开始，设 <span class="arithmatex">\(S\)</span> 是已经进入树的顶点。每次找出一条连接 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(V\setminus S\)</span> 的最轻边，把这条边和它在 <span class="arithmatex">\(S\)</span> 外的端点加入树。旧边的两个端点都在 <span class="arithmatex">\(S\)</span> 里，因此能直接用割性质</p>
+<p>用优先队列实现时，对每个 <span class="arithmatex">\(v\notin S\)</span> 维护</p>
+<div class="arithmatex">\[
+\operatorname{key}[v]=\min_{\substack{u\in S\\(u,v)\in E}} w(u,v)
+\]</div>
+<p>并记录提供这条边的 <span class="arithmatex">\(\operatorname{parent}[v]\)</span>。扩展 <span class="arithmatex">\(u\)</span> 时，只检查新进入集合的 <span class="arithmatex">\(u\)</span> 的邻边，把更轻的单边权写进候选键。邻接表加二叉堆用时 <span class="arithmatex">\(O((V+E)\log V)\)</span>，用邻接矩阵和数组扫描则是 <span class="arithmatex">\(O(V^2)\)</span></p>
+<p>实现时把起点的键设为 <span class="arithmatex">\(0\)</span>，其他点设为 <span class="arithmatex">\(\infty\)</span>。每次取出最小键的点 <span class="arithmatex">\(u\)</span>，若 <span class="arithmatex">\(u\)</span> 有父节点，就把这条父边加入结果。接着考察 <span class="arithmatex">\(u\)</span> 到尚未进入树的顶点 <span class="arithmatex">\(v\)</span> 的边，若它小于 <span class="arithmatex">\(\operatorname{key}[v]\)</span>，就同时更新键和父节点。起点只用来建立第一道割，不会多加一条边。归纳的起点是空边集，每一步所选的跨割边都保留了扩成 MST 的可能，到了 <span class="arithmatex">\(|V|-1\)</span> 条边就已经生成整棵树</p>
+<p>课件的 Prim 演示从 <span class="arithmatex">\(A\)</span> 出发，先选 <span class="arithmatex">\(AD(4)\)</span>。此时 <span class="arithmatex">\(B\)</span> 和 <span class="arithmatex">\(C\)</span> 都可以用权重 <span class="arithmatex">\(2\)</span> 的边接到 <span class="arithmatex">\(D\)</span>，课件先取 <span class="arithmatex">\(B\)</span>，于是 <span class="arithmatex">\(C\)</span> 的候选边改成更轻的 <span class="arithmatex">\(BC(1)\)</span>。接着选 <span class="arithmatex">\(CF(3)\)</span>，最后用 <span class="arithmatex">\(FE(4)\)</span> 把 <span class="arithmatex">\(E\)</span> 接进来。<span class="arithmatex">\(E\)</span> 一度可以通过 <span class="arithmatex">\(CE(5)\)</span> 接入，等 <span class="arithmatex">\(F\)</span> 进树就把候选权重从 <span class="arithmatex">\(5\)</span> 降到 <span class="arithmatex">\(4\)</span></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="156" data-slide-crop="0.148,0.148,0.866,0.96">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=156" aria-label="Prim 每轮更新候选边。表格中 2/D 表示通过顶点 D 接入，边权为 2">查看课件原图</a>
+<figcaption>Prim 每轮更新候选边。表格中 2/D 表示通过顶点 D 接入，边权为 2</figcaption>
+</figure>
+
+<p>例如图的边按权重递增为 <span class="arithmatex">\(AB(1),BC(2),AC(3),AD(4),CD(5)\)</span>。Kruskal 先选 <span class="arithmatex">\(AB,BC\)</span>，此时 <span class="arithmatex">\(A,C\)</span> 已在同一个连通块，跳过 <span class="arithmatex">\(AC\)</span>，然后选 <span class="arithmatex">\(AD\)</span>。Prim 从 <span class="arithmatex">\(D\)</span> 出发，第一次只比较 <span class="arithmatex">\(DA(4),DC(5)\)</span>，选 <span class="arithmatex">\(DA\)</span>。加入 <span class="arithmatex">\(A\)</span> 后，<span class="arithmatex">\(AB(1)\)</span> 才进入割的候选边，再选 <span class="arithmatex">\(AB,BC\)</span>。两者在这个例子里得到同一棵树，但 Prim 每步选中的边权可以下降，因为扩展顶点后，跨割边也随之改变</p>
+<h3 id="prim-dijkstra">用同一张图区分 Prim 和 Dijkstra<a class="headerlink" href="#prim-dijkstra" title="Permanent link">&para;</a></h3>
+<p>三角形的边权为 <span class="arithmatex">\(w(s,a)=2\)</span>、<span class="arithmatex">\(w(s,b)=3\)</span>、<span class="arithmatex">\(w(a,b)=2\)</span>，从 <span class="arithmatex">\(s\)</span> 开始时两个算法都会先选 <span class="arithmatex">\(a\)</span>。接下来，它们对 <span class="arithmatex">\(b\)</span> 的候选值如下</p>
+<table>
+<thead>
+<tr>
+<th>算法</th>
+<th>经 <span class="arithmatex">\(a\)</span> 得到的候选值</th>
+<th>最终接入 <span class="arithmatex">\(b\)</span> 的边</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prim</td>
+<td><span class="arithmatex">\(w(a,b)=2\)</span>，小于当前键 <span class="arithmatex">\(3\)</span></td>
+<td><span class="arithmatex">\((a,b)\)</span></td>
+</tr>
+<tr>
+<td>Dijkstra</td>
+<td><span class="arithmatex">\(d[a]+w(a,b)=4\)</span>，大于当前距离 <span class="arithmatex">\(3\)</span></td>
+<td><span class="arithmatex">\((s,b)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Prim 使整棵树的边权和尽量小，Dijkstra 使从 <span class="arithmatex">\(s\)</span> 到每个点的路径长度尽量小。二者都能用最小优先队列，更新键时读的是不同的量</p>
 <h2 id="bellmanford">扩展练习：Bellman–Ford<a class="headerlink" href="#bellmanford" title="Permanent link">&para;</a></h2>
 <p>沿用刚才的松弛操作。Bellman–Ford 每轮扫描一遍所有有向边，若 <span class="arithmatex">\(u\)</span> 已可达，且 <span class="arithmatex">\(d[u]+w(u,v)&lt;d[v]\)</span>，就把 <span class="arithmatex">\(d[v]\)</span> 改成更小的值。允许负边，某个顶点本轮刚更新的距离，后面还可能继续变小</p>
 <h3 id="bellman-ford-rounds">为什么一轮有时能走多条边<a class="headerlink" href="#bellman-ford-rounds" title="Permanent link">&para;</a></h3>
@@ -1772,61 +1908,6 @@ a[u]\ge C_{uv},\qquad
 </tr>
 </tbody>
 </table>
-<h2 id="minimum-spanning-tree">最小生成树（Minimum Spanning Tree）<a class="headerlink" href="#minimum-spanning-tree" title="Permanent link">&para;</a></h2>
-<p>给定连通无向带权图 <span class="arithmatex">\(G=(V,E)\)</span>，目标是选出连接所有顶点且无环的边集，使边权和最小。生成树恰有 <span class="arithmatex">\(|V|-1\)</span> 条边，任意两顶点间有唯一简单路径。等权边可能产生不同的最小生成树</p>
-<h3 id="cut-property">割性质（Cut Property）<a class="headerlink" href="#cut-property" title="Permanent link">&para;</a></h3>
-<p>把顶点分成非空的两部分 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(V\setminus S\)</span>，连着两侧的边称为跨割边。设当前已经选出的边集 <span class="arithmatex">\(X\)</span> 包含在某棵 MST 中，并且 <span class="arithmatex">\(X\)</span> 没有边跨越这个割。从跨割边中取最轻的一条 <span class="arithmatex">\(e\)</span>，则至少有一棵 MST 包含 <span class="arithmatex">\(X\cup\{e\}\)</span></p>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="125" data-slide-crop="0.1901707,0.0881938,0.8199387,0.5499863">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=125" aria-label="割性质的交换，红色虚线为新边，蓝色为可替换的旧边">查看课件原图</a>
-<figcaption>割性质的交换，红色虚线为新边，蓝色为可替换的旧边</figcaption>
-</figure>
-
-<p>证明从一棵包含 <span class="arithmatex">\(X\)</span> 的 MST <span class="arithmatex">\(T\)</span> 出发。若 <span class="arithmatex">\(e\)</span> 已经在 <span class="arithmatex">\(T\)</span> 里，结论直接成立。否则加进红边 <span class="arithmatex">\(e\)</span>，会和 <span class="arithmatex">\(T\)</span> 中连接 <span class="arithmatex">\(u,v\)</span> 的唯一路径组成环。那条路径从 <span class="arithmatex">\(S\)</span> 出发并在 <span class="arithmatex">\(V\setminus S\)</span> 结束，至少要跨割一次，因此可以在路径上找到图中的蓝边 <span class="arithmatex">\(e'\)</span>。因为 <span class="arithmatex">\(X\)</span> 没有跨割边，有 <span class="arithmatex">\(e'\notin X\)</span>。从环上删掉 <span class="arithmatex">\(e'\)</span>，得到新生成树 <span class="arithmatex">\(T'\)</span>，且</p>
-<div class="arithmatex">\[
-w(T')=w(T)+w(e)-w(e')\le w(T)
-\]</div>
-<p>于是 <span class="arithmatex">\(T'\)</span> 仍然最优，并保留 <span class="arithmatex">\(X\)</span> 和新边 <span class="arithmatex">\(e\)</span>。这里的结论是<strong>存在</strong>一棵 MST 可以接纳所选的边。比如三条边等重的三角形，指定的某一条边可以出现在某棵 MST 中，也可以在另一棵 MST 中省掉</p>
-<p>如果 <span class="arithmatex">\(e\)</span> 是该割<strong>唯一</strong>的最轻边，则每棵 MST 都包含 <span class="arithmatex">\(e\)</span>。任取一棵没有 <span class="arithmatex">\(e\)</span> 的 MST，按上面的方法换边会让总权重严格下降，和最优性矛盾</p>
-<h3 id="kruskal">Kruskal：按边权扫描<a class="headerlink" href="#kruskal" title="Permanent link">&para;</a></h3>
-<ol>
-<li>将所有边按权重升序排列，每个顶点初始化为一个独立连通块</li>
-<li>扫描一条边 <span class="arithmatex">\((u,v)\)</span>，用并查集检查两个端点是否在不同的连通块。若是，就选入这条边，并合并两个块</li>
-<li>选到 <span class="arithmatex">\(|V|-1\)</span> 条边时得到 MST</li>
-</ol>
-<p>当某条边 <span class="arithmatex">\((u,v)\)</span> 被选中时，取 <span class="arithmatex">\(S\)</span> 为 <span class="arithmatex">\(u\)</span> 当时所在的连通块。<span class="arithmatex">\(X\)</span> 无边跨越这个割。若存在更轻的跨割边，它应该更早被扫描，当时两端的块也一定不同，因为并查集只会合并，不会拆分。这样它早已把两端并到同一个块中，与现在仍跨割矛盾。因此 <span class="arithmatex">\((u,v)\)</span> 是这个割的一条最轻边</p>
-<p>排序成本为 <span class="arithmatex">\(O(E\log E)\)</span>，路径压缩加按秩合并的并查集总成本为 <span class="arithmatex">\(O((V+E)\alpha(V))\)</span>，其中 <span class="arithmatex">\(\alpha\)</span> 是反阿克曼函数。对连通图，总时间由排序主导</p>
-<h3 id="prim">Prim：从一个顶点扩展<a class="headerlink" href="#prim" title="Permanent link">&para;</a></h3>
-<p>从任意顶点开始，设 <span class="arithmatex">\(S\)</span> 是已经进入树的顶点。每次找出一条连接 <span class="arithmatex">\(S\)</span> 与 <span class="arithmatex">\(V\setminus S\)</span> 的最轻边，把这条边和它在 <span class="arithmatex">\(S\)</span> 外的端点加入树。旧边的两个端点都在 <span class="arithmatex">\(S\)</span> 里，因此能直接用割性质</p>
-<p>用优先队列实现时，对每个 <span class="arithmatex">\(v\notin S\)</span> 维护</p>
-<div class="arithmatex">\[
-\operatorname{key}[v]=\min_{\substack{u\in S\\(u,v)\in E}} w(u,v)
-\]</div>
-<p>并记录提供这条边的 <span class="arithmatex">\(\operatorname{parent}[v]\)</span>。扩展 <span class="arithmatex">\(u\)</span> 时，只检查新进入集合的 <span class="arithmatex">\(u\)</span> 的邻边，把更轻的单边权写进候选键。邻接表加二叉堆用时 <span class="arithmatex">\(O((V+E)\log V)\)</span>，用邻接矩阵和数组扫描则是 <span class="arithmatex">\(O(V^2)\)</span></p>
-<p>例如图的边按权重递增为 <span class="arithmatex">\(AB(1),BC(2),AC(3),AD(4),CD(5)\)</span>。Kruskal 先选 <span class="arithmatex">\(AB,BC\)</span>，此时 <span class="arithmatex">\(A,C\)</span> 已在同一个连通块，跳过 <span class="arithmatex">\(AC\)</span>，然后选 <span class="arithmatex">\(AD\)</span>。Prim 从 <span class="arithmatex">\(D\)</span> 出发，第一次只比较 <span class="arithmatex">\(DA(4),DC(5)\)</span>，选 <span class="arithmatex">\(DA\)</span>。加入 <span class="arithmatex">\(A\)</span> 后，<span class="arithmatex">\(AB(1)\)</span> 才进入割的候选边，再选 <span class="arithmatex">\(AB,BC\)</span>。两者在这个例子里得到同一棵树，但 Prim 每步选中的边权可以下降，因为扩展顶点后，跨割边也随之改变</p>
-<h3 id="prim-dijkstra">用同一张图区分 Prim 和 Dijkstra<a class="headerlink" href="#prim-dijkstra" title="Permanent link">&para;</a></h3>
-<p>三角形的边权为 <span class="arithmatex">\(w(s,a)=2\)</span>、<span class="arithmatex">\(w(s,b)=3\)</span>、<span class="arithmatex">\(w(a,b)=2\)</span>，从 <span class="arithmatex">\(s\)</span> 开始时两个算法都会先选 <span class="arithmatex">\(a\)</span>。接下来，它们对 <span class="arithmatex">\(b\)</span> 的候选值如下</p>
-<table>
-<thead>
-<tr>
-<th>算法</th>
-<th>经 <span class="arithmatex">\(a\)</span> 得到的候选值</th>
-<th>最终接入 <span class="arithmatex">\(b\)</span> 的边</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Prim</td>
-<td><span class="arithmatex">\(w(a,b)=2\)</span>，小于当前键 <span class="arithmatex">\(3\)</span></td>
-<td><span class="arithmatex">\((a,b)\)</span></td>
-</tr>
-<tr>
-<td>Dijkstra</td>
-<td><span class="arithmatex">\(d[a]+w(a,b)=4\)</span>，大于当前距离 <span class="arithmatex">\(3\)</span></td>
-<td><span class="arithmatex">\((s,b)\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Prim 使整棵树的边权和尽量小，Dijkstra 使从 <span class="arithmatex">\(s\)</span> 到每个点的路径长度尽量小。二者都能用最小优先队列，更新键时读的是不同的量</p>
 <script defer src="../../../../assets/course-figures.js"></script>
 
 

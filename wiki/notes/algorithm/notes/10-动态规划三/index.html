@@ -1341,7 +1341,7 @@
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      两种背包的转移只差一层
+      先挑最值钱的物品行不行
     </span>
   </a>
   
@@ -1350,7 +1350,7 @@
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      从一格最优值找回物品
+      为什么要把剩余容量也记下来
     </span>
   </a>
 
@@ -1359,12 +1359,48 @@
           <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
+      两种背包的转移只差一层
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      从一格最优值找回物品
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
       完全背包也能直接用容量做状态
     </span>
   </a>
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      什么时候记忆化递归会少算
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      决定版和常见变体
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
   
@@ -1405,9 +1441,18 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       怎么从距离表读出编辑操作？
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      把编辑距离看成网格上的最短路
     </span>
   </a>
 
@@ -1419,7 +1464,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       按状态数和转移数分析
     </span>
@@ -1428,7 +1473,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1473,7 +1518,9 @@
 </blockquote>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf">Lecture 10 课件</a></p>
 <h2 id="roi">投资回报（ROI）<a class="headerlink" href="#roi" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=4">课件第 4–15 页</a></p>
 <p><a href="../../%E5%BC%95%E8%AE%BA/">引论</a>里的问题是把 <span class="arithmatex">\(m\)</span> 枚硬币全部分给 <span class="arithmatex">\(n\)</span> 个项目，项目 <span class="arithmatex">\(k\)</span> 获得 <span class="arithmatex">\(t\)</span> 枚时的收益为 <span class="arithmatex">\(f_k(t)\)</span>。直接枚举每个分配向量，会反复处理同一批项目和同一个剩余预算</p>
+<p>我们要求一个分配向量 <span class="arithmatex">\((x_1,\ldots,x_n)\)</span>，满足 <span class="arithmatex">\(x_k\)</span> 为非负整数且 <span class="arithmatex">\(\sum_{k=1}^n x_k=m\)</span>，使总收益 <span class="arithmatex">\(\sum_{k=1}^n f_k(x_k)\)</span> 最大。项目编号和剩余硬币数共同决定子问题，这是与上一讲的两个区间端点不同的二维状态</p>
 <p>设 <span class="arithmatex">\(F_k(x)\)</span> 为用<strong>恰好</strong> <span class="arithmatex">\(x\)</span> 枚硬币投资前 <span class="arithmatex">\(k\)</span> 个项目的最大收益。枚举最后一个项目分到的硬币数 <span class="arithmatex">\(t\)</span>。固定 <span class="arithmatex">\(t\)</span> 后，其他项目共用 <span class="arithmatex">\(x-t\)</span> 枚，只需知道它们能达到的最大收益</p>
 <div class="arithmatex">\[
 F_k(x)=\max_{0\le t\le x}\{F_{k-1}(x-t)+f_k(t)\},
@@ -1482,7 +1529,8 @@ F_0(0)=0,\quad F_0(x)=-\infty\quad(x&gt;0).
 \]</div>
 <p>按 <span class="arithmatex">\(k\)</span> 递增填表。前一层已经完整时，同层各个 <span class="arithmatex">\(x\)</span> 可按任意顺序计算。每格最多枚举 <span class="arithmatex">\(m+1\)</span> 个候选，时间为 <span class="arithmatex">\(O(n(m+1)^2)\)</span>，全表和决策记录用 <span class="arithmatex">\(O(n(m+1))\)</span> 空间</p>
 <h3 id="_1">最后一格怎么算，怎么找回投资方案？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<p>课件的例子有 5 枚硬币、4 个项目。算 <span class="arithmatex">\(F_4(5)\)</span> 时，先枚举给项目 4 的硬币数 <span class="arithmatex">\(t\)</span>，再查项目 1 到 3 用剩下的硬币最多能赚多少。图中 <span class="arithmatex">\(\mathrm{OPT}_k(x)\)</span> 对应上面的 <span class="arithmatex">\(F_k(x)\)</span>，<span class="arithmatex">\(s_k(x)\)</span> 记录取到最大值时选出的 <span class="arithmatex">\(t\)</span></p>
+<p>课件的例子有 5 枚硬币、4 个项目。只有项目 1 可以投资时，<span class="arithmatex">\(x\)</span> 枚全给它，所以第一列 <span class="arithmatex">\(F_1(x)=f_1(x)\)</span>。再算两个项目的 <span class="arithmatex">\(F_2(3)\)</span>，给项目 2 的硬币从 <span class="arithmatex">\(0\)</span> 枚到 <span class="arithmatex">\(3\)</span> 枚分别得到 <span class="arithmatex">\(13+0=13\)</span>、<span class="arithmatex">\(12+0=12\)</span>、<span class="arithmatex">\(11+5=16\)</span>、<span class="arithmatex">\(0+10=10\)</span>，所以本格取 <span class="arithmatex">\(16\)</span>，并记项目 2 分到 <span class="arithmatex">\(2\)</span> 枚。第二列从 <span class="arithmatex">\(x=1\)</span> 到 <span class="arithmatex">\(x=5\)</span> 依次得到 <span class="arithmatex">\(11,12,16,21,26\)</span></p>
+<p>算 <span class="arithmatex">\(F_4(5)\)</span> 时，先枚举给项目 4 的硬币数 <span class="arithmatex">\(t\)</span>，再查项目 1 到 3 用剩下的硬币最多能赚多少。图中 <span class="arithmatex">\(\mathrm{OPT}_k(x)\)</span> 对应上面的 <span class="arithmatex">\(F_k(x)\)</span>，<span class="arithmatex">\(s_k(x)\)</span> 记录取到最大值时选出的 <span class="arithmatex">\(t\)</span></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="8" data-slide-crop="0.1302256,0.1090173,0.8723045,0.4630174">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=8" aria-label="投资回报的收益表和决策表">查看课件原图</a>
 <figcaption>投资回报的收益表和决策表</figcaption>
@@ -1564,7 +1612,9 @@ F_0(0)=0,\quad F_0(x)=-\infty\quad(x&gt;0).
 </table>
 <p>按项目编号写回分配向量 <span class="arithmatex">\((1,0,3,1)\)</span>。停在 <span class="arithmatex">\((0,0)\)</span>，说明预算刚好分完</p>
 <h3 id="_2">为什么原地更新要倒序<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=25">课件第 11–15 页</a></p>
 <p>只求最优值时可以把两层合并成一维数组。计算新 <span class="arithmatex">\(F_k(x)\)</span> 要读上层的 <span class="arithmatex">\(F_{k-1}(x-t)\)</span>，所以按 <span class="arithmatex">\(x=m,m-1,\ldots,0\)</span> 更新，较小的位置仍保存上层的值。<span class="arithmatex">\(t=0\)</span> 对应的旧 <span class="arithmatex">\(F_{k-1}(x)\)</span> 也要在覆盖前读完</p>
+<p>仍用上面的例子。从第 1 列更新到第 2 列时，先算出 <span class="arithmatex">\(F_2(5)=26\)</span> 写到第 5 格。接着算 <span class="arithmatex">\(F_2(4)\)</span>，它只需要预算 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(4\)</span> 的旧结果，刚覆盖的第 5 格用不上。课件的一维写法在 <span class="arithmatex">\(f_k(0)=0\)</span> 时可以直接把旧格作为初始候选</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>dp[0] = 0
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>dp[1..m] = -infinity
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>for k = 1, ..., n:
@@ -1575,10 +1625,19 @@ F_0(0)=0,\quad F_0(x)=-\infty\quad(x&gt;0).
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        dp[x] = best
 </code></pre></div>
 <p>例如单个项目满足 <span class="arithmatex">\(f(0)=0\)</span>、<span class="arithmatex">\(f(1)=10\)</span>、<span class="arithmatex">\(f(2)=1\)</span>。正序更新会先把 <code>dp[1]</code> 改成 <span class="arithmatex">\(10\)</span>，再把这个值加上 <span class="arithmatex">\(f(1)\)</span> 得到 <span class="arithmatex">\(20\)</span>，相当于把同一项目的“一枚硬币收益”算了两次。实际投两枚的收益是 <span class="arithmatex">\(1\)</span></p>
-<p>工作数组只占 <span class="arithmatex">\(O(m+1)\)</span> 空间，时间量级相同。若还要求分配向量，可以另存决策表，或在回溯时重新计算需要的前几层</p>
+<p>工作数组只占 <span class="arithmatex">\(O(m+1)\)</span> 额外空间，这里不计输入的收益表，时间量级相同。若还要求分配向量，可以另存决策表，或在回溯时重新计算需要的前几层</p>
 <h2 id="_3">背包<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>第 <span class="arithmatex">\(j\)</span> 种物品的重量为正整数 <span class="arithmatex">\(w_j\)</span>，价值为 <span class="arithmatex">\(v_j\)</span>，容量为整数 <span class="arithmatex">\(W\)</span>。背包允许留空，目标是在总重量<strong>至多</strong>为 <span class="arithmatex">\(W\)</span> 时最大化价值</p>
-<h3 id="_4">两种背包的转移只差一层<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=34">课件第 17–43 页</a></p>
+<p>把背包换成一个固定预算的系统，就能看出这个问题还可以表示什么。一个任务会占用一定的 CPU 时间，同时带来一定收益。只有 <span class="arithmatex">\(W\)</span> 单位的时间时，要选出收益最大的任务组合。把 CPU 时间换成带宽也是一样</p>
+<p>第 <span class="arithmatex">\(j\)</span> 种物品的重量为正整数 <span class="arithmatex">\(w_j\)</span>，价值为 <span class="arithmatex">\(v_j\)</span>，容量为整数 <span class="arithmatex">\(W\)</span>。背包允许留空，目标是在总重量<strong>至多</strong>为 <span class="arithmatex">\(W\)</span> 时最大化价值。完全背包里每种物品可以取多件，0-1 背包里每种物品最多取一件</p>
+<h3 id="_4">先挑最值钱的物品行不行<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>课件取 <span class="arithmatex">\(W=11\)</span>，五种物品的 <span class="arithmatex">\((w_j,v_j)\)</span> 原样是 <span class="arithmatex">\((1,1),(2,6),(5,18),(6,22),(7,28)\)</span>。按价值或价值密度，先取一件 <span class="arithmatex">\((7,28)\)</span>，再取两件 <span class="arithmatex">\((2,6)\)</span>，得到 <span class="arithmatex">\(40\)</span>。按重量从小到大只取 <span class="arithmatex">\((1,1)\)</span>，价值为 <span class="arithmatex">\(11\)</span>。课件说三种选法都达不到最优，但按原数据核对，最优值就是 <span class="arithmatex">\(40\)</span>，按价值和密度恰好选对</p>
+<p>另外举一个反例，只将原例第四种物品的价值改为 <span class="arithmatex">\(23\)</span>，三种贪心的选择和得分都照旧。但同时拿重量为 <span class="arithmatex">\(5\)</span> 和 <span class="arithmatex">\(6\)</span> 的两件物品，容量正好用满，价值为 <span class="arithmatex">\(18+23=41\)</span></p>
+<h3 id="_5">为什么要把剩余容量也记下来<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>用 <span class="arithmatex">\(x_j\)</span> 表示第 <span class="arithmatex">\(j\)</span> 种物品取了几件，目标是 <span class="arithmatex">\(\max\sum_j v_jx_j\)</span>，满足 <span class="arithmatex">\(\sum_j w_jx_j\le W\)</span>。完全背包的 <span class="arithmatex">\(x_j\)</span> 是任意非负整数，0-1 背包的 <span class="arithmatex">\(x_j\)</span> 只能是 <span class="arithmatex">\(0\)</span> 或 <span class="arithmatex">\(1\)</span>。目标与容量约束都是线性的，再加上整数约束，这就是一个整数线性规划模型</p>
+<p>课件先试过只用物品编号作状态，即 <span class="arithmatex">\(F_j\)</span> 表示容量固定为 <span class="arithmatex">\(W\)</span>、只使用前 <span class="arithmatex">\(j\)</span> 种物品的最优价值。跳过物品 <span class="arithmatex">\(j\)</span> 时可以查 <span class="arithmatex">\(F_{j-1}\)</span>。一旦拿走一件，容量就降到了 <span class="arithmatex">\(W-w_j\)</span>，原状态里没记录这个容量下的最优值。于是要加上容量 <span class="arithmatex">\(c\)</span>，让每一步都有对应的子问题</p>
+<h3 id="_6">两种背包的转移只差一层<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=43">课件第 26–39 页</a></p>
 <p>先看一个小背包。容量是 <span class="arithmatex">\(4\)</span>，只有一种重量为 <span class="arithmatex">\(2\)</span>、价值为 <span class="arithmatex">\(3\)</span> 的物品。<code>dp[c]</code> 表示容量为 <code>c</code> 时能装出的最大价值，一开始每格都是 <span class="arithmatex">\(0\)</span>。装一件物品会占掉 <span class="arithmatex">\(2\)</span> 的容量，所以更新 <code>dp[4]</code> 时会算 <code>dp[2] + 3</code></p>
 <ul>
 <li><strong>从小到大更新</strong>：先把 <code>dp[2]</code> 改成 <span class="arithmatex">\(3\)</span>。轮到 <code>dp[4]</code> 时，读到的 <code>dp[2]</code> 已经代表装了一件。再加 <span class="arithmatex">\(3\)</span> 就装了第二件，所以 <code>dp[4]</code> 是 <span class="arithmatex">\(6\)</span></li>
@@ -1608,7 +1667,13 @@ F_0(0)=0,\quad F_0(x)=-\infty\quad(x&gt;0).
 </table>
 <p>压成一维后，两种背包都写 <code>dp[c] = max(dp[c], dp[c-w[j]] + v[j])</code>。每处理一种物品，<code>dp</code> 就从上一行逐格变成当前行。因为 <span class="arithmatex">\(c-w_j&lt;c\)</span>，<strong>完全背包从小到大</strong>，读到的是已经更新过的小容量，属于当前行。<strong>0-1 背包从大到小</strong>，小容量还没更新，读到的就是上一行</p>
 <p>完全背包每多取一件同种物品，价值都增加 <span class="arithmatex">\(v_j\)</span>。ROI 中投 <span class="arithmatex">\(t\)</span> 枚的收益由 <span class="arithmatex">\(f_j(t)\)</span> 决定，通常需要枚举这个项目总共分到几枚</p>
-<h3 id="_5">从一格最优值找回物品<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>课件也给出了按件数枚举的转移。若直接枚举第 <span class="arithmatex">\(j\)</span> 种物品取了 <span class="arithmatex">\(t\)</span> 件，剩余容量就只交给前 <span class="arithmatex">\(j-1\)</span> 种物品</p>
+<div class="arithmatex">\[
+F_j(c)=\max_{0\le t\le \lfloor c/w_j\rfloor}
+\bigl\{F_{j-1}(c-tw_j)+t v_j\bigr\}.
+\]</div>
+<p>这个式子每格比较 <span class="arithmatex">\(\lfloor c/w_j\rfloor+1\)</span> 个候选，逐次加一件的转移只要比较两个。实现时也可以约定 <span class="arithmatex">\(F_j(c)= -\infty\)</span> 对所有 <span class="arithmatex">\(c&lt;0\)</span> 成立，这样超重的候选会自动在取最大值时被淘汰。边界 <span class="arithmatex">\(F_j(0)=0\)</span> 来自物品重量都为正</p>
+<h3 id="_7">从一格最优值找回物品<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>课件的完全背包例子取 <span class="arithmatex">\(W=10\)</span>，四种物品的 <span class="arithmatex">\((w_j,v_j)\)</span> 为 <span class="arithmatex">\((2,1),(3,3),(4,5),(7,9)\)</span>。算到最后一格时，不取第 4 种最多得 <span class="arithmatex">\(F_3(10)=11\)</span>。取一件后剩 3 的容量，还可以用前 4 种物品，其中第 2 种正好装下，所以 <span class="arithmatex">\(F_4(3)=3\)</span></p>
 <div class="arithmatex">\[
 F_4(10)=\max\{F_3(10),\,F_4(3)+9\}=\max\{11,12\}=12.
@@ -1620,15 +1685,30 @@ F_4(10)=\max\{F_3(10),\,F_4(3)+9\}=\max\{11,12\}=12.
 </figure>
 <p>回溯从 <span class="arithmatex">\((4,10)\)</span> 开始。先取第 4 种，减掉重量 7，留在本层的 <span class="arithmatex">\((4,3)\)</span>。第 4、3 种都放不进去，依次退到 <span class="arithmatex">\((3,3)\)</span> 和 <span class="arithmatex">\((2,3)\)</span>。此时比较 <span class="arithmatex">\(F_1(3)=1\)</span> 和 <span class="arithmatex">\(F_2(0)+3=3\)</span>，再取一件第 2 种，到 <span class="arithmatex">\((2,0)\)</span> 结束。总重量 <span class="arithmatex">\(7+3=10\)</span>，总价值 <span class="arithmatex">\(9+3=12\)</span></p>
 <p>保留完整表，回溯时可以现场比较两个候选。0-1 背包取到物品 <span class="arithmatex">\(j\)</span> 后要同时减重量和物品编号，因为剩下的容量只能使用前 <span class="arithmatex">\(j-1\)</span> 种。若两条转移都达到最优值，顺着其中一条即可恢复一组最优解</p>
-<h3 id="_6">完全背包也能直接用容量做状态<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>课件的决策表 <span class="arithmatex">\(s_j(c)\)</span> 记录所选最优方案里编号最大的物品，空方案记 <span class="arithmatex">\(0\)</span>。若本格选「取一件 <span class="arithmatex">\(j\)</span>」，就记 <span class="arithmatex">\(j\)</span>。若选「跳过 <span class="arithmatex">\(j\)</span>」，则沿用 <span class="arithmatex">\(s_{j-1}(c)\)</span>。于是上例直接读 <span class="arithmatex">\(s_4(10)=4\)</span>、<span class="arithmatex">\(s_4(3)=2\)</span>，最后 <span class="arithmatex">\(s_2(0)=0\)</span>，得到件数向量 <span class="arithmatex">\((0,1,0,1)\)</span>。完整表有 <span class="arithmatex">\(\Theta(nW)\)</span> 个格子，每格常数次操作。回溯时物品编号最多降 <span class="arithmatex">\(n\)</span> 次，每次取物品都至少使剩余容量减少 <span class="arithmatex">\(1\)</span>，所以回溯用 <span class="arithmatex">\(O(n+W)\)</span> 时间</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="48" data-slide-crop="0.216,0.177,0.779,0.63">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=48" aria-label="完全背包的决策表，黄色格依次给出取第 4 种、取第 2 种和结束">查看课件原图</a>
+<figcaption>完全背包的决策表，黄色格依次给出取第 4 种、取第 2 种和结束</figcaption>
+</figure>
+
+<h3 id="_8">完全背包也能直接用容量做状态<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>设 <span class="arithmatex">\(G(c)\)</span> 为所有物品都可用、容量至多为 <span class="arithmatex">\(c\)</span> 时的最大价值。任意非空解都可以去掉一件重量为 <span class="arithmatex">\(w_j\)</span> 的物品，剩余部分仍可以使用所有物品，于是</p>
 <div class="arithmatex">\[
 G(c)=\max\bigl(\{0\}\cup\{G(c-w_j)+v_j:w_j\le c\}\bigr).
 \]</div>
 <p>从 <span class="arithmatex">\(c=0\)</span> 开始递增，让每个状态扫描全部物品。只记录容量时，0-1 背包无法区分同一剩余容量下已经选过哪些物品，所以需要在状态或循环层次中保留物品编号</p>
+<p>这个完全背包的转移也可以看成 DAG 上的最长路。顶点 <span class="arithmatex">\(0,\ldots,W\)</span> 记录已经计入的重量，放一件物品 <span class="arithmatex">\(i\)</span> 就沿 <span class="arithmatex">\(c\to c+w_i\)</span> 加上价值 <span class="arithmatex">\(v_i\)</span>。添上价值为 <span class="arithmatex">\(0\)</span> 的 <span class="arithmatex">\(c\to c+1\)</span> 边表示容量可以留空。从 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(W\)</span> 的最长路就是背包答案。每条边都使重量增加，按容量从小到大算即为拓扑顺序</p>
 <p>上述实现的时间为 <span class="arithmatex">\(O(n(W+1))\)</span>，一维工作空间为 <span class="arithmatex">\(O(W+1)\)</span>。二进制编码容量 <span class="arithmatex">\(W\)</span> 所需位数约为 <span class="arithmatex">\(\log_2 W\)</span>，所以这个时间界对输入位数而言是<strong>伪多项式</strong>。例如容量 <span class="arithmatex">\(2^b\)</span> 只需 <span class="arithmatex">\(b+1\)</span> 位表示，按容量填表却有 <span class="arithmatex">\(2^b+1\)</span> 格</p>
+<h3 id="_9">什么时候记忆化递归会少算<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=60">课件第 40–42 页</a></p>
+<p>直接从 <span class="arithmatex">\(G(W)\)</span> 递归求值，每次先查数组或字典，查不到才展开递推。这叫记忆化。若 <span class="arithmatex">\(W\)</span> 和所有 <span class="arithmatex">\(w_j\)</span> 都是 <span class="arithmatex">\(100\)</span> 的倍数，每次递归减去的也是 <span class="arithmatex">\(100\)</span> 的倍数，因此只会访问这些容量。逐格填表仍会算到所有中间整数。记忆化最坏也可能访问所有容量，时间上界仍是 <span class="arithmatex">\(O(n(W+1))\)</span>，并且要付出函数调用和保存递归栈的开销</p>
+<h3 id="_10">决定版和常见变体<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>0-1 背包的决定版给定目标价值 <span class="arithmatex">\(B\)</span>，问容量不超 <span class="arithmatex">\(W\)</span> 时能否至少拿到 <span class="arithmatex">\(B\)</span> 的价值。这是 NP 完全问题。按容量填表的伪多项式时间与这个结论并不冲突。若可以接受近似值，0-1 背包还有完全多项式时间近似方案，给定 <span class="arithmatex">\(\varepsilon&gt;0\)</span>，可得到至少为最优值 <span class="arithmatex">\((1-\varepsilon)\)</span> 倍的可行解</p>
+<p>课件列了三种约束变化。有限件数背包给第 <span class="arithmatex">\(j\)</span> 种物品加上件数上限。多背包要把物品分配给多个各有容量的背包。二维背包让同一件物品同时占用重量和体积，两项总量都要在各自的上限内</p>
 <h2 id="lcs">最长公共子序列（LCS）<a class="headerlink" href="#lcs" title="Permanent link">&para;</a></h2>
-<p>课件目录把本节写成 Longest Common Substring，正文的选取条件、转移和回溯都对应 <strong>Longest Common Subsequence</strong>。子序列只要求下标递增，可以跳过中间字符，子串要求连续。例如 <code>ABC</code> 与 <code>AC</code> 的最长公共子序列是 <code>AC</code>，最长公共子串长度是 <span class="arithmatex">\(1\)</span></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=67">课件第 45–55 页</a></p>
+<p>课件把本节写成 Longest Common Substring，正文的定义和递推对应 <strong>Longest Common Subsequence</strong>。设 <span class="arithmatex">\(X=(x_1,\ldots,x_m)\)</span>，如果能选出 <span class="arithmatex">\(1\le i_1&lt;\cdots&lt;i_k\le m\)</span>，使 <span class="arithmatex">\(z_t=x_{i_t}\)</span> 对每个 <span class="arithmatex">\(t\)</span> 都成立，那么 <span class="arithmatex">\(Z=(z_1,\ldots,z_k)\)</span> 是 <span class="arithmatex">\(X\)</span> 的子序列。公共子序列要求两串都能这样选。子串要求下标连续，例如 <code>ABC</code> 与 <code>AC</code> 的最长公共子序列是 <code>AC</code>，最长公共子串长度是 <span class="arithmatex">\(1\)</span></p>
+<p>直接枚举较短串 <span class="arithmatex">\(X\)</span> 的 <span class="arithmatex">\(2^m\)</span> 种选取方式，就能找出公共子序列。检查某个候选时，依次扫描 <span class="arithmatex">\(Y\)</span>，匹配上当前字符才移动候选串的指针，扫描 <span class="arithmatex">\(Y\)</span> 结束前匹配完整就算通过。每个候选最多花 <span class="arithmatex">\(O(n)\)</span>，总时间 <span class="arithmatex">\(O(n2^m)\)</span>。改用两个前缀的最优长度做状态，就可以复用多次出现的匹配问题</p>
 <p>令 <span class="arithmatex">\(L(i,j)\)</span> 为 <span class="arithmatex">\(X[1..i]\)</span> 和 <span class="arithmatex">\(Y[1..j]\)</span> 的最长公共子序列长度。空前缀对应 <span class="arithmatex">\(L(i,0)=L(0,j)=0\)</span></p>
 <ul>
 <li>若 <span class="arithmatex">\(x_i=y_j\)</span>，可在两个更短前缀的一组 LCS 后面加上这个字符。任意公共子序列若用了任一末尾位置，去掉它的最后一个字符后，剩余部分就在两个更短前缀中。若两个末尾位置都没用，整个序列都在更短前缀中。两种情况下长度都至多为 <span class="arithmatex">\(L(i-1,j-1)+1\)</span></li>
@@ -1641,6 +1721,7 @@ L(i-1,j-1)+1,&amp;x_i=y_j,\\
 \max\{L(i-1,j),L(i,j-1)\},&amp;x_i\ne y_j.
 \end{cases}
 \]</div>
+<p>按行从上到下、每行从左到右填表，计算某格时，上、左、左上都已算过。课件同时维护方向表 <span class="arithmatex">\(s(i,j)\)</span>。尾字符相等时记 ↖，比较两个候选时记下取值对应的 ↑ 或 ←。若两边同长，伪代码固定记 ↑</p>
 <h3 id="lcs-trace">长度是 4，具体是哪四个字符？<a class="headerlink" href="#lcs-trace" title="Permanent link">&para;</a></h3>
 <p>表里行号 <span class="arithmatex">\(i\)</span> 表示还在看的 <span class="arithmatex">\(X\)</span> 前缀长度，列号 <span class="arithmatex">\(j\)</span> 对应 <span class="arithmatex">\(Y\)</span>。因此<strong>向上</strong>只去掉 <span class="arithmatex">\(X\)</span> 的最后一个字符，<strong>向左</strong>只去掉 <span class="arithmatex">\(Y\)</span> 的最后一个字符。两边的尾字符相等时可以把它们配成一对，<strong>向左上</strong>各退一格，并记下这个字符。尾字符不同时，选上方或左方与当前格长度相同的一格</p>
 <p>用课件里的 <span class="arithmatex">\(X=\texttt{ABCBDAB}\)</span>、<span class="arithmatex">\(Y=\texttt{BDCABA}\)</span> 走一遍。右下角 <span class="arithmatex">\((7,6)\)</span> 的长度是 <span class="arithmatex">\(4\)</span>，上方和左方的长度也都是 <span class="arithmatex">\(4\)</span>，所以两边都能走。表中沿课件的路径，先向上跳过 <span class="arithmatex">\(X\)</span> 末尾的 <code>B</code></p>
@@ -1710,8 +1791,15 @@ L(i-1,j-1)+1,&amp;x_i=y_j,\\
 
 <p>填表花 <span class="arithmatex">\(\Theta(mn)\)</span> 时间及 <span class="arithmatex">\(\Theta(mn)\)</span> 空间，回溯至多走 <span class="arithmatex">\(m+n\)</span> 步。只需要长度时，可用滚动行把额外空间降为 <span class="arithmatex">\(\Theta(\min(m,n))\)</span></p>
 <p>若题目确实要<strong>最长公共子串</strong>，定义 <span class="arithmatex">\(S(i,j)\)</span> 为以 <span class="arithmatex">\(x_i\)</span> 和 <span class="arithmatex">\(y_j\)</span> 同时结尾的最长公共后缀长度。相等时令 <span class="arithmatex">\(S(i,j)=S(i-1,j-1)+1\)</span>，不相等时清零。全表最大值是答案，因为公共子串可以结束在任意位置</p>
+<p>课件最后提到的广义后缀树用于寻找连续的公共子串，在可线性构建后缀树的字母表条件下，时间与字符串的总长度成正比。若把本节的公共子序列推广到固定的 <span class="arithmatex">\(k\)</span> 个字符串，则要记录 <span class="arithmatex">\(k\)</span> 个前缀长度，长度为 <span class="arithmatex">\(n_1,\ldots,n_k\)</span> 的输入对应 <span class="arithmatex">\(\prod_{i=1}^k(n_i+1)\)</span> 个格子。末尾字符全部相同就一起取，否则要比较丢掉哪一个前缀的末尾</p>
 <h2 id="edit-distance">编辑距离（Edit Distance）<a class="headerlink" href="#edit-distance" title="Permanent link">&para;</a></h2>
-<p>给定两个字符串 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span>，求将 <span class="arithmatex">\(X\)</span> 变成 <span class="arithmatex">\(Y\)</span> 所需的最小代价。每次可以删除一个字符、插入一个字符或替换一个字符。标准 Levenshtein 距离中三种编辑各花 <span class="arithmatex">\(1\)</span>，匹配相同字符花 <span class="arithmatex">\(0\)</span></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=87">课件第 57–68 页</a></p>
+<p>拼写检查器发现一个不认识的词时，需要比较它和字典里的候选词有多接近。编辑距离通过计算改动次数来定义这种接近程度。给定两个字符串 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span>，每次可以删除一个字符、插入一个字符或替换一个字符，目标是以最小代价把 <span class="arithmatex">\(X\)</span> 变成 <span class="arithmatex">\(Y\)</span>。课件提到 Levenshtein 在 1966 年提出的距离和 1970 年的 Needleman–Wunsch 序列对齐算法。这里的标准 Levenshtein 距离中三种编辑各花 <span class="arithmatex">\(1\)</span>，匹配相同字符花 <span class="arithmatex">\(0\)</span></p>
+<p>单位代价下，这个量确实是距离。改动次数非负，两串相同才有距离 <span class="arithmatex">\(0\)</span>。倒着执行一套最优编辑，插入和删除互换、替换逆向执行，次数相同，所以距离对称。先从 <span class="arithmatex">\(X\)</span> 变成 <span class="arithmatex">\(Z\)</span>，再从 <span class="arithmatex">\(Z\)</span> 变成 <span class="arithmatex">\(Y\)</span>，也给出一种从 <span class="arithmatex">\(X\)</span> 到 <span class="arithmatex">\(Y\)</span> 的方案，因此两段最短距离之和至少是 <span class="arithmatex">\(X\)</span> 到 <span class="arithmatex">\(Y\)</span> 的最短距离</p>
+<p>把两串上下对齐时，可以在任一行插入空位。相同字符对齐代价是 <span class="arithmatex">\(0\)</span>，不同字符是一处替换，一侧为空是一处插入或删除。比如课件还给出下面的对齐，其中有一次替换和四个空位，总代价为 <span class="arithmatex">\(5\)</span>。同一对字符串可以有多种对齐，我们要求代价最小的一种</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>- S N O W - Y
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>S U N - - N Y
+</code></pre></div>
 <p>设 <span class="arithmatex">\(D(i,j)\)</span> 是把 <span class="arithmatex">\(X[1..i]\)</span> 变成 <span class="arithmatex">\(Y[1..j]\)</span> 的最小代价。从两串的对齐结果考虑最后一列</p>
 <table>
 <thead>
@@ -1739,6 +1827,7 @@ L(i-1,j-1)+1,&amp;x_i=y_j,\\
 </tr>
 </tbody>
 </table>
+<p>固定最后一列，前面的对齐就应该是对应两个前缀的最低代价方案，否则把前面的部分换掉还能再省。若一边的前缀为空，只能把另一边全部插入或全部删除</p>
 <div class="arithmatex">\[
 \begin{aligned}
 D(i,0)&amp;=i,\qquad D(0,j)=j,\\
@@ -1750,7 +1839,7 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 \end{aligned}
 \]</div>
 <p>若插入、删除或替换的代价另有定义，把各分支的 <span class="arithmatex">\(1\)</span> 换成相应代价，边界也改为把某一边整个插入或删除的总代价</p>
-<h3 id="_7">怎么从距离表读出编辑操作？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_11">怎么从距离表读出编辑操作？<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>课件把目标串 <code>SUNNY</code> 放在行、原串 <code>SNOWY</code> 放在列。按这里的定义，<span class="arithmatex">\(D(i,j)\)</span> 要在图中找第 <span class="arithmatex">\(j\)</span> 行、第 <span class="arithmatex">\(i\)</span> 列，两个空前缀都从下标 <span class="arithmatex">\(0\)</span> 开始</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="103" data-slide-crop="0.1543414,0.1923115,0.9205362,0.6357303">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=103" aria-label="编辑距离表和标出的最优回溯路径">查看课件原图</a>
@@ -1800,11 +1889,20 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 </tbody>
 </table>
 <p>回溯从最后一列对齐走到第一列。反转各列后得到下面的对齐，三次编辑对应总距离 <span class="arithmatex">\(3\)</span></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>S - N O W Y
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>S U N N - Y
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>S - N O W Y
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>S U N N - Y
 </code></pre></div>
-<p>按前缀长度填表，时间和完整表空间均为 <span class="arithmatex">\(\Theta(mn)\)</span>。从 <span class="arithmatex">\((m,n)\)</span> 沿取到最小值的转移回溯，可以还原一种对齐。只求距离时，保留相邻两行即可，短串作列可用 <span class="arithmatex">\(\Theta(\min(m,n))\)</span> 额外空间</p>
-<h2 id="_8">按状态数和转移数分析<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="_12">把编辑距离看成网格上的最短路<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>在前缀网格里，把 <span class="arithmatex">\(i\)</span> 当行号、<span class="arithmatex">\(j\)</span> 当列号。向下从 <span class="arithmatex">\((i-1,j)\)</span> 到 <span class="arithmatex">\((i,j)\)</span> 表示删除 <span class="arithmatex">\(X\)</span> 的下一个字符，向右表示插入 <span class="arithmatex">\(Y\)</span> 的下一个字符，斜向右下表示匹配或替换。给前两种边权 <span class="arithmatex">\(1\)</span>，斜边按字符是否相同给 <span class="arithmatex">\(0\)</span> 或 <span class="arithmatex">\(1\)</span>。每步都在增加至少一个前缀长度，所以网格是 DAG，答案是从 <span class="arithmatex">\((0,0)\)</span> 到 <span class="arithmatex">\((m,n)\)</span> 的最短路长度</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="104" data-slide-crop="0.135,0.274,0.924,0.839">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=104" aria-label="图中纵轴是 SUNNY，横轴是 SNOWY，和上面例子的变换方向相反。绿色斜边匹配相同字符，代价为 0">查看课件原图</a>
+<figcaption>图中纵轴是 SUNNY，横轴是 SNOWY，和上面例子的变换方向相反。绿色斜边匹配相同字符，代价为 0</figcaption>
+</figure>
+
+<p>在这张图上从左上角出发，先匹配 S，向下删掉 U，匹配 N，斜着把第二个 N 换成 O，向右插入 W，最后匹配 Y。三次有代价的操作，和反方向的距离一样。</p>
+<p>按行或按列递增填表，都能保证本格的三个前驱已经算完。时间和完整表空间均为 <span class="arithmatex">\(\Theta(mn)\)</span>。回溯这条最短路能还原一种最优对齐。只求距离时，保留相邻两行即可，短串作列可用 <span class="arithmatex">\(\Theta(\min(m,n))\)</span> 额外空间</p>
+<h2 id="_13">按状态数和转移数分析<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=107">课件第 70–78 页</a></p>
 <p>同样是一维状态，LIS 每个位置要枚举前驱，最坏总计 <span class="arithmatex">\(\Theta(n^2)\)</span>。最大连续区间和每个位置只比较两种选择，因此是 <span class="arithmatex">\(\Theta(n)\)</span>。状态的维数只能用来数格子，还要把计算每格所需的工作加起来</p>
 <table>
 <thead>
@@ -1816,9 +1914,9 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 </thead>
 <tbody>
 <tr>
-<td>一个结尾或前缀</td>
-<td>LIS、最大连续区间和、图像压缩</td>
-<td>更靠前的位置</td>
+<td>一个顶点、结尾或前缀</td>
+<td>DAG 最短路、LIS、最大连续区间和、图像压缩</td>
+<td>拓扑序中更靠前的状态</td>
 </tr>
 <tr>
 <td>同一序列的左右端点</td>
@@ -1837,8 +1935,9 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 </tr>
 </tbody>
 </table>
-<p>这些依赖都可以画成 DAG。记忆化递归由目标状态反向访问前驱，首次遇到时求值并缓存。迭代填表则按拓扑序推进。当每步都能证明某个局部选择可以出现在全局最优解中，就可以按<a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法</a>直接作出选择。动态规划会比较保留在状态转移中的各个候选，并复用已经算过的子问题</p>
-<h2 id="_9">相关笔记<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>再看每个状态的转移代价。ROI 有 <span class="arithmatex">\(O(n(m+1))\)</span> 格，每格还要枚举分给最后一个项目的硬币数。按物品与容量二维建模的背包也有两维，每格却只比较两个候选。代码的循环层数要从状态和转移一起数</p>
+<p>这些依赖都可以画成 DAG。记忆化递归由目标状态反向访问前驱，首次遇到时求值并缓存。迭代填表则按拓扑序推进。例如朴素递归求 Fibonacci 数会反复重算同一个下标，按下标缓存后，每个下标只求一次，总时间降到线性。当每步都能证明某个局部选择可以出现在全局最优解中，就可以按<a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法</a>直接作出选择。动态规划要证明的是状态保留了后续需要的信息，转移枚举了所有会影响最优值的情况</p>
+<h2 id="_14">相关笔记<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../%E5%BC%95%E8%AE%BA/">引论</a></li>
 <li><a href="../08-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%80/">动态规划（一）</a></li>

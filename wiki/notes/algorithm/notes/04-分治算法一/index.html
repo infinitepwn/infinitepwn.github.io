@@ -1324,15 +1324,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#poj-2299" class="md-nav__link">
-    <span class="md-ellipsis">
-      POJ 2299：归并时为什么加 lena - i
-    </span>
-  </a>
-
-</li>
-
-          <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       快速排序：先把元素放到正确的一侧
@@ -1389,15 +1380,6 @@
     <nav class="md-nav" aria-label="选择问题">
       <ul class="md-nav__list">
         
-          <li class="md-nav__item">
-  <a href="#poj-2388" class="md-nav__link">
-    <span class="md-ellipsis">
-      POJ 2388 放在中间的数就是中位数吗
-    </span>
-  </a>
-
-</li>
-
           <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1467,15 +1449,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#poj-1723" class="md-nav__link">
-    <span class="md-ellipsis">
-      POJ 1723：横坐标为什么先排序再减下标
-    </span>
-  </a>
-
-</li>
-
       </ul>
     </nav>
   
@@ -1514,6 +1487,48 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      扩展练习
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="扩展练习">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#poj-2299" class="md-nav__link">
+    <span class="md-ellipsis">
+      POJ 2299：归并时为什么加 lena - i
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#poj-2388" class="md-nav__link">
+    <span class="md-ellipsis">
+      POJ 2388 放在中间的数就是中位数吗
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#poj-1723" class="md-nav__link">
+    <span class="md-ellipsis">
+      POJ 1723：横坐标为什么先排序再减下标
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
     </ul>
   
 </nav>
@@ -1552,49 +1567,34 @@
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf">课程 PPT</a> · <a href="../../%E6%8E%92%E5%BA%8F/">排序</a> · <a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">递推关系</a> · <a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">分治算法（二）</a></p>
 <p>规模缩小之后，先确认子问题保留了哪些条件，再看怎么用子问题的答案得到原问题的答案。归并排序把工作留给合并，快速排序把工作提前到划分，选择问题还能直接丢掉一边</p>
 <h2 id="_1">分解、求解、合并<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>若子问题规模为 <span class="arithmatex">\(n_1,\ldots,n_k\)</span>，划分与合并的时间为 <span class="arithmatex">\(f(n)\)</span>，则总时间为</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=3">课件第 3–17 页</a></p>
+<p>课件从西方的 <em>divide et impera</em>（分而治之）和《孙子兵法》里的“敌则能分之”讲起。把一个难处理的整体分开，各个部分就容易分别处理。用在算法里还得多问一句，分开以后，加上把答案合回去的工夫，总共能省多少？</p>
+<p>例如把六份作业拆成三天来做，为什么总工作量没有减少？因为每份作业本来就能独立完成，拆开后仍要做六份。归并排序有收益，因为两段先各自排好以后，合并时只看两个队首就能找出下一个最小值</p>
+<p>分治可以按三步写。<strong>分解（divide）</strong>把问题拆成规模更小、能分别求解的同类问题。<strong>求解（conquer）</strong>递归处理，规模小到阈值就直接算。<strong>合并（combine）</strong>把子问题的答案拼成原问题的答案</p>
+<p>若子问题规模为 <span class="arithmatex">\(n_1,\ldots,n_k\)</span>，划分与合并的时间为 <span class="arithmatex">\(f(n)\)</span>，则 <span class="arithmatex">\(T(n)=\sum_i T(n_i)+f(n)\)</span>，还要写清最小规模的代价。常见的两类递推是</p>
 <div class="arithmatex">\[
-T(n)=\sum_{i=1}^{k}T(n_i)+f(n)
+\sum_{i=1}^{k}a_iT(n-i)+f(n)
+\qquad\text{和}\qquad
+aT(n/b)+f(n)
 \]</div>
+<p>前者中的 <span class="arithmatex">\(a_i\)</span> 是规模为 <span class="arithmatex">\(n-i\)</span> 的子问题个数，通常用逐次展开或递归树。后者有 <span class="arithmatex">\(a\)</span> 个规模为 <span class="arithmatex">\(n/b\)</span> 的子问题，满足条件时可用主定理</p>
 <ul>
-<li>汉诺塔要处理两个规模为 <span class="arithmatex">\(n-1\)</span> 的子问题。移动最大盘前，必须先把上面 <span class="arithmatex">\(n-1\)</span> 个盘全部移开，移动后再把它们移到目标柱，最少 <span class="arithmatex">\(2^n-1\)</span> 步</li>
-<li>二分查找只保留一半。对有序数组，若目标小于中点就进左边，若大于中点就进右边，相等立即返回。最坏 <span class="arithmatex">\(\Theta(\log n)\)</span> 次比较</li>
+<li><strong>汉诺塔</strong>先移动顶部 <span class="arithmatex">\(n-1\)</span> 个盘，再移动最大盘，最后把 <span class="arithmatex">\(n-1\)</span> 个盘叠回去。<span class="arithmatex">\(T(n)=2T(n-1)+1\)</span>，且 <span class="arithmatex">\(T(1)=1\)</span>，于是 <span class="arithmatex">\(T(2)=3,T(3)=7\)</span>，一般为 <span class="arithmatex">\(2^n-1\)</span></li>
+<li><strong>二分查找</strong>每次只留一半。课件用闭区间 <span class="arithmatex">\([l,r]\)</span>，遇到 <span class="arithmatex">\(x\le A[m]\)</span> 就保留 <span class="arithmatex">\([l,m]\)</span>，否则保留 <span class="arithmatex">\([m+1,r]\)</span>，直到区间只剩一个数才检查是否命中。每层一次比较，<span class="arithmatex">\(W(n)=W(\lceil n/2\rceil)+1\)</span>，<span class="arithmatex">\(W(1)=1\)</span></li>
 </ul>
 <h2 id="_2">归并排序与快速排序<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=25">课件第 19–31 页</a></p>
 <h3 id="_3">归并排序：先排好，再合起来<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>按下标把序列分成两半，分别排好。合并时，左右两段各用一个指针，当前较小的段首元素就是所有未输出元素中的最小值</p>
 <p>例如合并 <span class="arithmatex">\([2,5,7]\)</span> 与 <span class="arithmatex">\([1,3,5,8]\)</span>，每次只看两个段首，依次输出 <span class="arithmatex">\(1,2,3,5,5,7,8\)</span>。相等时先取左段的 <span class="arithmatex">\(5\)</span>，可以保留相等元素在输入中的顺序，因此这种实现是稳定的</p>
+<p>课件还把合并本身写成递归。若一段空了，直接取另一段余下的元素。否则先输出较小的段首，再把剩下的两段交给同一个函数。实现时传下标并共用输出缓冲区，每次只向前挪一个下标，合并总时间为 <span class="arithmatex">\(\Theta(n)\)</span></p>
+<p>也可以从单个元素往上合并。沿用课件的 <span class="arithmatex">\([10,2,5,3,7,13,1,6]\)</span>，先得到 <span class="arithmatex">\([2,10],[3,5],[7,13],[1,6]\)</span>，再合成 <span class="arithmatex">\([2,3,5,10]\)</span> 和 <span class="arithmatex">\([1,6,7,13]\)</span>，最后合成整段。每一轮把有序段的长度翻倍</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="30" data-slide-crop="0.2,0.36,0.797,0.978">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=30" aria-label="从上往下读，每次把两个相邻的有序段合在一起，段长从 1 翻倍到 8">查看课件原图</a>
+<figcaption>从上往下读，每次把两个相邻的有序段合在一起，段长从 1 翻倍到 8</figcaption>
+</figure>
+
 <p>每层合并的总长度为 <span class="arithmatex">\(n\)</span>，层数为 <span class="arithmatex">\(\Theta(\log n)\)</span>。常见数组实现花 <span class="arithmatex">\(\Theta(n\log n)\)</span> 时间和 <span class="arithmatex">\(\Theta(n)\)</span> 辅助空间。对于 <span class="arithmatex">\(n=2^k\)</span>，最坏比较次数为 <span class="arithmatex">\(n\log_2 n-n+1\)</span>，推导见 <a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">Lecture 3</a></p>
-<h3 id="poj-2299">POJ 2299：归并时为什么加 lena - i<a class="headerlink" href="#poj-2299" title="Permanent link">&para;</a></h3>
-<p>假设数组是 <span class="arithmatex">\([99,2,4,1,2,9]\)</span>，这次只排 <span class="arithmatex">\([l,r)=[1,5)\)</span>，也就是下标 <span class="arithmatex">\(1,2,3,4\)</span>。<span class="arithmatex">\(r\)</span> 是结束边界，区间长度直接写成 <span class="arithmatex">\(r-l=4\)</span>。取 <span class="arithmatex">\(\text{mid}=3\)</span>，左段 <span class="arithmatex">\([1,3)\)</span> 是 <span class="arithmatex">\([2,4]\)</span>，右段 <span class="arithmatex">\([3,5)\)</span> 是 <span class="arithmatex">\([1,2]\)</span>。代码里传给 <code>merge</code> 的 <code>a + l</code>、<code>a + mid</code> 是两段首元素的地址。所以 <code>merge</code> 内的左段 <code>a[0]</code> 读到原数组的 <code>a[1]</code>，右段 <code>b[0]</code> 读到原数组的 <code>a[3]</code>，两段都可以从下标 <span class="arithmatex">\(0\)</span> 开始扫描</p>
-<p>递归已经数过左右两段内部的逆序对，这次只数跨两段的。左段元素在原数组中的位置都早于右段。当 <code>a[i] &gt; b[j]</code> 时，左段已排好，从 <code>a[i]</code> 到最后的数都大于 <code>b[j]</code>。这些位置共有 <code>lena - i</code> 个，所以右边这个数只取一次，就能把这批逆序对都计入</p>
-<table>
-<thead>
-<tr>
-<th>比较的两个数</th>
-<th>取出的数</th>
-<th>新增逆序对</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>左 <span class="arithmatex">\(2\)</span>、右 <span class="arithmatex">\(1\)</span></td>
-<td>右 <span class="arithmatex">\(1\)</span></td>
-<td>左边剩 <span class="arithmatex">\(2,4\)</span>，加 <span class="arithmatex">\(2\)</span></td>
-</tr>
-<tr>
-<td>左 <span class="arithmatex">\(2\)</span>、右 <span class="arithmatex">\(2\)</span></td>
-<td>左 <span class="arithmatex">\(2\)</span></td>
-<td>相等，加 <span class="arithmatex">\(0\)</span></td>
-</tr>
-<tr>
-<td>左 <span class="arithmatex">\(4\)</span>、右 <span class="arithmatex">\(2\)</span></td>
-<td>右 <span class="arithmatex">\(2\)</span></td>
-<td>左边剩 <span class="arithmatex">\(4\)</span>，加 <span class="arithmatex">\(1\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>逆序要求严格大于，所以 <code>a[i] &lt;= b[j]</code> 时先取左边。手算时可以试试最后剩下的 <span class="arithmatex">\(4\)</span> 为什么能直接放回去。计数用 <code>long long</code>，因为 <span class="arithmatex">\(100000\)</span> 个数完全倒序就有 <span class="arithmatex">\(100000\times99999/2=4\,999\,950\,000\)</span> 个逆序对，超过了有符号 32 位整数上限</p>
 <h3 id="_4">快速排序：先把元素放到正确的一侧<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>先从当前区间取一个元素值作为枢轴 <span class="arithmatex">\(p\)</span>。枢轴取首元素、末元素或者随机元素都可以，划分规则相同。真中位数能把互异元素分得最均衡，枢轴越接近两端，留下的某一侧就可能越大</p>
 <p>划分只确定元素相对 <span class="arithmatex">\(p\)</span> 的位置。左边的 <span class="arithmatex">\(2,1\)</span> 即使还逆序，也满足两个数均小于 <span class="arithmatex">\(p\)</span>。快速排序接下来会把左右两段分别排好</p>
@@ -1725,8 +1725,16 @@ T(n)=\sum_{i=1}^{k}T(n_i)+f(n)
 </tbody>
 </table>
 <p>固定取首元素时，已排序的互异数组会不断产生大小为 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(n-1\)</span> 的子问题。三路划分遇到全相等数组只扫描一轮。上表的分析依据是互异键，此时每个中段只有一个元素</p>
+<p>平均比较次数可以按枢轴排第几来算。令 <span class="arithmatex">\(C_n\)</span> 表示规模为 <span class="arithmatex">\(n\)</span> 时的期望比较次数。枢轴排第 <span class="arithmatex">\(j+1\)</span> 时，拿掉枢轴后两侧的规模是 <span class="arithmatex">\(j\)</span> 和 <span class="arithmatex">\(n-1-j\)</span>。若各个名次等可能，划分时对其余元素各做一次比较，则</p>
+<div class="arithmatex">\[
+C_n=n-1+\frac1n\sum_{j=0}^{n-1}(C_j+C_{n-1-j})
+=n-1+\frac2n\sum_{j=0}^{n-1}C_j,\qquad C_0=C_1=0
+\]</div>
+<p>这就是上一讲用错位相减解出的递推，结果为 <span class="arithmatex">\(\Theta(n\log n)\)</span></p>
 <h2 id="_7">芯片检测：丢掉一批芯片以后，怎么保证好芯片依然占多数<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=41">课件第 33–44 页</a></p>
 <p>有 <span class="arithmatex">\(n\)</span> 枚芯片，好芯片严格超过一半。任取两枚互测，好芯片的报告总是准确，坏芯片可以随意报告</p>
+<p>最直接的做法是先挑一枚，让其余芯片评价它。若判定它坏就丢掉，再对下一枚做同样的事。最坏可能先挑中 <span class="arithmatex">\(\Theta(n)\)</span> 枚坏芯片，每次仍要问 <span class="arithmatex">\(\Theta(n)\)</span> 枚芯片，总测试数为 <span class="arithmatex">\(\Theta(n^2)\)</span>。成对互测可以一轮处理整批芯片</p>
 <table>
 <thead>
 <tr>
@@ -1762,14 +1770,14 @@ T(n)=\sum_{i=1}^{k}T(n_i)+f(n)
 <p>蓝色虚线把芯片分成一对一对，最右边的问号是落单者，单独测试后再决定是返回它还是继续配对</p>
 <p>如果剩余芯片数是奇数，先取落单芯片 <span class="arithmatex">\(x\)</span>，让其他所有芯片报告 <span class="arithmatex">\(x\)</span> 的好坏。<span class="arithmatex">\(x\)</span> 是好的时候，至少一半的报告为好。<span class="arithmatex">\(x\)</span> 是坏的时候，超过一半的报告为坏。所以前一种情况可以直接返回 <span class="arithmatex">\(x\)</span>，后一种情况丢掉 <span class="arithmatex">\(x\)</span> 再配对</p>
 <p>每轮花 <span class="arithmatex">\(O(n)\)</span> 次测试，最多保留约一半，最坏共 <span class="arithmatex">\(\Theta(n)\)</span> 次测试。只剩一两枚时，由严格过半可知它们都是好的</p>
+<p>课件的算法在只剩三四枚时还能提前停。此时至多一枚坏芯片，任取一对互测。若互称好，这一对都好。其他报告组合说明这一对里已经有坏芯片，取配对之外的任一枚即可</p>
 <h2 id="_8">选择问题<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=61">课件第 47–90 页</a></p>
 <p>把数从小到大排好，第几个数就是第几小，这个位次叫秩。比如 <span class="arithmatex">\([5,1,3]\)</span> 排完后是 <span class="arithmatex">\([1,3,5]\)</span>，中位数就是中间的 <span class="arithmatex">\(3\)</span>，也就是第 <span class="arithmatex">\(2\)</span> 小。遇到重复值时每一个都占一个位置，例如 <span class="arithmatex">\([2,2,5,9]\)</span> 的第 <span class="arithmatex">\(2\)</span> 小仍然是 <span class="arithmatex">\(2\)</span></p>
 <p>如果共有奇数个元素，中位数是第 <span class="arithmatex">\((n+1)/2\)</span> 小，对应从 <span class="arithmatex">\(0\)</span> 开始的下标 <span class="arithmatex">\(\lfloor n/2\rfloor\)</span>。偶数个数有两个中间位置，第 <span class="arithmatex">\(n/2\)</span> 小和第 <span class="arithmatex">\(n/2+1\)</span> 小。题目可能取靠左的、靠右的，或者取这两个数的平均</p>
-<h3 id="poj-2388">POJ 2388 放在中间的数就是中位数吗<a class="headerlink" href="#poj-2388" title="Permanent link">&para;</a></h3>
-<p>取五个数 <span class="arithmatex">\([1,2,100,3,4]\)</span>。左边最大的 <span class="arithmatex">\(2\)</span> 小于右边最小的 <span class="arithmatex">\(3\)</span>，放在正中间的却是整组最大的 <span class="arithmatex">\(100\)</span>。还缺一个条件，<strong>中间这个数自己也要夹在左右两组之间</strong></p>
-<p>要判断一个候选值 <span class="arithmatex">\(p\)</span> 是不是第 3 小，可以直接数有几个数比它小，又有几个数等于它。如果比它小的有 2 个，等于它的有 1 个，它就占第 3 名。如果比它小的有 1 个，等于它的有 3 个，它就同时占了第 2、3、4 名，中位数也还是它</p>
-<p>试试把下面快速选择演示的数组改成题目样例 <code>2, 4, 1, 3, 5</code>，目标填 <code>3</code>。第一轮拿 <span class="arithmatex">\(2\)</span> 划分，只有 <span class="arithmatex">\(1\)</span> 比它小。划掉 <span class="arithmatex">\(1,2\)</span> 以后，原来的第 3 小就变成了其余三个数里最小的那个。剩下的 <span class="arithmatex">\(4\)</span> 和 <span class="arithmatex">\(5\)</span> 谁排在谁前面，对答案已经没有影响</p>
+<p>课件用极端值说明中位数的特点。例如 <span class="arithmatex">\([1,1,1,1,1]\)</span> 的最后一项改成 <span class="arithmatex">\(101\)</span>，平均值从 <span class="arithmatex">\(1\)</span> 变成 <span class="arithmatex">\(21\)</span>，中位数仍是 <span class="arithmatex">\(1\)</span>。因为最大值变了，中间位置上的值没有动</p>
 <h3 id="_9">同时找最大值和最小值<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>只求最大值时，扫描一遍，用 <span class="arithmatex">\(n-1\)</span> 次比较更新当前最大值。每次比较至多排除一个最大值候选，因此 <span class="arithmatex">\(n-1\)</span> 次已经足够且必要。求最小值同理</p>
 <p>两个独立扫描需要 <span class="arithmatex">\(2n-2\)</span> 次比较。先让元素两两比较，每对较小者只与当前最小值比较，较大者只与当前最大值比较</p>
 <ul>
 <li><span class="arithmatex">\(n\)</span> 为偶数时，第一对花 <span class="arithmatex">\(1\)</span> 次比较完成初始化，其余每对花 <span class="arithmatex">\(3\)</span> 次，共 <span class="arithmatex">\(3n/2-2\)</span> 次</li>
@@ -1780,6 +1788,7 @@ T(n)=\sum_{i=1}^{k}T(n_i)+f(n)
 <p>把互异元素排成淘汰赛，冠军用 <span class="arithmatex">\(n-1\)</span> 次比较找出。第二大的元素只能输给最大值，因此只需要在冠军的直接对手里找最大值</p>
 <p>例如 <span class="arithmatex">\([5,3,6,7,2,1,4,8]\)</span> 按相邻位置配对，<span class="arithmatex">\(8\)</span> 依次击败 <span class="arithmatex">\(4,2,7\)</span>，在这三者中取最大得到 <span class="arithmatex">\(7\)</span>。平衡淘汰赛的冠军最多打 <span class="arithmatex">\(\lceil\log_2 n\rceil\)</span> 场，总比较次数最多为 <span class="arithmatex">\(n+\lceil\log_2 n\rceil-2\)</span>，<span class="arithmatex">\(n\)</span> 为 <span class="arithmatex">\(2\)</span> 的整数次幂时每条路径都达到这个场数</p>
 <h3 id="quickselect">Quickselect：只递归到目标所在的一侧<a class="headerlink" href="#quickselect" title="Permanent link">&para;</a></h3>
+<p>直接找第 <span class="arithmatex">\(k\)</span> 小有两种入手办法。反复扫描并删掉当前最小值，最多花 <span class="arithmatex">\(O(kn)\)</span>。先排序再取对应下标，花 <span class="arithmatex">\(O(n\log n)\)</span>。Quickselect 根据枢轴的名次范围，缩小下一轮需要处理的区间</p>
 <p>跟着下面的演示找 <span class="arithmatex">\([9,2,5,2,7,2,5,1]\)</span> 的第 <span class="arithmatex">\(5\)</span> 小。演示每轮取当前区间的第一个数当枢轴，用它把数分成小于、等于和大于三段</p>
 <ol>
 <li>第一轮先用 <span class="arithmatex">\(9\)</span>。其他七个数都比它小，所以去左段继续找第 <span class="arithmatex">\(5\)</span> 小</li>
@@ -1855,28 +1864,21 @@ T(n)=\sum_{i=1}^{k}T(n_i)+f(n)
 <h4 id="_11">为什么五个一组能保住线性时间<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
 <p>只要一个五元组的中位数 <span class="arithmatex">\(\ge p\)</span>，从这个中位数往大的一边数，连同它自己就是三个 <span class="arithmatex">\(\ge p\)</span> 的数。设共有 <span class="arithmatex">\(m=\lceil n/5\rceil\)</span> 组，至少 <span class="arithmatex">\(\lfloor m/2\rfloor\)</span> 个组中位数满足这个条件。先扣掉可能不满五个的最后一组，仍能数出至少 <span class="arithmatex">\(3(\lfloor m/2\rfloor-1)=3n/10-O(1)\)</span> 个元素 <span class="arithmatex">\(\ge p\)</span>。从中位数往小的一边数，也能找到同样多的元素 <span class="arithmatex">\(\le p\)</span></p>
 <p>如果递归进入 <span class="arithmatex">\(L\)</span>，所有 <span class="arithmatex">\(\ge p\)</span> 的元素都会被排除。如果进 <span class="arithmatex">\(R\)</span>，所有 <span class="arithmatex">\(\le p\)</span> 的元素都会被排除。因此两侧各自最多有 <span class="arithmatex">\(7n/10+O(1)\)</span> 个元素。这个计数也覆盖重复键，因为等值元素会一起进入中间段</p>
+<p>沿用课件的整齐情况，若有 <span class="arithmatex">\(2r+1\)</span> 个完整五元组、元素互异，则枢轴 <span class="arithmatex">\(p\)</span> 所在的组里已有两个数大于它。另有 <span class="arithmatex">\(r\)</span> 组的中位数大于 <span class="arithmatex">\(p\)</span>，每组至少贡献三个更大的数，共有至少 <span class="arithmatex">\(3r+2\)</span> 个数大于 <span class="arithmatex">\(p\)</span>。排除这些数和 <span class="arithmatex">\(p\)</span>，左边至多剩 <span class="arithmatex">\(5(2r+1)-(3r+2)-1=7r+2\)</span> 个数。右边的上界相同</p>
 <div class="arithmatex">\[
 T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 \]</div>
 <p>两个递归规模之和是 <span class="arithmatex">\(0.9n+O(1)\)</span>。对足够大的 <span class="arithmatex">\(n\)</span>，用归纳假设把它们的时间分别压到各自规模的 <span class="arithmatex">\(c\)</span> 倍，就有 <span class="arithmatex">\(T(n)\le0.9cn+O(c)+O(n)\)</span>，取足够大的 <span class="arithmatex">\(c\)</span> 即得 <span class="arithmatex">\(T(n)=O(n)\)</span>。根结点要扫描数组，所以最坏时间为 <span class="arithmatex">\(\Theta(n)\)</span></p>
+<p>从课件的递归树看，略去取整时，每个父问题分给子调用的总规模至多是自己的 <span class="arithmatex">\(9/10\)</span>。各层总工作量上界依次是 <span class="arithmatex">\(cn,0.9cn,0.9^2cn,\ldots\)</span>。每层都比上一层少一成，加起来还是线性级</p>
 <p>如果每组三个，类似的上界是 <span class="arithmatex">\(T(n/3)+T(2n/3)+O(n)\)</span>，这一层的规模上界不再以固定倍率下降，照此推只能得到 <span class="arithmatex">\(O(n\log n)\)</span></p>
+<p>课件还提到 IntroSelect 的思路，先用普通 Quickselect，连续划分效果太差时再切换到有最坏线性保证的选择算法。这让多数划分可以用开销较低的枢轴策略</p>
 <h3 id="_12">中位数的应用：水平主管道放在哪个高度<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>油井 <span class="arithmatex">\(i\)</span> 的纵坐标为 <span class="arithmatex">\(y_i\)</span>，主管道高度为 <span class="arithmatex">\(h\)</span>，每条支管沿竖直方向连接油井和主管道，总长度是 <span class="arithmatex">\(\sum_i\lvert y_i-h\rvert\)</span>。把排序后的最小和最大纵坐标配成一对、次小和次大配成一对。对任意一对 <span class="arithmatex">\(a\le b\)</span>，有 <span class="arithmatex">\(\lvert a-h\rvert+\lvert b-h\rvert\ge b-a\)</span>，当且仅当 <span class="arithmatex">\(h\in[a,b]\)</span> 取等</p>
 <p>各对对应的区间从外往内嵌套，取中位数可以同时使每一对达到下界。<span class="arithmatex">\(n\)</span> 为奇数时把未配对的中位数也取到，<span class="arithmatex">\(n\)</span> 为偶数时中间两个值之间任意高度都最优。这里只要选出中位数即可，因此可以用最坏线性的选择算法定位主管道</p>
-<h3 id="poj-1723">POJ 1723：横坐标为什么先排序再减下标<a class="headerlink" href="#poj-1723" title="Permanent link">&para;</a></h3>
-<p>士兵排成横队以后，纵坐标都等于同一个数，所以纵向直接取中位数。横向要去的是一串连续位置。比如排好序的横坐标是 <span class="arithmatex">\([1,1,5]\)</span>，目标队伍从 <span class="arithmatex">\(s\)</span> 开始，三个人依次去 <span class="arithmatex">\(s,s+1,s+2\)</span>。他们的横向距离之和可以写成</p>
-<div class="arithmatex">\[
-|1-s|+|1-(s+1)|+|5-(s+2)|
-=|1-s|+|0-s|+|3-s|
-\]</div>
-<p>减去各自下标以后，三个数 <span class="arithmatex">\([1,0,3]\)</span> 就都在和同一个 <span class="arithmatex">\(s\)</span> 比距离。取它们的中位数 <span class="arithmatex">\(1\)</span> 即可。这时三个人分别去 <span class="arithmatex">\(1,2,3\)</span>，横向共走 <span class="arithmatex">\(3\)</span> 步。可以代入 <span class="arithmatex">\(s=0\)</span> 对比两次的总距离</p>
-<p>为什么可以按横坐标从左到右配对？先看两个人在 <span class="arithmatex">\(1,4\)</span>，两个目标在 <span class="arithmatex">\(2,5\)</span>。交叉配对 <span class="arithmatex">\(1\to5,4\to2\)</span> 要走 <span class="arithmatex">\(6\)</span> 步，交换目标后 <span class="arithmatex">\(1\to2,4\to5\)</span> 只走 <span class="arithmatex">\(2\)</span> 步。一般地，设两人的位置是 <span class="arithmatex">\(a\le b\)</span>，两个目标是 <span class="arithmatex">\(u\le v\)</span>。<span class="arithmatex">\(g(t)=|t-u|-|t-v|\)</span> 在 <span class="arithmatex">\(u\)</span> 左边保持常数，在 <span class="arithmatex">\([u,v]\)</span> 上递增，在 <span class="arithmatex">\(v\)</span> 右边再次保持常数，所以 <span class="arithmatex">\(g(a)\le g(b)\)</span>，整理得到</p>
-<div class="arithmatex">\[
-|a-u|+|b-v|\le |a-v|+|b-u|
-\]</div>
-<p>把士兵按原横坐标排序后，只要相邻两人的目标顺序反了，就可以交换目标，代价不会增加。一直换到目标顺序也从左到右，第 <span class="arithmatex">\(i\)</span> 个士兵就去 <span class="arithmatex">\(s+i\)</span>。一般就是把每项 <span class="arithmatex">\(|x_i-(s+i)|\)</span> 改写成 <span class="arithmatex">\(|(x_i-i)-s|\)</span>，这正是代码先 <code>merge_sort(x, 0, N)</code>，再做 <code>x[i] -= i</code>，最后对调整后的数组取中位数的理由</p>
-<p>移动时可以先在每一行调好横坐标。向左走的从左到右动，向右走的从右到左动，各自的目标保持原有次序。等所有士兵到了不同的列，再走各自的竖直路线</p>
+<p>课件也从移动主管道来看这个结论。如果向下挪动一小段且没有越过油井，上方每条支管都变长同样多，下方每条都变短同样多。管道在中位数以下时，管道上方的井至少和下方一样多，再向下挪的总长度就不会变小。每越过一口井，向下挪时变长的支管还会多一条</p>
 <h2 id="_13">平面最近点对：把跨中线比较控制在线性时间<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=137">课件第 92–104 页</a></p>
+<p>先看课件的一维版本。坐标排序后只需比较相邻点，因为隔着第三个点时，原距离是两段距离之和，其中至少一段更短。例如 <span class="arithmatex">\([1,4,5,9]\)</span> 只需看间距 <span class="arithmatex">\(3,1,4\)</span>。在平面里，横坐标相邻的两点纵向可能相差很远，直接枚举则要检查 <span class="arithmatex">\(\binom n2\)</span> 对</p>
 <p>给定平面上的 <span class="arithmatex">\(n\)</span> 个点，按 <span class="arithmatex">\(x\)</span> 坐标把点集平分，得到两半最近距离 <span class="arithmatex">\(\delta_L,\delta_R\)</span>，先取 <span class="arithmatex">\(\delta=\min(\delta_L,\delta_R)\)</span>。若有更近的跨边点对，其两个端点到中线的水平距离都必须小于 <span class="arithmatex">\(\delta\)</span>，且纵坐标差也小于 <span class="arithmatex">\(\delta\)</span></p>
 <h3 id="_14">为什么每个点只看后面七个<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="148" data-slide-crop="0.1102439,0.1616886,0.8798838,0.7006507">
@@ -1917,6 +1919,54 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 </tr>
 </tbody>
 </table>
+<h2 id="_15">扩展练习<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h3 id="poj-2299">POJ 2299：归并时为什么加 lena - i<a class="headerlink" href="#poj-2299" title="Permanent link">&para;</a></h3>
+<p>假设数组是 <span class="arithmatex">\([99,2,4,1,2,9]\)</span>，这次只排 <span class="arithmatex">\([l,r)=[1,5)\)</span>，也就是下标 <span class="arithmatex">\(1,2,3,4\)</span>。<span class="arithmatex">\(r\)</span> 是结束边界，区间长度直接写成 <span class="arithmatex">\(r-l=4\)</span>。取 <span class="arithmatex">\(\text{mid}=3\)</span>，左段 <span class="arithmatex">\([1,3)\)</span> 是 <span class="arithmatex">\([2,4]\)</span>，右段 <span class="arithmatex">\([3,5)\)</span> 是 <span class="arithmatex">\([1,2]\)</span>。代码里传给 <code>merge</code> 的 <code>a + l</code>、<code>a + mid</code> 是两段首元素的地址。所以 <code>merge</code> 内的左段 <code>a[0]</code> 读到原数组的 <code>a[1]</code>，右段 <code>b[0]</code> 读到原数组的 <code>a[3]</code>，两段都可以从下标 <span class="arithmatex">\(0\)</span> 开始扫描</p>
+<p>递归已经数过左右两段内部的逆序对，这次只数跨两段的。左段元素在原数组中的位置都早于右段。当 <code>a[i] &gt; b[j]</code> 时，左段已排好，从 <code>a[i]</code> 到最后的数都大于 <code>b[j]</code>。这些位置共有 <code>lena - i</code> 个，所以右边这个数只取一次，就能把这批逆序对都计入</p>
+<table>
+<thead>
+<tr>
+<th>比较的两个数</th>
+<th>取出的数</th>
+<th>新增逆序对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左 <span class="arithmatex">\(2\)</span>、右 <span class="arithmatex">\(1\)</span></td>
+<td>右 <span class="arithmatex">\(1\)</span></td>
+<td>左边剩 <span class="arithmatex">\(2,4\)</span>，加 <span class="arithmatex">\(2\)</span></td>
+</tr>
+<tr>
+<td>左 <span class="arithmatex">\(2\)</span>、右 <span class="arithmatex">\(2\)</span></td>
+<td>左 <span class="arithmatex">\(2\)</span></td>
+<td>相等，加 <span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td>左 <span class="arithmatex">\(4\)</span>、右 <span class="arithmatex">\(2\)</span></td>
+<td>右 <span class="arithmatex">\(2\)</span></td>
+<td>左边剩 <span class="arithmatex">\(4\)</span>，加 <span class="arithmatex">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>逆序要求严格大于，所以 <code>a[i] &lt;= b[j]</code> 时先取左边。手算时可以试试最后剩下的 <span class="arithmatex">\(4\)</span> 为什么能直接放回去。计数用 <code>long long</code>，因为 <span class="arithmatex">\(100000\)</span> 个数完全倒序就有 <span class="arithmatex">\(100000\times99999/2=4\,999\,950\,000\)</span> 个逆序对，超过了有符号 32 位整数上限</p>
+<h3 id="poj-2388">POJ 2388 放在中间的数就是中位数吗<a class="headerlink" href="#poj-2388" title="Permanent link">&para;</a></h3>
+<p>取五个数 <span class="arithmatex">\([1,2,100,3,4]\)</span>。左边最大的 <span class="arithmatex">\(2\)</span> 小于右边最小的 <span class="arithmatex">\(3\)</span>，放在正中间的却是整组最大的 <span class="arithmatex">\(100\)</span>。还缺一个条件，<strong>中间这个数自己也要夹在左右两组之间</strong></p>
+<p>要判断一个候选值 <span class="arithmatex">\(p\)</span> 是不是第 3 小，可以直接数有几个数比它小，又有几个数等于它。如果比它小的有 2 个，等于它的有 1 个，它就占第 3 名。如果比它小的有 1 个，等于它的有 3 个，它就同时占了第 2、3、4 名，中位数也还是它</p>
+<p>试试把前面 Quickselect 演示的数组改成题目样例 <code>2, 4, 1, 3, 5</code>，目标填 <code>3</code>。第一轮拿 <span class="arithmatex">\(2\)</span> 划分，只有 <span class="arithmatex">\(1\)</span> 比它小。划掉 <span class="arithmatex">\(1,2\)</span> 以后，原来的第 3 小就变成了其余三个数里最小的那个。剩下的 <span class="arithmatex">\(4\)</span> 和 <span class="arithmatex">\(5\)</span> 谁排在谁前面，对答案已经没有影响</p>
+<h3 id="poj-1723">POJ 1723：横坐标为什么先排序再减下标<a class="headerlink" href="#poj-1723" title="Permanent link">&para;</a></h3>
+<p>士兵排成横队以后，纵坐标都等于同一个数，所以纵向直接取中位数。横向要去的是一串连续位置。比如排好序的横坐标是 <span class="arithmatex">\([1,1,5]\)</span>，目标队伍从 <span class="arithmatex">\(s\)</span> 开始，三个人依次去 <span class="arithmatex">\(s,s+1,s+2\)</span>。他们的横向距离之和可以写成</p>
+<div class="arithmatex">\[
+|1-s|+|1-(s+1)|+|5-(s+2)|
+=|1-s|+|0-s|+|3-s|
+\]</div>
+<p>减去各自下标以后，三个数 <span class="arithmatex">\([1,0,3]\)</span> 就都在和同一个 <span class="arithmatex">\(s\)</span> 比距离。取它们的中位数 <span class="arithmatex">\(1\)</span> 即可。这时三个人分别去 <span class="arithmatex">\(1,2,3\)</span>，横向共走 <span class="arithmatex">\(3\)</span> 步。可以代入 <span class="arithmatex">\(s=0\)</span> 对比两次的总距离</p>
+<p>为什么可以按横坐标从左到右配对？先看两个人在 <span class="arithmatex">\(1,4\)</span>，两个目标在 <span class="arithmatex">\(2,5\)</span>。交叉配对 <span class="arithmatex">\(1\to5,4\to2\)</span> 要走 <span class="arithmatex">\(6\)</span> 步，交换目标后 <span class="arithmatex">\(1\to2,4\to5\)</span> 只走 <span class="arithmatex">\(2\)</span> 步。一般地，设两人的位置是 <span class="arithmatex">\(a\le b\)</span>，两个目标是 <span class="arithmatex">\(u\le v\)</span>。<span class="arithmatex">\(g(t)=|t-u|-|t-v|\)</span> 在 <span class="arithmatex">\(u\)</span> 左边保持常数，在 <span class="arithmatex">\([u,v]\)</span> 上递增，在 <span class="arithmatex">\(v\)</span> 右边再次保持常数，所以 <span class="arithmatex">\(g(a)\le g(b)\)</span>，整理得到</p>
+<div class="arithmatex">\[
+|a-u|+|b-v|\le |a-v|+|b-u|
+\]</div>
+<p>把士兵按原横坐标排序后，只要相邻两人的目标顺序反了，就可以交换目标，代价不会增加。一直换到目标顺序也从左到右，第 <span class="arithmatex">\(i\)</span> 个士兵就去 <span class="arithmatex">\(s+i\)</span>。一般就是把每项 <span class="arithmatex">\(|x_i-(s+i)|\)</span> 改写成 <span class="arithmatex">\(|(x_i-i)-s|\)</span>，这正是代码先 <code>merge_sort(x, 0, N)</code>，再做 <code>x[i] -= i</code>，最后对调整后的数组取中位数的理由</p>
+<p>移动时可以先在每一行调好横坐标。向左走的从左到右动，向右走的从右到左动，各自的目标保持原有次序。等所有士兵到了不同的列，再走各自的竖直路线</p>
 <script defer src="../../../../assets/course-figures.js"></script>
 
 

@@ -1432,15 +1432,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      交换元素
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#insertion-sort" class="md-nav__link">
     <span class="md-ellipsis">
       插入排序（Insertion Sort）
@@ -1451,7 +1442,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       不变量与过程
     </span>
@@ -1460,7 +1451,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       为什么右移时要从后往前
     </span>
@@ -1469,7 +1460,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       性质
     </span>
@@ -1482,6 +1473,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      交换元素
+    </span>
+  </a>
+
+</li>
+
           <li class="md-nav__item">
   <a href="#bubble-sort" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1624,7 +1624,8 @@
 <p>一个完整的算法问题需要回答四件事：<strong>如何建模、如何设计、为什么正确、效率如何</strong>。本讲分别用 ROI 、单机调度、排序、TSP 和背包问题展示这四个角度。</p>
 </div>
 <h2 id="_2">什么是算法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>算法是一个<strong>有限、明确、可执行</strong>的过程，它接收输入并产生输出。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=2">课件第 2 页</a></p>
+<p>算法是一个<strong>有限、明确、可执行</strong>的过程，它接收输入并产生输出。有限指在有限步内结束，明确指每一步都知道该做什么，可执行指每一步都能由计算机或人按照规则完成。评价一个算法时，先看它能否对每个合法输入得到题目要求的输出，再看运行时间和存储开销。</p>
 <p>算法不仅影响软件性能，也塑造了密码学、通信、物流、制造与数据处理等领域。常见设计范式包括：</p>
 <ul>
 <li>分治（divide and conquer）</li>
@@ -1637,9 +1638,66 @@
 <p>总成绩 = 平时成绩 <span class="arithmatex">\(\times 10\%\)</span> + 代码成绩 <span class="arithmatex">\(\times 10\%\)</span> + 作业成绩 <span class="arithmatex">\(\times 30\%\)</span> + 期末成绩 <span class="arithmatex">\(\times 50\%\)</span></p>
 </div>
 <h2 id="_3">算法设计初步<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=4">课件第 4–19 页</a></p>
 <h3 id="roi">投资回报问题（ROI）<a class="headerlink" href="#roi" title="Permanent link">&para;</a></h3>
 <h4 id="_4">建模<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
 <p>手里有 5 枚硬币，可以分给 4 个项目。每个项目都有一张表，写着投 0 枚、1 枚、2 枚……各能赚多少。要决定的是每个项目投几枚，让四项收益加起来最多。用 <span class="arithmatex">\(m\)</span> 表示硬币总数，<span class="arithmatex">\(n\)</span> 表示项目数，<span class="arithmatex">\(f_i(x)\)</span> 就是第 <span class="arithmatex">\(i\)</span> 个项目投 <span class="arithmatex">\(x\)</span> 枚的收益。</p>
+<p>课件的收益表按项目分列，投入枚数相同时可以横着看不同项目的收益。例如 <span class="arithmatex">\(f_4(1)=20\)</span>，取的是第 4 个项目投 1 枚时的收益。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">投入枚数 <span class="arithmatex">\(x\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(f_1(x)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(f_2(x)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(f_3(x)\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(f_4(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li><strong>输入</strong>：<span class="arithmatex">\(n,m\)</span> 以及 <span class="arithmatex">\(f_i(x)\)</span>，其中 <span class="arithmatex">\(i\in[n]\)</span>、<span class="arithmatex">\(x\in\{0,\ldots,m\}\)</span>。</li>
 <li><strong>输出</strong>：投资向量 <span class="arithmatex">\(\langle x_1,x_2,\ldots,x_n\rangle\)</span>。</li>
@@ -1659,7 +1717,8 @@ x_1+x_2+\cdots+x_n=m
 <div class="arithmatex">\[
 \binom{m+n-1}{n-1}=\frac{(m+n-1)!}{m!(n-1)!}.
 \]</div>
-<p>代入 <span class="arithmatex">\(m=5,n=4\)</span>，一共要比较 <span class="arithmatex">\(\binom{8}{3}=56\)</span> 种分法。按课件中的收益表查完，最高收益是 61，对应的分法是</p>
+<p>课件还给了两种隔板的看法。把硬币写成 <code>1</code>，把隔板写成 <code>0</code>，例如 7 枚硬币分成 <span class="arithmatex">\((1,2,3,1)\)</span> 就写成 <code>1 0 11 0 111 0 1</code>。也可以令 <span class="arithmatex">\(y_i=x_i+1\)</span>，这样就是把 <span class="arithmatex">\(m+n\)</span> 枚硬币分成 <span class="arithmatex">\(n\)</span> 个非空组，在相邻硬币之间的 <span class="arithmatex">\(m+n-1\)</span> 个空隙中选出 <span class="arithmatex">\(n-1\)</span> 个断开，还是同一个组合数。</p>
+<p>代入 <span class="arithmatex">\(m=5,n=4\)</span>，一共要比较 <span class="arithmatex">\(\binom{8}{3}=56\)</span> 种分法。课件先固定前两个项目都投 0 枚，从第三个项目投 0 枚开始列举。<span class="arithmatex">\((0,0,0,5)\)</span> 的收益是 <span class="arithmatex">\(24\)</span>，<span class="arithmatex">\((0,0,1,4)\)</span> 是 <span class="arithmatex">\(2+23=25\)</span>，<span class="arithmatex">\((0,0,2,3)\)</span> 是 <span class="arithmatex">\(10+22=32\)</span>。逐一查表，最高收益是 61，对应的分法是</p>
 <div class="arithmatex">\[
 \langle1,0,3,1\rangle,
 \qquad f_1(1)+f_2(0)+f_3(3)+f_4(1)=61.
@@ -1670,6 +1729,7 @@ x_1+x_2+\cdots+x_n=m
 <p><span class="arithmatex">\(\binom{m+n-1}{n-1}\)</span> 是组合级增长；当 <span class="arithmatex">\(m,n\)</span> 同比例增长时，它对 <span class="arithmatex">\(m+n\)</span> 呈指数级增长。若其中一个参数固定，则不能简单地称为对另一参数的指数增长。</p>
 </div>
 <h4 id="_6">两个计数练习<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=14">课件第 10–11 页</a></p>
 <p><strong><span class="arithmatex">\(15!\)</span> 末尾有几个 <span class="arithmatex">\(0\)</span>？</strong> 每个末尾的 <span class="arithmatex">\(0\)</span> 需要一对质因数 <span class="arithmatex">\(2\)</span> 和 <span class="arithmatex">\(5\)</span>。阶乘中 <span class="arithmatex">\(2\)</span> 的指数至少和 <span class="arithmatex">\(5\)</span> 一样大，所以只数 <span class="arithmatex">\(5\)</span> 的指数即可。对任意质数 <span class="arithmatex">\(p\)</span>，</p>
 <div class="arithmatex">\[
 v_p(N!)=\sum_{k\ge 1}\left\lfloor\frac{N}{p^k}\right\rfloor.
@@ -1680,9 +1740,11 @@ v_p(N!)=\sum_{k\ge 1}\left\lfloor\frac{N}{p^k}\right\rfloor.
 F_k(r)=10^{k-1}+F_{k-1}(r).
 \]</div>
 <p>空串的数字和为 <span class="arithmatex">\(0\)</span>，所以 <span class="arithmatex">\(F_0(3)=0\)</span>，答案是 <span class="arithmatex">\(F_5(3)=1+10+100+1000+10000=11111\)</span>。</p>
+<p>课件提醒，固定前四个字母后，若最后一位需要模 <span class="arithmatex">\(9\)</span> 余 <span class="arithmatex">\(0\)</span>，<code>e=0</code> 和 <code>e=9</code> 都可以。另一个数法是把 <span class="arithmatex">\((a,b,c,d,e)\)</span> 当成一个允许前导零的五位串。这个串的数值从 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(99999\)</span>，因为 <span class="arithmatex">\(10\equiv1\pmod9\)</span>，它的余数和五个数字之和的余数相同。每连续九个数里恰好有一个余 <span class="arithmatex">\(3\)</span>，末尾多出来的 <span class="arithmatex">\(99999\)</span> 余 <span class="arithmatex">\(0\)</span>，所以共有 <span class="arithmatex">\(\lfloor100000/9\rfloor=11111\)</span> 个。</p>
 <h3 id="sms">单机调度问题（SMS）<a class="headerlink" href="#sms" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=22">课件第 12–16 页</a></p>
 <h4 id="_7">建模<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
-<p><span class="arithmatex">\(n\)</span> 个任务在同一台机器上串行执行，任务 <span class="arithmatex">\(j\)</span> 的处理时间为 <span class="arithmatex">\(t_j\in\mathbb Z^+\)</span>。所有任务均在时刻 <span class="arithmatex">\(0\)</span> 可用，不允许抢占。</p>
+<p><span class="arithmatex">\(n\)</span> 个任务在同一台机器上串行执行，任务 <span class="arithmatex">\(j\)</span> 的处理时间为 <span class="arithmatex">\(t_j\in\mathbb Z^+\)</span>。所有任务均在时刻 <span class="arithmatex">\(0\)</span> 可用，不允许抢占。课件说的 flowtime 是任务从可用到完成经过的时间，包含排队等待。所有任务从时刻 <span class="arithmatex">\(0\)</span> 开始等，因此这里的 flowtime 等于完成时刻。</p>
 <ul>
 <li><strong>输入</strong>：任务集 <span class="arithmatex">\(S=\{1,2,\ldots,n\}\)</span> 及各处理时间 <span class="arithmatex">\(t_j\)</span>。</li>
 <li><strong>输出</strong>：调度顺序 <span class="arithmatex">\(I=(i_1,i_2,\ldots,i_n)\)</span>，即 <span class="arithmatex">\(S\)</span> 的一个排列。</li>
@@ -1693,7 +1755,7 @@ T(I)=\sum_{k=1}^{n}(n-k+1)t_{i_k}.
 \]</div>
 <p>系数 <span class="arithmatex">\(n-k+1\)</span> 的含义是：排在第 <span class="arithmatex">\(k\)</span> 个的任务，其处理时间会出现在自己及后续每个任务的完成时间中。</p>
 <h4 id="spt">贪心策略：SPT<a class="headerlink" href="#spt" title="Permanent link">&para;</a></h4>
-<p><strong>Shortest Processing Time first</strong>：按处理时间从小到大排序，再依次执行。</p>
+<p>贪心算法每一步按一条局部规则作选择。这里的规则叫 <strong>Shortest Processing Time first（SPT）</strong>，即优先执行用时最短的剩余任务。实现时按处理时间从小到大排序，再依次执行。</p>
 <p>例如</p>
 <div class="arithmatex">\[
 (t_1,t_2,t_3,t_4,t_5)=(3,8,5,10,15),
@@ -1714,13 +1776,14 @@ T(I)=\sum_{k=1}^{n}(n-k+1)t_{i_k}.
 <div class="arithmatex">\[
 T(I')-T(I)=t_j-t_i&lt;0.
 \]</div>
-<p>把这两项放回一串任务中，交换它们，排在前面的任务照常完成，排在后面的任务也照常开工。只要前面那项比后面那项长，交换一次就能减少总完成时间。一直换到没有这样的相邻任务，队列就按用时从短到长排好了。</p>
+<p>把这两项放回一串任务中，交换它们，排在前面的任务照常完成，排在后面的任务也照常开工。假设某个最优顺序中有一对相邻任务，前一项比后一项长，交换后总完成时间就会更小，与最优矛盾。因此在最优顺序中，每一项的用时都小于等于后一项，也就得到了按处理时间从短到长的顺序。</p>
 <p>两项用时相同，谁先做都可以。整个算法只需按时长排一次序，时间复杂度为 <span class="arithmatex">\(O(n\log n)\)</span>。</p>
 <div class="admonition warning">
 <p class="admonition-title">直觉不等于正确性</p>
 <p>贪心算法常来自直觉，但每一个贪心选择都需要证明。一个策略若不正确，只需一个反例即可否定。</p>
 </div>
 <h4 id="0-1">0-1 背包中的贪心反例<a class="headerlink" href="#0-1" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=30">课件第 17–18 页</a></p>
 <table>
 <thead>
 <tr>
@@ -1754,35 +1817,23 @@ T(I')-T(I)=t_j-t_i&lt;0.
 <li><strong>建模（Modeling）</strong>：形式化地描述输入、输出、约束和目标函数。</li>
 <li><strong>设计（Design）</strong>：选择合适的设计范式，清楚描述算法。</li>
 <li><strong>证明（Prove）</strong>：证明算法对所有合法实例都正确；若不正确，给出反例。</li>
-<li><strong>评估（Evaluation）</strong>：分析时间、空间，必要时也考虑云服务的实际货币成本。</li>
+<li><strong>评估（Evaluation）</strong>：分析时间和空间。课件还举了云服务费用作为另一种指标，因为运行协议既会用到计算资源，也会产生通信费用。</li>
 </ol>
 <h2 id="sorting">算法分析初步：排序<a class="headerlink" href="#sorting" title="Permanent link">&para;</a></h2>
-<h3 id="_10">交换元素<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
-<p>最清晰、安全的写法是使用临时变量：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
-</code></pre></div>
-<p>虽然可用</p>
-<div class="arithmatex">\[
-x=x+y,\qquad y=x-y,\qquad x=x-y
-\]</div>
-<p>不借助临时变量交换，但这种写法可能发生整数溢出，而且可读性较差，实际代码中不推荐。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=38">课件第 21–36 页</a></p>
 <h3 id="insertion-sort">插入排序（Insertion Sort）<a class="headerlink" href="#insertion-sort" title="Permanent link">&para;</a></h3>
-<h4 id="_11">不变量与过程<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<h4 id="_10">不变量与过程<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
 <p>在每轮开始时，前缀 <span class="arithmatex">\(a[0\ldots i-1]\)</span> 已经有序。取出 <code>key = a[i]</code>，从右向左扫描有序区，将所有大于 <code>key</code> 的元素右移，再把 <code>key</code> 放入空位。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nums</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="o">--</span><span class="n">j</span><span class="p">;</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span><span class="p">;</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nums</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">        </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="o">--</span><span class="n">j</span><span class="p">;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
 </code></pre></div>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf" data-slide-page="46" data-slide-crop="0.1819024,0.1543391,0.8240728,0.8623393">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=46" aria-label="插入排序逐轮处理 5、7、1、3、6、2、4，紫色标出每轮结束时的有序前缀">查看课件原图</a>
@@ -1792,14 +1843,14 @@ x=x+y,\qquad y=x-y,\qquad x=x-y
 <p>看图中 <code>insert 2</code> 这一行。上一轮的有序前缀是 <span class="arithmatex">\([1,3,5,6,7]\)</span>，先把待插入的 <span class="arithmatex">\(2\)</span> 存在 <code>key</code> 里，接着依次右移 <span class="arithmatex">\(7,6,5,3\)</span>。遇到 <span class="arithmatex">\(1\)</span> 就可以停，因为它左边的数也都小于等于 <span class="arithmatex">\(2\)</span>。此时 <code>j</code> 指向 <span class="arithmatex">\(1\)</span>，空位在 <code>j+1</code>，写入后得到 <span class="arithmatex">\([1,2,3,5,6,7]\)</span>。</p>
 <p>这个过程也给出了正确性证明。第一次循环前，长度为 <span class="arithmatex">\(1\)</span> 的前缀天然有序。假设某轮开始时前缀已有序，右移的都是大于 <code>key</code> 的元素，且右移保持了它们之间的顺序。把 <code>key</code> 放回空位，前缀就多包含了一个元素，仍保持有序。最后一轮结束时，前缀覆盖整个数组。条件写成 <code>&gt; key</code> 还保证了稳定性：后来遇到的 <span class="arithmatex">\(2_b\)</span> 会停在已有的 <span class="arithmatex">\(2_a\)</span> 右侧。</p>
 <p><strong>究竟搬了多少次？</strong> 若原数组中 <span class="arithmatex">\(i&lt;j\)</span> 且 <span class="arithmatex">\(a_i&gt;a_j\)</span>，就称 <span class="arithmatex">\((i,j)\)</span> 为一个逆序对。插入 <span class="arithmatex">\(a_j\)</span> 时，左侧每个比它大的元素恰好右移一次，因此整个排序的右移次数等于原数组的逆序对数 <span class="arithmatex">\(I\)</span>。图中六轮分别右移 <span class="arithmatex">\(0,2,2,1,4,3\)</span> 次，合计 <span class="arithmatex">\(12\)</span> 次。再计入每轮取出和放回 <code>key</code> 的固定开销，时间为 <span class="arithmatex">\(\Theta(n+I)\)</span>。这也解释了为什么同样长的数组，接近有序时插入排序往往更快。</p>
-<h4 id="_12">为什么右移时要从后往前<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<h4 id="_11">为什么右移时要从后往前<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
 <p>数组的源区间与目标区间重叠。整段右移时，必须从右向左复制，否则会覆盖尚未读取的值。例如将 <code>4</code> 插入 <code>[1, 3, 5, 7]</code> 时，若发现 <code>5 &gt; 4</code> 后立即从左向右执行覆盖，数组会变成 <code>[1, 3, 5, 5, 4]</code>，原来的 <code>7</code> 已丢失。</p>
 <p>也可以先从前往后寻找插入位置，但找到后仍要从后往前搬移元素。标准写法把“找位置”与“右移”合并到了同一次扫描中。</p>
 <div class="admonition note">
 <p class="admonition-title">不是典型的“双指针算法”</p>
 <p><code>i</code> 用于划分有序区与未排序区，<code>j</code> 用于在有序区扫描。它们是两个下标，但插入排序通常不归类为双指针技巧。</p>
 </div>
-<h4 id="_13">性质<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<h4 id="_12">性质<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
 <ul>
 <li>最坏时间：<span class="arithmatex">\(\Theta(n^2)\)</span>（逆序）。</li>
 <li>最好时间：<span class="arithmatex">\(\Theta(n)\)</span>（已有序）。</li>
@@ -1808,8 +1859,55 @@ x=x+y,\qquad y=x-y,\qquad x=x-y
 <li>稳定、自适应，且可以在数据到达时在线维护有序序列。</li>
 </ul>
 <p>若换成链表，已知插入位置后的链接操作可降为 <span class="arithmatex">\(O(1)\)</span>，但<strong>寻找插入位置仍需时间</strong>，所以整体最坏时间仍为 <span class="arithmatex">\(\Theta(n^2)\)</span>。</p>
+<h3 id="_13">交换元素<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>课件在介绍 Jon Bentley 用相邻交换写的插入排序时，顺带解释了交换如何保留两个旧值。用临时变量 <code>temp</code> 可以直接保存第一个值。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>课件还演示了三次连续赋值。若原来是 <span class="arithmatex">\(x=a,y=b\)</span>，依次执行 <span class="arithmatex">\(x\gets x+y\)</span>、<span class="arithmatex">\(y\gets x-y\)</span>、<span class="arithmatex">\(x\gets x-y\)</span> 就会经过下面三个状态。</p>
+<div class="arithmatex">\[
+(a,b)\longrightarrow(a+b,b)\longrightarrow(a+b,a)\longrightarrow(b,a).
+\]</div>
+<p>第一步把两个旧值的和存下来，后两步就能分别减出原值。用固定长度的整数时，第一步的加法可能溢出，实际代码可以用上面的临时变量写法。</p>
 <h3 id="bubble-sort">冒泡排序（Bubble Sort）<a class="headerlink" href="#bubble-sort" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=52">课件第 25–27 页</a></p>
 <p>每一趟从左到右比较相邻元素，如果逆序就交换；一趟结束后，当前未排序区的最大元素被“冒泡”到右端。若某趟没有发生交换，可立即结束。</p>
+<p>课件用 <span class="arithmatex">\([5,8,1,3,6,2,4,7]\)</span> 演示逐趟缩小待排序区。第一趟中 <span class="arithmatex">\(8\)</span> 依次和 <span class="arithmatex">\(1,3,6,2,4,7\)</span> 交换，所以到达最右边。从第二趟起就不用再比较最右端的 <span class="arithmatex">\(8\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">趟数</th>
+<th>仍待排序的前缀</th>
+<th>已定位的后缀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\([5,1,3,6,2,4,7]\)</span></td>
+<td><span class="arithmatex">\([8]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\([1,3,5,2,4,6]\)</span></td>
+<td><span class="arithmatex">\([7,8]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\([1,3,2,4,5]\)</span></td>
+<td><span class="arithmatex">\([6,7,8]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\([1,2,3,4]\)</span></td>
+<td><span class="arithmatex">\([5,6,7,8]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>第四趟结束时数组已经有序。课件第五趟没有交换，带提前结束的实现此时就能确认排序完成。每次只交换相邻且逆序的元素，相等元素不会越过彼此，所以冒泡排序是稳定的。</p>
 <ul>
 <li>最坏与平均时间：<span class="arithmatex">\(\Theta(n^2)\)</span>。</li>
 <li>带“本趟是否交换”标记时，最好时间：<span class="arithmatex">\(\Theta(n)\)</span>。</li>
@@ -1817,10 +1915,11 @@ x=x+y,\qquad y=x-y,\qquad x=x-y
 <li>稳定、简单，但实用效率通常较低。</li>
 </ul>
 <h3 id="quick-sort">快速排序（Quick Sort）<a class="headerlink" href="#quick-sort" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=61">课件第 28–31 页</a></p>
 <p>快速排序使用分治：</p>
 <ol>
 <li>选择一个枢轴（pivot）。</li>
-<li>执行分区（partition），使小于 pivot 的元素在一侧，大于 pivot 的元素在另一侧。</li>
+<li>执行分区（partition），使小于 pivot 的元素在一侧，大于 pivot 的元素在另一侧。与 pivot 相等的元素可以按实现放在两侧，也可以单独放在中间。</li>
 <li>递归排序两个子区间。</li>
 </ol>
 <p>讲义使用了双指针分区：左指针寻找不应在左侧的大元素，右指针寻找不应在右侧的小元素，交换它们；指针交叉时分区结束。</p>
@@ -1834,14 +1933,49 @@ x=x+y,\qquad y=x-y,\qquad x=x-y
 <p class="admonition-title">降低最坏情况的风险</p>
 <p>可使用随机 pivot、三数取中，并在重复元素较多时使用三路分区。</p>
 </div>
-<p>例如对 <span class="arithmatex">\([5,8,1,3,6,2,4,7]\)</span> 以首项 <span class="arithmatex">\(5\)</span> 为 pivot。课件中的双指针实现会先交换 <span class="arithmatex">\(8,4\)</span>，再交换 <span class="arithmatex">\(6,2\)</span>。指针交错后，把 <span class="arithmatex">\(5\)</span> 与左侧区域末尾的 <span class="arithmatex">\(2\)</span> 交换，得到 <span class="arithmatex">\([2,4,1,3,5,6,8,7]\)</span>。此时 <span class="arithmatex">\(5\)</span> 已经在最终位置，左右两个区域还要分别递归排序。</p>
+<p>例如对 <span class="arithmatex">\([5,8,1,3,6,2,4,7]\)</span> 以首项 <span class="arithmatex">\(5\)</span> 为 pivot。左指针扫过已在左侧的小元素，右指针扫过已在右侧的大元素。两边各发现一个位置不对的元素时就交换，课件会先交换 <span class="arithmatex">\(8,4\)</span>，再交换 <span class="arithmatex">\(6,2\)</span>。指针交错后，把 <span class="arithmatex">\(5\)</span> 与左侧区域末尾的 <span class="arithmatex">\(2\)</span> 交换，得到 <span class="arithmatex">\([2,4,1,3,5,6,8,7]\)</span>。此时 <span class="arithmatex">\(5\)</span> 已经在最终位置，左右两个区域还要分别递归排序。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf" data-slide-page="67" data-slide-crop="0.14,0.267,0.88,0.934">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=67" aria-label="以 5 为枢轴，先交换 8 和 4，再交换 6 和 2，两个指针交错后放好 5">查看课件原图</a>
+<figcaption>以 5 为枢轴，先交换 8 和 4，再交换 6 和 2，两个指针交错后放好 5</figcaption>
+</figure>
+
 <h3 id="merge-sort">归并排序（Merge Sort）<a class="headerlink" href="#merge-sort" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=73">课件第 32–34 页</a></p>
 <p>归并排序也使用分治：</p>
 <ol>
 <li>将序列一分为二。</li>
 <li>递归排序左右子序列。</li>
 <li>线性地合并两个有序子序列。</li>
 </ol>
+<p>课件从下往上画了同一过程。先把每个数各自当成一个长度为 1 的有序表，再反复合并相邻的两个有序表。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf" data-slide-page="77" data-slide-crop="0.13,0.2,0.89,0.78">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=77" aria-label="同一组八个数，颜色相同的部分是这一轮合并后得到的有序段">查看课件原图</a>
+<figcaption>同一组八个数，颜色相同的部分是这一轮合并后得到的有序段</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>课件例子中的有序子序列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一轮</td>
+<td><span class="arithmatex">\([5,8]\)</span>、<span class="arithmatex">\([1,3]\)</span>、<span class="arithmatex">\([2,6]\)</span>、<span class="arithmatex">\([4,7]\)</span></td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td><span class="arithmatex">\([1,3,5,8]\)</span>、<span class="arithmatex">\([2,4,6,7]\)</span></td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td><span class="arithmatex">\([1,2,3,4,5,6,7,8]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>合并时比较两个还未取完的表头，较小的就是剩余元素中的最小值。例如把 <span class="arithmatex">\([5,8]\)</span> 与 <span class="arithmatex">\([1,3]\)</span> 合并，先后取出 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(3\)</span>，右边取完后把剩下的 <span class="arithmatex">\(5,8\)</span> 接上。遇见同值时先取左表的元素，可以保留原来的相对顺序。</p>
 <p>其递推式为</p>
 <div class="arithmatex">\[
 T(n)=2T(n/2)+\Theta(n),
@@ -1895,7 +2029,9 @@ T(n)=2T(n/2)+\Theta(n),
 </tbody>
 </table>
 <p>平均时间按互不相同的元素均匀随机排列计算。更完整的渐近分析见<a href="../%E5%A4%8D%E6%9D%82%E6%80%A7%E5%88%86%E6%9E%90/">复杂性分析</a>，插入排序的 C 实现见<a href="../%E6%8E%92%E5%BA%8F/">排序笔记</a>。</p>
+<p>课件最后问「还能不能排得更快」。先看表中的最坏比较次数，插入、冒泡、快排都可能到 <span class="arithmatex">\(n^2\)</span> 量级，归并是 <span class="arithmatex">\(n\log n\)</span> 量级。再问所有算法至少要做多少次比较，就转到了<strong>下界</strong>。如果只允许比较，最坏情况需要 <span class="arithmatex">\(\Omega(n\log n)\)</span> 次比较，归并排序达到这一量级。证法见<a href="../%E5%A4%8D%E6%9D%82%E6%80%A7%E5%88%86%E6%9E%90/">比较排序的下界</a>。</p>
 <h2 id="_15">复杂性理论初步<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=82">课件第 38–44 页</a></p>
 <h3 id="tsp">旅行商问题（TSP）<a class="headerlink" href="#tsp" title="Permanent link">&para;</a></h3>
 <p>给定 <span class="arithmatex">\(n\)</span> 个城市以及任意两城市之间的距离，寻找一条访问每个城市一次并回到起点的最短回路。</p>
 <ul>
@@ -1906,7 +2042,7 @@ T(n)=2T(n/2)+\Theta(n),
 <div class="arithmatex">\[
 \min\left(\sum_{i=1}^{n-1}d(c_{k_i},c_{k_{i+1}})+d(c_{k_n},c_{k_1})\right).
 \]</div>
-<p>TSP 广泛用于规划、物流、芯片制造等领域，其变体也出现在 DNA 测序中。它还常被用作组合优化方法的基准问题。</p>
+<p>TSP 广泛用于规划、物流、芯片制造等领域，其变体也出现在 DNA 测序中。它还常被用作组合优化方法的基准问题。课件提到，有些包含数万城市的具体实例也能求得精确解，更大的实例还可以使用近似方法。这里的 NP-hard 描述的是整个问题的最坏情况，实际实例能解到多大，还要看距离数据和算法。</p>
 <p>如果把下标按 <span class="arithmatex">\(n\)</span> 取模，令 <span class="arithmatex">\(k_{n+1}=k_1\)</span>，目标可以写成 <span class="arithmatex">\(\min\sum_{i=1}^n d(c_{k_i},c_{k_{i+1}})\)</span>。枚举回路时可以固定起点，于是有 <span class="arithmatex">\((n-1)!\)</span> 个排列。对于对称距离且 <span class="arithmatex">\(n\ge 3\)</span>，同一条回路正着走和反着走的代价相同，因此按无向回路计数时只有 <span class="arithmatex">\((n-1)!/2\)</span> 条。</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf" data-slide-page="82" data-slide-crop="0.3114389,0.3233772,0.6897131,0.8537649">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=82" aria-label="四个城市之间的距离，红线连成经过四个城市的回路">查看课件原图</a>
@@ -1956,7 +2092,7 @@ x_i=\begin{cases}
 \text{s.t. }\sum_{i=1}^{n}w_ix_i\le W,
 \quad x_i\in\{0,1\}.
 \]</div>
-<p>背包问题是资源分配的基本模型，也可扩展为同时受重量、体积等多个条件限制的多约束背包。它还曾用于 Merkle–Hellman 背包密码系统。</p>
+<p>背包问题是资源分配的基本模型。例如给定总预算，从一组只能整项投资的项目中选出一批，预算对应容量，投入对应重量，收益对应价值。工时有限时选择一批任务，也可以用同样的方法建模。如果既受重量约束又受体积约束，就要为两个条件分别列约束。课件还提到了 Merkle–Hellman 背包密码系统。</p>
 <h3 id="np-hard-np-complete">NP-hard 与 NP-complete：严格区分<a class="headerlink" href="#np-hard-np-complete" title="Permanent link">&para;</a></h3>
 <div class="admonition important">
 <p class="admonition-title">优化版与判定版不要混用</p>
@@ -1971,6 +2107,7 @@ x_i=\begin{cases}
 <p>NP-hard 是最坏情况下的分类。实例的具体结构会影响实际难度，因此研究者也关心哪些实例容易、哪些实例真正困难。这在密码学中尤其重要：困难实例必须能被高效且充分地采样，否则稀有的最坏实例不足以支撑密码学安全性。</p>
 </div>
 <h2 id="_16">本讲总结<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%201%20-%20Introduction_to_Algorithms.pdf#page=94">课件第 45 页</a></p>
 <ul>
 <li><strong>算法设计</strong>：从建模开始，选择策略，并用证明或反例验证正确性。</li>
 <li><strong>算法分析</strong>：通过计数基本操作，评估时间与空间复杂度。</li>

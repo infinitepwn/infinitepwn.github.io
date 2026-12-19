@@ -1298,12 +1298,45 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      动态规划怎么找状态
+      从分治、贪心到动态规划
     </span>
   </a>
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#dp-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么叫动态规划（Dynamic Programming History）
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="为什么叫动态规划（Dynamic Programming History）">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#bellman-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bellman 说的 programming 是什么意思
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      动态规划用在哪里
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
         <li class="md-nav__item">
   <a href="#dag" class="md-nav__link">
     <span class="md-ellipsis">
@@ -1315,9 +1348,27 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       课件例子怎样沿拓扑序推
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么只要算一遍
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      从最短路抽出动态规划的写法
     </span>
   </a>
 
@@ -1344,19 +1395,58 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="最长上升子序列（LIS）">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#lis-recursion" class="md-nav__link">
+    <span class="md-ellipsis">
+      递推式写成递归，为什么突然很慢
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#max-interval-sum" class="md-nav__link">
     <span class="md-ellipsis">
       最大连续区间和
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="最大连续区间和">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      从枚举到分治
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      怎样把两端点变成一个状态
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#image-compression" class="md-nav__link">
     <span class="md-ellipsis">
       灰度图像分段压缩
     </span>
@@ -1366,7 +1456,25 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      一段为什么还要多花 11 位
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      如何保证所有切法都考虑到了
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       手算最后一段该切在哪里
     </span>
@@ -1380,7 +1488,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1424,18 +1532,101 @@
 <p>来源：<code>算法设计与分析 / notes/08-动态规划一.md</code></p>
 </blockquote>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf">Lecture 8 课件</a></p>
-<h2 id="_1">动态规划怎么找状态<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>给子问题加上一个限制，问清楚它的最优值到底代表什么。比如求最长上升子序列，可以先求<strong>以某个位置结尾</strong>的最长上升子序列，这样只要枚举倒数第二个位置，就知道它从哪个子问题转移过来</p>
-<p>一个有效的状态要保留后续决策用得到的信息。同一个状态被多个后续状态依赖时，只算一次，再由这些状态共用。用有向边 <span class="arithmatex">\(u\to v\)</span> 表示计算 <span class="arithmatex">\(v\)</span> 需要 <span class="arithmatex">\(u\)</span>，依赖无环时可以按拓扑序填表，也可以用记忆化递归按需计算</p>
-<p><strong>最优子结构</strong>可以用替换论证。先固定最优解的最后一步，如果它之前用的子解还能改进，而且改进后最后一步仍然合法，替换后整个解就会更优。因此，固定最后一步时只需考虑相应子问题的最优值</p>
+<p>这份课件的页脚从 1 编到 47。有些页分几次显示，导出后共 75 页。下文按页脚编号，链接直接跳到内容显示完整的那一页。</p>
+<h2 id="_1">从分治、贪心到动态规划<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=5">课件第 3 页 · Algorithmic Paradigms</a></p>
+<p>前面学过两种处理大问题的办法。归并排序把数组从中间切开，左右两边各排各的，最后合并。这是<strong>分治</strong>，两个子任务可以独立完成。区间调度每次先选结束最早的活动，选完就不改了。这是<strong>贪心</strong>，我们用交换论证说明，至少有一个最优解能接受这一步。</p>
+<p>回到<a href="../../%E5%BC%95%E8%AE%BA/">第 1 讲的投资问题</a>。5 枚硬币投给 4 个项目，先试着决定最后两个项目分到多少。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">项目 4</th>
+<th style="text-align: right;">项目 3</th>
+<th>还要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1 枚</td>
+<td style="text-align: right;">1 枚</td>
+<td>3 枚硬币投给前两个项目，最多赚多少？</td>
+</tr>
+<tr>
+<td style="text-align: right;">0 枚</td>
+<td style="text-align: right;">2 枚</td>
+<td>3 枚硬币投给前两个项目，最多赚多少？</td>
+</tr>
+<tr>
+<td style="text-align: right;">2 枚</td>
+<td style="text-align: right;">0 枚</td>
+<td>3 枚硬币投给前两个项目，最多赚多少？</td>
+</tr>
+</tbody>
+</table>
+<p>这三种决定的收益可能不同，可是<strong>剩下要做的事完全一样</strong>。把前两个项目的最优收益 <span class="arithmatex">\(16\)</span> 记下来，三行都能用。要是每一行都重新试一次分配，就把同一件事做了三遍。这个小例子就是下一页说的 <em>overlapping</em>。完整收益表和回溯在<a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">第 10 讲</a>。</p>
+<h2 id="dp-history">为什么叫动态规划（Dynamic Programming History）<a class="headerlink" href="#dp-history" title="Permanent link">&para;</a></h2>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="7" data-slide-crop="0,0,1,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=7" aria-label="课件第 4/47 页。Richard Bellman、论文 The Theory of Dynamic Programming 与动态规划的命名由来">查看课件原图</a>
+<figcaption>课件第 4/47 页。Richard Bellman、论文 The Theory of Dynamic Programming 与动态规划的命名由来</figcaption>
+</figure>
+
+<p><strong>动态规划（Dynamic Programming，DP）</strong>把一个问题拆成一系列<strong>同一类型、彼此重叠的子问题</strong>。先求出小问题的解，存进表里，再用这些结果求更大问题的解，一直做到原问题。</p>
+<ul>
+<li><strong>同一类型</strong>指问法没变。无论有几个项目、几枚硬币，问的都是“这么多钱投给这些项目，最多赚多少”。</li>
+<li><strong>重叠</strong>指不同的选择会遇到同一道小题。上面三行都要查“前 2 个项目、3 枚硬币”这一格。只剩 3 枚硬币、可选的项目却不同，就不能直接共用答案。</li>
+<li><strong>存表复用</strong>指每一格只求一次。可以从小到大填表，也可以在递归第一次遇到它时算好存下，后面直接查。这两种写法分别叫自底向上递推和记忆化搜索。</li>
+</ul>
+<h3 id="bellman-programming">Bellman 说的 programming 是什么意思<a class="headerlink" href="#bellman-programming" title="Permanent link">&para;</a></h3>
+<p>20 世纪 50 年代，<strong>Richard Bellman（理查德·贝尔曼）</strong>开始系统研究动态规划。图下方左边是他本人，右边是论文《The Theory of Dynamic Programming》的首页。</p>
+<p>课件把 <em>programming</em> 解释为 <em>planning</em>，即“做计划”。连起来看，<em>planning over time</em> 就是分阶段做决策，让整套计划达到最优。每个阶段做出的选择都会改变下一阶段能做的事。比如今天给一个项目多投 1 枚，后面的项目就少了 1 枚可用。阶段也可以按项目编号来划分，不一定非要等到第二天。</p>
+<p>课件还转述了 Bellman 对这个名字的回忆。当时美国国防部长对数学研究颇为反感，Bellman 想取一个听起来有分量、又能避免正面冲突的名字。图中最后一行的 <strong>avoid confrontation</strong> 说的就是这段命名背景。</p>
+<h3 id="_2">动态规划用在哪里<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=8">课件第 5 页 · Dynamic Programming Applications</a></p>
+<p>课件列出了生物信息学、控制论、信息论、运筹学，以及计算机里的图形学、人工智能、编译和系统等方向。下面六个例子可以先看它们各自要回答什么问题。</p>
+<table>
+<thead>
+<tr>
+<th>课件例子</th>
+<th>要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unix <code>diff</code></td>
+<td>两个版本的文件，哪些行可以保留，哪些行要增删？可以联系第 10 讲的最长公共子序列</td>
+</tr>
+<tr>
+<td>Viterbi</td>
+<td>已知一串观测，隐马尔可夫模型中最可能经过了哪些隐藏状态？</td>
+</tr>
+<tr>
+<td>de Boor</td>
+<td>给出控制点和参数，如何逐层算出 B 样条曲线上的点？</td>
+</tr>
+<tr>
+<td>Smith–Waterman</td>
+<td>两段遗传序列中，哪两段局部区域对齐的得分最高？</td>
+</tr>
+<tr>
+<td>Bellman–Ford</td>
+<td>网络里允许路径多走一条边后，哪些目的地能以更低的代价到达？</td>
+</tr>
+<tr>
+<td>Cocke–Kasami–Younger（CKY）</td>
+<td>先知道每个短片段能由哪些语法符号生成，怎样判断整句话能否由给定文法生成？</td>
+</tr>
+</tbody>
+</table>
+<p>DP 的适用范围很广，代价是要保存并计算许多候选状态。如果已经能证明某个贪心选择总是安全，就值得先估算两种方法各要做多少工作。</p>
 <h2 id="dag">DAG 上的单源最短路<a class="headerlink" href="#dag" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=10">课件第 7–12 页 · Essence of DP</a></p>
 <p>设 <span class="arithmatex">\(G=(V,E)\)</span> 是带权有向无环图，<span class="arithmatex">\(s\)</span> 是源点。令 <span class="arithmatex">\(d[v]\)</span> 为从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(v\)</span> 的最短路长度，初始化 <span class="arithmatex">\(d[s]=0\)</span>，其他位置为 <span class="arithmatex">\(+\infty\)</span></p>
 <p>从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(v\)</span> 的非空路径一定以某条入边 <span class="arithmatex">\((u,v)\)</span> 结束。将这条边之前的路径换成从 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(u\)</span> 的最短路，仍然能接上 <span class="arithmatex">\((u,v)\)</span>，于是对 <span class="arithmatex">\(v\ne s\)</span> 有</p>
 <div class="arithmatex">\[
 d[v]=\min_{(u,v)\in E}\{d[u]+w(u,v)\}.
 \]</div>
-<p>拓扑序保证 <span class="arithmatex">\(u\)</span> 先于 <span class="arithmatex">\(v\)</span> 算完。实现时也可以按同一顺序扫描出边，用 <span class="arithmatex">\(d[u]+w(u,v)\)</span> 更新 <span class="arithmatex">\(d[v]\)</span>，并把产生改善的 <span class="arithmatex">\(u\)</span> 记为前驱。拓扑排序与松弛共花 <span class="arithmatex">\(\Theta(|V|+|E|)\)</span> 时间，距离和前驱额外用 <span class="arithmatex">\(\Theta(|V|)\)</span> 空间</p>
-<h3 id="_2">课件例子怎样沿拓扑序推<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>若 <span class="arithmatex">\(v\ne s\)</span> 没有入边，约定空集上的最小值为 <span class="arithmatex">\(+\infty\)</span>。拓扑序保证 <span class="arithmatex">\(u\)</span> 先于 <span class="arithmatex">\(v\)</span> 算完。实现时也可以按同一顺序扫描出边，用 <span class="arithmatex">\(d[u]+w(u,v)\)</span> 更新 <span class="arithmatex">\(d[v]\)</span>，并把产生改善的 <span class="arithmatex">\(u\)</span> 记为前驱。拓扑排序与松弛共花 <span class="arithmatex">\(\Theta(|V|+|E|)\)</span> 时间，距离和前驱额外用 <span class="arithmatex">\(\Theta(|V|)\)</span> 空间</p>
+<h3 id="_3">课件例子怎样沿拓扑序推<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="10" data-slide-crop="0.2880121,0.3711489,0.7103839,0.9162355">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=10" aria-label="同一个带权 DAG 及其拓扑排列，重排后所有边向右">查看课件原图</a>
 <figcaption>同一个带权 DAG 及其拓扑排列，重排后所有边向右</figcaption>
@@ -1479,10 +1670,20 @@ d[v]=\min_{(u,v)\in E}\{d[u]+w(u,v)\}.
 </tbody>
 </table>
 <p>要恢复 <span class="arithmatex">\(s\)</span> 到 <span class="arithmatex">\(e\)</span> 的路径，从 <span class="arithmatex">\(e\)</span> 追前驱得 <span class="arithmatex">\(e\leftarrow d\leftarrow c\leftarrow s\)</span>，反过来读就是 <span class="arithmatex">\((s,c,d,e)\)</span>。这里确定距离的理由是所有前驱都已经算完，所以有负边时也可以用同样的顺序松弛</p>
+<h3 id="_4">为什么只要算一遍<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>看表的最后两行。算 <span class="arithmatex">\(d[d]\)</span> 需要查 <span class="arithmatex">\(d[b]\)</span>，算 <span class="arithmatex">\(d[e]\)</span> 又用到了 <span class="arithmatex">\(d[b]\)</span>。这两次查的都是同一个数 <span class="arithmatex">\(7\)</span>。拓扑序保证轮到 <span class="arithmatex">\(d\)</span> 和 <span class="arithmatex">\(e\)</span> 时，所有可能改进 <span class="arithmatex">\(d[b]\)</span> 的入边都已经处理过，后面不用再回头修正。</p>
+<p>课件给了两种估算工作量的办法。只看表，简单图中有 <span class="arithmatex">\(|V|\)</span> 格，每格至多检查 <span class="arithmatex">\(|V|\)</span> 个前驱，得到 <span class="arithmatex">\(O(|V|^2)\)</span>。再看每一格真正读了多少条入边，把所有点的入度加起来恰好是 <span class="arithmatex">\(|E|\)</span>，加上初始化和拓扑排序就是 <span class="arithmatex">\(\Theta(|V|+|E|)\)</span>。一条有 <span class="arithmatex">\(1000\)</span> 个点的链只有 <span class="arithmatex">\(999\)</span> 条边，按表格上限估算会高出很多。</p>
+<h3 id="_5">从最短路抽出动态规划的写法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=17">课件第 11–12 页 · Iterative optimal substructure</a></p>
+<p><strong>最优子结构</strong>可以用替换法理解。假如一条到 <span class="arithmatex">\(e\)</span> 的最短路最后走 <span class="arithmatex">\(d\to e\)</span>，前面到 <span class="arithmatex">\(d\)</span> 的那段却还有更短的走法。把前一段换掉，最后一条边照走，整条路就更短了，矛盾。因此固定最后一步后，前面的部分可以直接采用对应子问题的最优解。</p>
+<p>这解释了为什么能用小问题的答案。要按顺序一遍算完，还得找出<strong>先算谁、后算谁</strong>。即使题目里没有图，也能把每个子问题画成一个点。如果算 <span class="arithmatex">\(v\)</span> 需要读 <span class="arithmatex">\(u\)</span>，就画一条 <span class="arithmatex">\(u\to v\)</span>。这张依赖图无环时，沿着它的拓扑序填表，就能做到每次读到的都是算好的值。课件称它为隐式 DAG。</p>
+<p>同一个顺序还能解决别的问题。求 DAG 上从 <span class="arithmatex">\(s\)</span> 出发的最长路时，把不可达值换成 <span class="arithmatex">\(-\infty\)</span>，把取最小改成取最大。若各段独立成功且概率非负，求成功概率最高的路线时，把沿途相加换成相乘，源点初值为 <span class="arithmatex">\(1\)</span>。</p>
 <h2 id="floydwarshall">Floyd–Warshall 全源最短路<a class="headerlink" href="#floydwarshall" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=20">课件第 14–17 页 · All Pairs Shortest Paths</a></p>
+<p>有环的图很难直接给顶点排出上面的顺序。若还可能有负边，普通 Dijkstra 也失去了保证。一个办法是把每个顶点依次当起点，各跑一遍 Bellman–Ford，总时间 <span class="arithmatex">\(O(|V|^2|E|)\)</span>。在边数与顶点数平方同阶的稠密图上，这个上界变成 <span class="arithmatex">\(O(|V|^4)\)</span>。Floyd–Warshall 把所有点对一起算，只需 <span class="arithmatex">\(\Theta(|V|^3)\)</span>。关键在于给路径加上一个限制，恢复可以逐层计算的顺序。</p>
 <p>先看三个点。<span class="arithmatex">\(1\to3\)</span> 的直达边权是 <span class="arithmatex">\(9\)</span>，<span class="arithmatex">\(1\to2\)</span> 和 <span class="arithmatex">\(2\to3\)</span> 的边权分别是 <span class="arithmatex">\(2\)</span> 和 <span class="arithmatex">\(3\)</span>。如果中间点还没开放，从 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(3\)</span> 只能走直达边，距离是 <span class="arithmatex">\(9\)</span>。到第 <span class="arithmatex">\(2\)</span> 轮，编号 <span class="arithmatex">\(2\)</span> 的点开放当中间点，就可以沿 <span class="arithmatex">\(1\to2\to3\)</span> 走，总距离变成 <span class="arithmatex">\(5\)</span></p>
 <p>一般图可能有环，顶点之间的依赖无法直接按拓扑序排开。Floyd–Warshall 先给顶点编号 <span class="arithmatex">\(1,\ldots,n\)</span>，每一轮开放一个新的中间点。<span class="arithmatex">\(D_k(i,j)\)</span> 是<strong>第 <span class="arithmatex">\(k\)</span> 轮结束后，从 <span class="arithmatex">\(i\)</span> 到 <span class="arithmatex">\(j\)</span> 的最短距离</strong>，中间点只允许取自 <span class="arithmatex">\(\{1,\ldots,k\}\)</span>。第 <span class="arithmatex">\(k\)</span> 轮新开放的就是编号 <span class="arithmatex">\(k\)</span> 的点。起点和终点始终可以任意选，所以上例在第 <span class="arithmatex">\(2\)</span> 轮就能得到 <span class="arithmatex">\(D_2(1,3)=5\)</span>，终点 <span class="arithmatex">\(3\)</span> 可以直接使用</p>
-<p>第 <span class="arithmatex">\(0\)</span> 轮还没有开放任何中间点。到自己可以走空路径，距离是 <span class="arithmatex">\(0\)</span>。到另一个点时直接看最轻的直连边，没有直连边就记 <span class="arithmatex">\(+\infty\)</span>。若要检测负权自环，初始化对角线时把自环的边权也与 <span class="arithmatex">\(0\)</span> 取最小值</p>
+<p>课件的 <span class="arithmatex">\(\operatorname{dist}(i,j,k)\)</span> 就是这里的 <span class="arithmatex">\(D_k(i,j)\)</span>。第 <span class="arithmatex">\(0\)</span> 轮还没有开放任何中间点。到自己可以走空路径，距离是 <span class="arithmatex">\(0\)</span>。到另一个点时直接看最轻的直连边，没有直连边就记 <span class="arithmatex">\(+\infty\)</span>。若要检测负权自环，初始化对角线时把自环的边权也与 <span class="arithmatex">\(0\)</span> 取最小值</p>
 <p>假设图无负环。最短路可以取成简单路径，因此新增顶点 <span class="arithmatex">\(k\)</span> 作为中间点至多经过一次。跳过 <span class="arithmatex">\(k\)</span> 时沿用旧值。经过 <span class="arithmatex">\(k\)</span> 时在 <span class="arithmatex">\(k\)</span> 切成两段，每段的中间顶点都来自旧集合</p>
 <div class="arithmatex">\[
 D_k(i,j)=\min\{D_{k-1}(i,j),\,D_{k-1}(i,k)+D_{k-1}(k,j)\}.
@@ -1508,8 +1709,15 @@ D_k(i,j)=\min\{D_{k-1}(i,j),\,D_{k-1}(i,k)+D_{k-1}(k,j)\}.
 <p>外层每跑完一轮 <span class="arithmatex">\(k\)</span>，才算是把顶点 <span class="arithmatex">\(k\)</span> 开放给<strong>所有点对</strong>使用。更新 <span class="arithmatex">\(D[i,j]\)</span> 时需要 <span class="arithmatex">\(D[i,k]\)</span> 和 <span class="arithmatex">\(D[k,j]\)</span>，它们分别在第 <span class="arithmatex">\(k\)</span> 列和第 <span class="arithmatex">\(k\)</span> 行。无负环时 <span class="arithmatex">\(D[k,k]=0\)</span>，这两处即使参与本轮更新也只会加上 <span class="arithmatex">\(0\)</span>，值保持不变，所以整张表可以原地更新。时间为 <span class="arithmatex">\(\Theta(n^3)\)</span>，空间为 <span class="arithmatex">\(\Theta(n^2)\)</span></p>
 <p>算法允许负边。若最终存在 <span class="arithmatex">\(D[v,v]&lt;0\)</span>，图中有负环。能够先到负环再到终点的点对可以绕环任意多次，其最短距离没有有限下界。实现时若用一个大整数表示 <span class="arithmatex">\(+\infty\)</span>，两段路径都可达时才做加法</p>
 <h2 id="lis">最长上升子序列（LIS）<a class="headerlink" href="#lis" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=25">课件第 19–23 页 · Longest Increasing Subsequences</a></p>
 <p>给定 <span class="arithmatex">\(a_1,\ldots,a_n\)</span>，选下标 <span class="arithmatex">\(i_1&lt;\cdots&lt;i_\ell\)</span>，使 <span class="arithmatex">\(a_{i_1}&lt;\cdots&lt;a_{i_\ell}\)</span>，并让 <span class="arithmatex">\(\ell\)</span> 最大。下标可以跳跃，数值要求严格递增</p>
-<p>把每个位置看成一个点，当 <span class="arithmatex">\(i&lt;j\)</span> 且 <span class="arithmatex">\(a_i&lt;a_j\)</span> 时建边 <span class="arithmatex">\(i\to j\)</span>。每条路径对应一个上升子序列，长度按顶点数计算。令 <span class="arithmatex">\(L[j]\)</span> 是以 <span class="arithmatex">\(a_j\)</span> 结尾的最长长度</p>
+<p>课件给出 <span class="arithmatex">\((5,2,8,3,6,9,7)\)</span>。例如 <span class="arithmatex">\((2,3,6,9)\)</span> 中的 <span class="arithmatex">\(2\)</span> 和 <span class="arithmatex">\(3\)</span> 在原数组里隔着一个 <span class="arithmatex">\(8\)</span>，选出来以后却可以相邻。怎样一次画出所有可以接在一起的数？</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="26" data-slide-crop="0.162,0.494,0.847,0.976">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=26" aria-label="下标从左到右，只有右边的数更大时才连边。红色边都从 2 出发">查看课件原图</a></p>
+<figcaption>下标从左到右，只有右边的数更大时才连边。红色边都从 2 出发</figcaption>
+</figure>
+<p>把每个位置看成一个点，当 <span class="arithmatex">\(i&lt;j\)</span> 且 <span class="arithmatex">\(a_i&lt;a_j\)</span> 时建边 <span class="arithmatex">\(i\to j\)</span>。沿箭头走，下标和数值都在变大。反过来，把一个上升子序列中相邻的两项依次连起来，一定能在图里找到这条路径。所以<strong>最长上升子序列就是这张 DAG 上经过顶点最多的路径</strong>。例如从 <span class="arithmatex">\(2\)</span> 经 <span class="arithmatex">\(3,6\)</span> 到 <span class="arithmatex">\(9\)</span>，走过了 3 条边，数列长度是 4。</p>
+<p>前面求最短路时固定了源点。这里可以从任意位置起步，先只固定终点。令 <span class="arithmatex">\(L[j]\)</span> 表示<strong>以 <span class="arithmatex">\(a_j\)</span> 结尾</strong>的最长长度，倒数第二个数可以是任意一个有边指向 <span class="arithmatex">\(j\)</span> 的位置。如果没有前驱，自己就能构成长度为 1 的子序列。</p>
 <div class="arithmatex">\[
 L[j]=1+\max_{\substack{i&lt;j\\a_i&lt;a_j}} L[i],
 \qquad \max\varnothing=0.
@@ -1517,17 +1725,27 @@ L[j]=1+\max_{\substack{i&lt;j\\a_i&lt;a_j}} L[i],
 <table>
 <thead>
 <tr>
-<th><span class="arithmatex">\(a_j\)</span></th>
-<th style="text-align: right;">5</th>
+<th>下标 <span class="arithmatex">\(j\)</span></th>
+<th style="text-align: right;">1</th>
 <th style="text-align: right;">2</th>
-<th style="text-align: right;">8</th>
 <th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
 <th style="text-align: right;">6</th>
-<th style="text-align: right;">9</th>
 <th style="text-align: right;">7</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><span class="arithmatex">\(a_j\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">7</td>
+</tr>
 <tr>
 <td><span class="arithmatex">\(L[j]\)</span></td>
 <td style="text-align: right;">1</td>
@@ -1538,14 +1756,85 @@ L[j]=1+\max_{\substack{i&lt;j\\a_i&lt;a_j}} L[i],
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">4</td>
 </tr>
+<tr>
+<td>前驱下标 <span class="arithmatex">\(\mathrm{prev}[j]\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
 </tbody>
 </table>
 <p>算最后一个 <span class="arithmatex">\(7\)</span> 时，能直接接它的只有前面的 <span class="arithmatex">\(5,2,3,6\)</span>，四个位置对应长度 <span class="arithmatex">\(1,1,2,3\)</span>。虽然 <span class="arithmatex">\(9\)</span> 离 <span class="arithmatex">\(7\)</span> 最近，而且已经有一条长度为 <span class="arithmatex">\(4\)</span> 的上升子序列以 <span class="arithmatex">\(9\)</span> 结尾，<span class="arithmatex">\(9\to7\)</span> 违反递增条件。选长度为 <span class="arithmatex">\(3\)</span> 的前驱 <span class="arithmatex">\(6\)</span>，所以 <span class="arithmatex">\(L[7]=3+1=4\)</span>。沿记录的位置回溯有 <span class="arithmatex">\(7\leftarrow6\leftarrow3\leftarrow2\)</span>，得到 <span class="arithmatex">\((2,3,6,7)\)</span></p>
 <p>答案是 <span class="arithmatex">\(\max_j L[j]=4\)</span>。在序列末尾再接一个 <span class="arithmatex">\(1\)</span>，最后一格的值会变为 <span class="arithmatex">\(1\)</span>，全局答案仍为 <span class="arithmatex">\(4\)</span>。因此要在所有结尾位置里取最大值</p>
-<p>按 <span class="arithmatex">\(j\)</span> 递增直接扫描前面的下标，时间为 <span class="arithmatex">\(\Theta(n^2)\)</span>，不显式存边，只需 <span class="arithmatex">\(\Theta(n)\)</span> 空间。每次保存使 <span class="arithmatex">\(L[j]\)</span> 最大的前驱，从最大值位置回溯并反转，即得到一组子序列。对严格递增输入，若递归时省掉缓存，从最后一项展开会枚举所有以该项结尾的路径，调用次数呈指数增长</p>
-<h2 id="_3">最大连续区间和<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>设 <span class="arithmatex">\(A[1..n]\)</span> 非空，求一个<strong>非空连续区间</strong>，使其元素之和最大。两端点枚举后重新累加是 <span class="arithmatex">\(\Theta(n^3)\)</span>，固定左端点时增量累加可降到 <span class="arithmatex">\(\Theta(n^2)\)</span>。分治枚举左半、右半与跨中点三类区间，时间为 <span class="arithmatex">\(\Theta(n\log n)\)</span></p>
-<p>再把状态限制成<strong>必须以 <span class="arithmatex">\(i\)</span> 结尾</strong>。合法区间要么只含 <span class="arithmatex">\(A[i]\)</span>，要么在一个以 <span class="arithmatex">\(i-1\)</span> 结尾的区间右侧接上 <span class="arithmatex">\(A[i]\)</span></p>
+<p>表中最后一行记录<strong>下标</strong>。第 6、7 格的长度并列第一。从第 6 格沿 <span class="arithmatex">\(6\to5\to4\to2\)</span> 找回去，反过来读对应的数得到 <span class="arithmatex">\((2,3,6,9)\)</span>。从第 7 格回溯就得到上面以 <span class="arithmatex">\(7\)</span> 结尾的解。只存一个前驱就能找回一组解。</p>
+<p>课件说可以建反图 <span class="arithmatex">\(G^R\)</span>，用意是让每个点能直接查到自己的前驱。已经有图时，反向建表和遍历共需 <span class="arithmatex">\(\Theta(n+|E|)\)</span> 时间。若只有数组，最简单的办法是对每个 <span class="arithmatex">\(j\)</span> 扫描所有 <span class="arithmatex">\(i&lt;j\)</span>，边判断边更新，时间 <span class="arithmatex">\(\Theta(n^2)\)</span>，额外空间 <span class="arithmatex">\(\Theta(n)\)</span>。严格递增时有 <span class="arithmatex">\(n(n-1)/2\)</span> 条边，把边全存下来反而要二次空间。</p>
+<h3 id="lis-recursion">递推式写成递归，为什么突然很慢<a class="headerlink" href="#lis-recursion" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=37">课件第 24–27 页 · Recursion? No, thanks.</a></p>
+<p>换一组<strong>严格递增</strong>的数 <span class="arithmatex">\((1,2,3,4,5)\)</span>。算 <span class="arithmatex">\(L(5)\)</span> 时，前 4 个位置都能接上来。直接调用 <span class="arithmatex">\(L(1),\ldots,L(4)\)</span>，其中 <span class="arithmatex">\(L(4)\)</span> 又会调用一遍 <span class="arithmatex">\(L(1),L(2),L(3)\)</span>。图里同名的节点算的就是同一件事。</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="40" data-slide-crop="0.185,0.089,0.819,0.67">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=40" aria-label="求 L(5) 的递归树。顺着最右侧 L(4) 往下看，左边已经出现的 L(3) 又被展开了一次">查看课件原图</a></p>
+<figcaption>求 L(5) 的递归树。顺着最右侧 L(4) 往下看，左边已经出现的 L(3) 又被展开了一次</figcaption>
+</figure>
+<p><strong>数一数图中的节点。</strong> 把本次调用本身也算上，课件第 25 页各棵子树的节点数相加后，还应加上根节点的 <span class="arithmatex">\(1\)</span>。</p>
+<div class="arithmatex">\[
+C(1)=1,\qquad C(n)=1+\sum_{i=1}^{n-1} C(i).
+\]</div>
+<p>把 <span class="arithmatex">\(C(n-1)\)</span> 的式子从 <span class="arithmatex">\(C(n)\)</span> 里减掉，右边只剩 <span class="arithmatex">\(C(n-1)\)</span>，所以 <span class="arithmatex">\(C(n)=2C(n-1)\)</span>。这棵树有 <span class="arithmatex">\(1+1+2+4+8=16\)</span> 次调用，却只有 5 个不同的问题。一般会有 <span class="arithmatex">\(2^{n-1}\)</span> 次调用。加上缓存后只需展开 <span class="arithmatex">\(n\)</span> 个不同状态，每个状态仍要检查前驱，所以总时间是 <span class="arithmatex">\(\Theta(n^2)\)</span>。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="44" data-slide-crop="0.148,0.09,0.852,0.63">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=44" aria-label="Fibonacci 递归树。根的右子树标成红色，左边 F(4) 下已经算过一次 F(3)">查看课件原图</a>
+<figcaption>Fibonacci 递归树。根的右子树标成红色，左边 F(4) 下已经算过一次 F(3)</figcaption>
+</figure>
+
+<p>再看 <span class="arithmatex">\(F(5)\)</span>。按 <span class="arithmatex">\(F(0)=0,F(1)=1\)</span> 算，<strong>函数值是 5，整棵树有 15 次调用，只有 6 个不同的参数</strong>。朴素递归的调用次数是 <span class="arithmatex">\(2F(n+1)-1\)</span>，呈指数增长。依次往后加只用 <span class="arithmatex">\(O(n)\)</span> 次运算，用<a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">第 5 讲的矩阵快速幂</a>可以降到 <span class="arithmatex">\(O(\log n)\)</span> 次算术运算。</p>
+<p>归并排序也递归，为什么通常不用给它加缓存？它把左右两半分开排，两个长度相等的区间处理的是不同位置。每一层问题规模约减半，树深只有 <span class="arithmatex">\(O(\log n)\)</span>。上面两棵树沿一条分支却可能每次只减 1，许多分支还会反复碰到<strong>同一个</strong>子问题。选择是否记忆化，先看这些分支到底有没有重复工作。</p>
+<h2 id="max-interval-sum">最大连续区间和<a class="headerlink" href="#max-interval-sum" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=48">课件第 29–36 页 · Maximum Interval Sum（最大子段和）</a></p>
+<p>给定一个可以有负数的整数数组 <span class="arithmatex">\(A[1..n]\)</span>。这次下标必须连续，课件还允许一个数都不取。留意最外层的 <span class="arithmatex">\(0\)</span>。</p>
+<div class="arithmatex">\[
+\mathrm{MIS}=\max\left\{0,\max_{1\le i\le j\le n}\sum_{k=i}^{j}A[k]\right\}.
+\]</div>
+<p>课件的数组是 <span class="arithmatex">\((-2,11,-4,13,-5,-2)\)</span>。把 <span class="arithmatex">\(11\)</span> 和 <span class="arithmatex">\(13\)</span> 都选上，就不能跳过中间的 <span class="arithmatex">\(-4\)</span>。这样得到 <span class="arithmatex">\(11-4+13=20\)</span>。如果换成 <span class="arithmatex">\((-5,-2)\)</span>，允许空段的答案就是 <span class="arithmatex">\(0\)</span>，按课件约定把两个端点记成 <span class="arithmatex">\((0,0)\)</span>。</p>
+<h3 id="_6">从枚举到分治<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>枚举左右端点有 <span class="arithmatex">\(n(n+1)/2\)</span> 种选法。每次把整段重新加一遍，总时间 <span class="arithmatex">\(\Theta(n^3)\)</span>。固定左端点，右端点每往右移一步只加新来的数，就能降到 <span class="arithmatex">\(\Theta(n^2)\)</span>。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="52" data-slide-crop="0.199,0.557,0.805,0.888">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=52" aria-label="以 k 和 k+1 为分界，蓝色是左右两侧的最优区间，绿色是跨过分界的区间">查看课件原图</a>
+<figcaption>以 k 和 k+1 为分界，蓝色是左右两侧的最优区间，绿色是跨过分界的区间</figcaption>
+</figure>
+
+<p>在第 3 项后切开。最优区间要么全在左边，要么全在右边，要么跨过分界。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>允许怎么选</th>
+<th>例子的最好结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全在左边</td>
+<td>递归解决左半段</td>
+<td>只取 <span class="arithmatex">\(11\)</span></td>
+</tr>
+<tr>
+<td>全在右边</td>
+<td>递归解决右半段</td>
+<td>只取 <span class="arithmatex">\(13\)</span></td>
+</tr>
+<tr>
+<td>跨过分界</td>
+<td>左半段取一个后缀，右半段取一个前缀</td>
+<td><span class="arithmatex">\((11-4)+13=20\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>跨界时左边必须包含第 3 项，所以从 <span class="arithmatex">\(-4\)</span> 开始往左加，依次是 <span class="arithmatex">\(-4,7,5\)</span>，最大为 <span class="arithmatex">\(7\)</span>。右边从 <span class="arithmatex">\(13\)</span> 往右加，依次是 <span class="arithmatex">\(13,8,6\)</span>，最大为 <span class="arithmatex">\(13\)</span>。两边各扫一次就够了，故 <span class="arithmatex">\(T(n)=2T(n/2)+\Theta(n)\)</span>，总时间 <span class="arithmatex">\(\Theta(n\log n)\)</span>。</p>
+<h3 id="_7">怎样把两端点变成一个状态<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>令 <span class="arithmatex">\(E_i\)</span> 对应课件的 <span class="arithmatex">\(\mathrm{OPT}(i)\)</span>，表示<strong>必须以 <span class="arithmatex">\(i\)</span> 结尾</strong>的最大区间和。这个局部状态必须包含 <span class="arithmatex">\(A[i]\)</span>，因此可以是负数。合法区间要么只含 <span class="arithmatex">\(A[i]\)</span>，要么在一个以 <span class="arithmatex">\(i-1\)</span> 结尾的区间右侧接上 <span class="arithmatex">\(A[i]\)</span></p>
 <div class="arithmatex">\[
 E_1=A[1],\qquad E_i=\max\{A[i],\,E_{i-1}+A[i]\}.
 \]</div>
@@ -1574,26 +1863,124 @@ E_1=A[1],\qquad E_i=\max\{A[i],\,E_{i-1}+A[i]\}.
 </tbody>
 </table>
 <p>算到 <span class="arithmatex">\(11\)</span> 时，接上前面的 <span class="arithmatex">\(-2\)</span> 只能得到 <span class="arithmatex">\(9\)</span>，所以左边界改为 <span class="arithmatex">\(2\)</span>。下一项是 <span class="arithmatex">\(-4\)</span>，接上前面的 <span class="arithmatex">\(11\)</span> 得 <span class="arithmatex">\(7\)</span>，比单独取 <span class="arithmatex">\(-4\)</span> 更大，左边界保持为 <span class="arithmatex">\(2\)</span>。再接上 <span class="arithmatex">\(13\)</span> 得 <span class="arithmatex">\(20\)</span>，于是记录最优区间 <span class="arithmatex">\([2,4]\)</span>。后面的 <span class="arithmatex">\(15,13\)</span> 都是对应位置的最优结尾值，全局最优仍是之前记录的 <span class="arithmatex">\(20\)</span></p>
-<p>实现时记住当前结尾段的左边界，以及全局最优的两端即可，求值和求区间都只用 <span class="arithmatex">\(\Theta(n)\)</span> 时间与 <span class="arithmatex">\(\Theta(1)\)</span> 额外空间。全负数输入仍取某个元素。只有允许空区间的题目才把 <span class="arithmatex">\(0\)</span> 纳入最后的答案</p>
-<h2 id="_4">灰度图像分段压缩<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>按扫描顺序把灰度图像写成 <span class="arithmatex">\(a_1,\ldots,a_n\)</span>，每个值在 <span class="arithmatex">\([0,255]\)</span> 内。直接逐个存需要 <span class="arithmatex">\(8n\)</span> 比特。分段编码让一段<strong>连续像素</strong>共用位宽，段内位宽由最大灰度值决定</p>
+<p>如果 <span class="arithmatex">\(E_{i-1}=0\)</span>，接上旧区间或从 <span class="arithmatex">\(i\)</span> 重新开始的和一样。课件伪代码选择重新开始。下面把全局答案和结尾值分开存，进入循环时就检查第一项，避免漏掉 <span class="arithmatex">\((5,-9)\)</span> 这种最优区间只有第一项的输入。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>best = 0, left = 0, right = 0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ending = 0, start = 1
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>for i = 1, ..., n:
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    if ending &gt; 0:
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        ending = ending + A[i]
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    else:
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        ending = A[i]
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        start = i
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    if ending &gt; best:
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        best = ending
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        left = start
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        right = i
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>return best, left, right
+</code></pre></div>
+<p>按课件存下所有 <span class="arithmatex">\(\mathrm{OPT}(i)\)</span> 和左端点 <span class="arithmatex">\(L(i)\)</span> 要 <span class="arithmatex">\(\Theta(n)\)</span> 空间。下一步只读上一格，像上面这样保留当前和、当前起点和历史最优的两端就够了，时间 <span class="arithmatex">\(\Theta(n)\)</span>，额外空间 <span class="arithmatex">\(\Theta(1)\)</span>。</p>
+<div class="admonition tip">
+<p class="admonition-title">如果题目要求非空</p>
+<p>结尾值的递推不变。课件取 <span class="arithmatex">\(\max(0,E_1,\ldots,E_n)\)</span>。若必须选至少一个元素且 <span class="arithmatex">\(n\ge1\)</span>，将全局最优初始化为 <span class="arithmatex">\(A[1]\)</span>，端点都初始化为 <span class="arithmatex">\(1\)</span>，取 <span class="arithmatex">\(\max(E_1,\ldots,E_n)\)</span>。同一组 <span class="arithmatex">\((-5,-2)\)</span> 这时返回 <span class="arithmatex">\(-2\)</span>。</p>
+</div>
+<h2 id="image-compression">灰度图像分段压缩<a class="headerlink" href="#image-compression" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=61">课件第 38–47 页 · Image Compression</a></p>
+<p>课件用 Lena 测试图引入问题。这张图既有平坦的区域，又有明暗变化和细密纹理。按扫描顺序把图像写成 <span class="arithmatex">\(a_1,\ldots,a_n\)</span>，灰度值在 <span class="arithmatex">\([0,255]\)</span> 内。逐个存需要 <span class="arithmatex">\(8n\)</span> 比特。假如一长段像素的值全是 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(2\)</span>，每个用两位就能表示。可是里面只要混进一个 <span class="arithmatex">\(255\)</span>，整段共用的位宽就得增加到 8 位。</p>
+<h3 id="11">一段为什么还要多花 11 位<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="62" data-slide-crop="0.045,0.142,0.955,0.76">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=62" aria-label="每段先写长度和位宽，解码时才能知道后面多少位属于这一段">查看课件原图</a>
+<figcaption>每段先写长度和位宽，解码时才能知道后面多少位属于这一段</figcaption>
+</figure>
+
 <p>若一段长度为 <span class="arithmatex">\(\ell\in[1,256]\)</span>、位宽为 <span class="arithmatex">\(b\in[1,8]\)</span>，可用 8 比特存 <span class="arithmatex">\(\ell-1\)</span>、3 比特存 <span class="arithmatex">\(b-1\)</span>，于是整段开销为 <span class="arithmatex">\(11+\ell b\)</span>。设 <span class="arithmatex">\(M\)</span> 为该段最大值，则 <span class="arithmatex">\(b=\max\{1,\lceil\log_2(M+1)\rceil\}\)</span>。例如 <span class="arithmatex">\(M=8\)</span> 要用 <span class="arithmatex">\(4\)</span> 比特，<span class="arithmatex">\(M=0\)</span> 按格式也要用 <span class="arithmatex">\(1\)</span> 比特</p>
-<p>分段越细，位宽越容易降下来，每多一段又要付 <span class="arithmatex">\(11\)</span> 比特段头。枚举<strong>最后一段长度</strong>就能把这两个代价一起比较。令 <span class="arithmatex">\(F[i]\)</span> 为前 <span class="arithmatex">\(i\)</span> 个像素的最少存储位数</p>
+<p>例如长度为 256、位宽为 8 的段，段头实际写 <span class="arithmatex">\(255\)</span> 和 <span class="arithmatex">\(7\)</span>，读出后各加 1。算位宽时按课件第 39 页的 <span class="arithmatex">\(M+1\)</span> 来算。第 43 页的简写若直接套 <span class="arithmatex">\(\lceil\log_2 M\rceil\)</span>，遇到 <span class="arithmatex">\(8\)</span> 会算出 3 位，但 3 位只能表示 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(7\)</span>。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=64">课件第 41 页</a>先比较了同一串像素的三种切法。原串为 <span class="arithmatex">\((10,12,15,255,1,2,1,1,2,2,1,1)\)</span>，直接存只要 <span class="arithmatex">\(12\times8=96\)</span> 比特。</p>
+<table>
+<thead>
+<tr>
+<th>分段方法</th>
+<th style="text-align: right;">段头</th>
+<th style="text-align: right;">存像素</th>
+<th style="text-align: right;">共需比特</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前 3 个一段，<span class="arithmatex">\(255\)</span> 单独一段，后 8 个一段</td>
+<td style="text-align: right;"><span class="arithmatex">\(33\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(3\times4+8+8\times2=36\)</span></td>
+<td style="text-align: right;"><strong>69</strong></td>
+</tr>
+<tr>
+<td>12 个放在同一段</td>
+<td style="text-align: right;"><span class="arithmatex">\(11\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(12\times8=96\)</span></td>
+<td style="text-align: right;">107</td>
+</tr>
+<tr>
+<td>每个单独成段</td>
+<td style="text-align: right;"><span class="arithmatex">\(132\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(3\times4+8+5\times1+3\times2=31\)</span></td>
+<td style="text-align: right;">163</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行把像素本身压到了 31 位，但光是段头就比原图的 96 位还多。第一行在这三种切法里最省，接下来还得证明没有别的切法更好。</p>
+<h3 id="_8">如何保证所有切法都考虑到了<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>分段越细，位宽越容易降下来，每多一段又要付 <span class="arithmatex">\(11\)</span> 比特段头。枚举<strong>最后一段长度</strong>就能把这两个代价一起比较。令 <span class="arithmatex">\(F[i]\)</span> 为前 <span class="arithmatex">\(i\)</span> 个像素的最少存储位数，对应课件的 <span class="arithmatex">\(\mathrm{OPT}(i)\)</span>。固定最后一段的长度 <span class="arithmatex">\(\ell\)</span>，前面 <span class="arithmatex">\(i-\ell\)</span> 个像素就可以按它们自己的最优方案存储。每一种切法总有唯一的末段长度，所以这样枚举不会漏掉任何一种可能。</p>
 <div class="arithmatex">\[
 F[0]=0,\qquad
 F[i]=\min_{1\le\ell\le\min(256,i)}
 \{F[i-\ell]+11+\ell\,b(i-\ell+1,i)\}.
 \]</div>
 <p>从 <span class="arithmatex">\(\ell=1\)</span> 开始向左扩张最后一段，每次只加入一个像素并更新段内最大值。每个候选耗时 <span class="arithmatex">\(O(1)\)</span>，总时间为 <span class="arithmatex">\(O(256n)\)</span>。用 <span class="arithmatex">\(O(n)\)</span> 空间记录每个 <span class="arithmatex">\(F[i]\)</span> 和取到最优时的段长，从 <span class="arithmatex">\(i=n\)</span> 反复减去该长度，就能恢复各段边界</p>
-<h3 id="_5">手算最后一段该切在哪里<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_9">手算最后一段该切在哪里<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>先用课件的前六个像素 <span class="arithmatex">\((10,12,15,255,1,2)\)</span>。前三个共用 4 位，故 <span class="arithmatex">\(F[3]=11+3\cdot4=23\)</span>。计算 <span class="arithmatex">\(F[4]\)</span> 时，将 <span class="arithmatex">\(255\)</span> 单独成段得 <span class="arithmatex">\(23+11+8=42\)</span>，前四个像素合成一整段则需 <span class="arithmatex">\(11+4\cdot8=43\)</span>，其余两个切法分别要 <span class="arithmatex">\(46\)</span> 和 <span class="arithmatex">\(50\)</span> 比特</p>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="74" data-slide-crop="0.1557194,0.0808443,0.8468106,0.9603324">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=74" aria-label="前六个灰度值的末段长度从 1 枚举到 6，紫色部分为末段，最低开销为 57 比特">查看课件原图</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="74" data-slide-crop="0.1557194,0.0808443,0.8468106,0.9603324">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=74" aria-label="前六个灰度值的末段长度从 1 枚举到 6，紫色部分为末段，最低开销为 57 比特">查看课件原图</a>
 <figcaption>前六个灰度值的末段长度从 1 枚举到 6，紫色部分为末段，最低开销为 57 比特</figcaption>
 </figure>
-<p>到 <span class="arithmatex">\(i=6\)</span> 时，选最后两个像素 <span class="arithmatex">\((1,2)\)</span> 共用 2 位，开销是 <span class="arithmatex">\(F[4]+11+2\cdot2=57\)</span>。如果在这一段的左侧加进 <span class="arithmatex">\(255\)</span>，虽然省去一次分段，三个像素的位宽会一起变成 8 位，所以得到 <span class="arithmatex">\(F[3]+11+3\cdot8=58\)</span>。取到最优时记录的段长依次为 <span class="arithmatex">\(2,1,3\)</span>，回溯下标 <span class="arithmatex">\(6\to4\to3\to0\)</span> 就得到三段</p>
-<p>课件的完整序列是 <span class="arithmatex">\((10,12,15,255,1,2,1,1,2,2,1,1)\)</span>，<span class="arithmatex">\(255\)</span> 后面的八个像素共用 2 位。代入同一递推得到 <span class="arithmatex">\(F[12]=69\)</span>，按三段计算就是 <span class="arithmatex">\(3\cdot11+3\cdot4+1\cdot8+8\cdot2=69\)</span>，整体用 8 位存一段则是 <span class="arithmatex">\(107\)</span> 比特</p>
-<h2 id="_6">相关笔记<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+
+<p>图中从上到下，末段长度为 <span class="arithmatex">\(1,2,3,4,5,6\)</span>，候选成本依次是 <span class="arithmatex">\(63,57,58,62,66,59\)</span>。把每次获胜的末段长度也存进 <span class="arithmatex">\(L\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>前缀长度 <span class="arithmatex">\(i\)</span></th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最少位数 <span class="arithmatex">\(F[i]\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>末段长度 <span class="arithmatex">\(L[i]\)</span></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>到 <span class="arithmatex">\(i=6\)</span> 时，选最后两个像素 <span class="arithmatex">\((1,2)\)</span> 共用 2 位，开销是 <span class="arithmatex">\(F[4]+11+2\cdot2=57\)</span>。如果在这一段的左侧加进 <span class="arithmatex">\(255\)</span>，虽然省去一次分段，三个像素的位宽会一起变成 8 位，所以得到 <span class="arithmatex">\(F[3]+11+3\cdot8=58\)</span>。从 <span class="arithmatex">\(6\)</span> 查到 <span class="arithmatex">\(L[6]=2\)</span>，减去 <span class="arithmatex">\(2\)</span> 来到 <span class="arithmatex">\(4\)</span>，继续沿 <span class="arithmatex">\(6\to4\to3\to0\)</span> 走。读出的段长依次为 <span class="arithmatex">\(2,1,3\)</span>，先读到的是最后一段，所以还要反转一次，得到 <span class="arithmatex">\((10,12,15)\)</span>、<span class="arithmatex">\((255)\)</span>、<span class="arithmatex">\((1,2)\)</span>。</p>
+<p>把表填到第 12 格，<span class="arithmatex">\(F[12]=69\)</span>，最后一段长度为 <span class="arithmatex">\(8\)</span>。回溯走 <span class="arithmatex">\(12\to4\to3\to0\)</span>，正好得到课件第 41 页的第一种切法。现在才知道它在所有合法切法里也最优。回溯每次至少减 1，最多走 <span class="arithmatex">\(n\)</span> 步。</p>
+<h2 id="_10">相关笔记<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">分治算法（二）</a></li>
 <li><a href="../09-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%BA%8C/">动态规划（二）</a></li>

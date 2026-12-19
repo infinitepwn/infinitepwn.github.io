@@ -1308,7 +1308,7 @@
           <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      为什么能枚举最后一刀
+      括号有多少种
     </span>
   </a>
   
@@ -1317,7 +1317,7 @@
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      填表与恢复括号
+      为什么能枚举最后一刀
     </span>
   </a>
   
@@ -1325,6 +1325,24 @@
         
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      直接递归会重复算多少次
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      填表与恢复括号
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       手算课件里的五个矩阵
     </span>
@@ -1348,7 +1366,16 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      同一批键，为什么树形会影响平均代价
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       为什么转移要加区间总权重
     </span>
@@ -1357,7 +1384,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       手算课件里的五个键
     </span>
@@ -1371,7 +1398,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1416,6 +1443,7 @@
 </blockquote>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf">Lecture 9 课件</a></p>
 <h2 id="_1">矩阵链相乘<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=3">课件第 3–18 页</a></p>
 <p>有三个矩阵 <span class="arithmatex">\(A,B,C\)</span>，尺寸分别是 <span class="arithmatex">\(10\times100\)</span>、<span class="arithmatex">\(100\times5\)</span>、<span class="arithmatex">\(5\times50\)</span>。按朴素矩阵乘法，<span class="arithmatex">\(a\times b\)</span> 的矩阵乘 <span class="arithmatex">\(b\times c\)</span> 的矩阵，结果有 <span class="arithmatex">\(ac\)</span> 格，每格要做一次长度为 <span class="arithmatex">\(b\)</span> 的点积，因此共需 <span class="arithmatex">\(a\cdot b\cdot c\)</span> 次标量乘法。拿这个规则分别数一下两种括号</p>
 <ul>
 <li>先算 <span class="arithmatex">\(AB\)</span>，得到 <span class="arithmatex">\(10\times5\)</span>，再乘 <span class="arithmatex">\(C\)</span>，共需 <span class="arithmatex">\(10\cdot100\cdot5+10\cdot5\cdot50=7500\)</span> 次</li>
@@ -1445,8 +1473,18 @@
 </tr>
 </tbody>
 </table>
-<p>这里最大的节省来自让最后一次相乘的公共维度变成 <span class="arithmatex">\(1\)</span>。一般情况下，要同时考虑每个切分点对应的左、右子链代价和最后一次相乘</p>
-<h3 id="_2">为什么能枚举最后一刀<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>如果每步都贪心地选眼下最便宜的相邻乘法，第一步会选 <span class="arithmatex">\(BC\)</span>，因为只要 <span class="arithmatex">\(200\)</span> 次。算出 <span class="arithmatex">\(20\times10\)</span> 的 <span class="arithmatex">\(BC\)</span> 以后，再选它与左边的 <span class="arithmatex">\(A\)</span> 相乘，最后得到上表的 <span class="arithmatex">\(60200\)</span>。而 <span class="arithmatex">\((AB)(CD)\)</span> 第一轮做的两次乘法要各花 <span class="arithmatex">\(1000\)</span> 次，却能让最后一乘的公共维度降到 <span class="arithmatex">\(1\)</span>，共计只需 <span class="arithmatex">\(7000\)</span> 次</p>
+<h3 id="_2">括号有多少种<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=7">课件第 5–8 页</a></p>
+<p>一套括号可以画成一棵有序的满二叉树。叶子从左到右是原来的矩阵，每个内部节点都把左右两个结果相乘，根节点是最后一次相乘。比如 <span class="arithmatex">\(((AB)C)D\)</span> 的根右边只有 <span class="arithmatex">\(D\)</span>，<span class="arithmatex">\(A((BC)D)\)</span> 的根左边只有 <span class="arithmatex">\(A\)</span></p>
+<p>若 <span class="arithmatex">\(K_t\)</span> 表示有 <span class="arithmatex">\(t\)</span> 个内部节点的树的数量，根取走一个后，剩余的 <span class="arithmatex">\(t-1\)</span> 个内部节点可以按 <span class="arithmatex">\(r,t-1-r\)</span> 分给两个子树。固定 <span class="arithmatex">\(r\)</span> 时两边可各自选择，于是</p>
+<div class="arithmatex">\[
+K_0=1,\qquad
+K_t=\sum_{r=0}^{t-1}K_rK_{t-1-r}
+=\frac{1}{t+1}\binom{2t}{t}.
+\]</div>
+<p>所以 <span class="arithmatex">\(n\)</span> 个矩阵有 <span class="arithmatex">\(K_{n-1}\)</span> 套括号，四个矩阵有 <span class="arithmatex">\(K_3=5\)</span> 种。这个数列以比利时数学家 Eugène Charles Catalan 命名。课件还提到 Euler 对凸多边形三角剖分的计数，以及不越过对角线的单调格点路径，都能数到同一列数。由 Stirling 公式 <span class="arithmatex">\(K_t\sim 4^t/(\sqrt{\pi}\,t^{3/2})\)</span>，逐套试括号会遇到指数增长</p>
+<h3 id="_3">为什么能枚举最后一刀<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>例如 <span class="arithmatex">\((AB)C\)</span> 最后拿 <span class="arithmatex">\(AB\)</span> 和 <span class="arithmatex">\(C\)</span> 相乘，切分点就在第二个矩阵后面。一段矩阵链 <span class="arithmatex">\(A_i\cdots A_j\)</span> 也一样，最终会把切分点 <span class="arithmatex">\(k\)</span> 两侧各自算出的矩阵相乘，两段分别是 <span class="arithmatex">\(A_i\cdots A_k\)</span> 和 <span class="arithmatex">\(A_{k+1}\cdots A_j\)</span>。把算完整段所需的最少标量乘法次数记作 <span class="arithmatex">\(C(i,j)\)</span>，只需依次试 <span class="arithmatex">\(i\le k&lt;j\)</span> 的切分点</p>
 <p>两段的结果矩阵尺寸分别是 <span class="arithmatex">\(p_{i-1}\times p_k\)</span>、<span class="arithmatex">\(p_k\times p_j\)</span>，各段内部括号怎么放都不影响这两个尺寸。因此可以用各段自己的最优括号替换原括号，最后一次相乘代价照旧</p>
 <div class="arithmatex">\[
@@ -1454,8 +1492,18 @@ C(i,i)=0,\qquad
 C(i,j)=\min_{i\le k&lt;j}
 \bigl\{C(i,k)+C(k+1,j)+p_{i-1}p_kp_j\bigr\}.
 \]</div>
-<p>若枚举整套括号，方案数是卡特兰数 <span class="arithmatex">\(\operatorname{Cat}_{n-1}=\frac1n\binom{2n-2}{n-1}\)</span>。按同一递推直接递归仍会重复计算区间，例如 <span class="arithmatex">\(C(2,3)\)</span> 可能同时出现在计算 <span class="arithmatex">\(C(1,3)\)</span> 和 <span class="arithmatex">\(C(2,4)\)</span> 的过程中。保存区间结果后，每个区间只处理一次</p>
-<h3 id="_3">填表与恢复括号<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_4">直接递归会重复算多少次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=14">课件第 11–13 页</a></p>
+<p>按递推式直接递归时，同一个区间容易被多个分支请求。例如 <span class="arithmatex">\(C(2,3)\)</span> 会在计算 <span class="arithmatex">\(C(1,3)\)</span> 和 <span class="arithmatex">\(C(2,4)\)</span> 时分别求一遍。设长度为 <span class="arithmatex">\(n\)</span> 的调用一共触发 <span class="arithmatex">\(R(n)\)</span> 次函数调用，包含当前这一次和叶子的基础调用。枚举每个切分点会各递归两次，所以</p>
+<div class="arithmatex">\[
+R(1)=1,\qquad R(n)=1+2\sum_{k=1}^{n-1}R(k).
+\]</div>
+<p>将相邻两式相减得到 <span class="arithmatex">\(R(n)=3R(n-1)=3^{n-1}\)</span>。课件的五矩阵递归树因此执行了 <span class="arithmatex">\(81\)</span> 次调用，实际只涉及 <span class="arithmatex">\(5+4+3+2+1=15\)</span> 个不同区间。把答案记下来，后续遇到同一区间就直接读表</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="16" data-slide-crop="0.174,0.112,0.832,0.682">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=16" aria-label="五个矩阵会触发 81 次递归调用，但同色方块表示的相同区间只需算一次，共 15 种区间">查看课件原图</a></p>
+<figcaption>五个矩阵会触发 81 次递归调用，但同色方块表示的相同区间只需算一次，共 15 种区间</figcaption>
+</figure>
+<h3 id="_5">填表与恢复括号<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>for i = 1, ..., n:
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    C[i,i] = 0
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>for len = 2, ..., n:
@@ -1469,7 +1517,7 @@ C(i,j)=\min_{i\le k&lt;j}
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                split[i,j] = k
 </code></pre></div>
 <p>同一状态依赖的两个区间都更短，所以按区间长度递增填表。共有 <span class="arithmatex">\(\Theta(n^2)\)</span> 个区间，切分点检查总数为 <span class="arithmatex">\(\sum_{\ell=2}^n(n-\ell+1)(\ell-1)=\binom{n+1}{3}\)</span>，时间为 <span class="arithmatex">\(\Theta(n^3)\)</span>，空间为 <span class="arithmatex">\(\Theta(n^2)\)</span>。从 <span class="arithmatex">\(\text{split}[1,n]\)</span> 开始，递归处理两侧，访问 <span class="arithmatex">\(n-1\)</span> 个切分点和 <span class="arithmatex">\(n\)</span> 个叶子即可构造括号结构</p>
-<h3 id="_4">手算课件里的五个矩阵<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="_6">手算课件里的五个矩阵<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>取 <span class="arithmatex">\(p=(30,35,15,5,10,20)\)</span>。先填长度为 <span class="arithmatex">\(2\)</span> 的区间，例如 <span class="arithmatex">\(C(2,3)=35\cdot15\cdot5=2625\)</span>。再计算 <span class="arithmatex">\(C(1,3)\)</span>，最外层只可能切在 <span class="arithmatex">\(A_1\)</span> 或 <span class="arithmatex">\(A_2\)</span> 后面</p>
 <div class="arithmatex">\[
 \begin{aligned}
@@ -1508,10 +1556,11 @@ k=2\colon\quad &amp;C(1,2)+C(3,3)+30\cdot15\cdot5=18000.
 </tr>
 </tbody>
 </table>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="24" data-slide-crop="0.1316036,0.2119101,0.8702374,0.8145677">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=24" aria-label="五矩阵的代价表、彩色切分表和括号恢复">查看课件原图</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="24" data-slide-crop="0.1316036,0.2119101,0.8702374,0.8145677">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=24" aria-label="五矩阵的代价表、彩色切分表和括号恢复">查看课件原图</a>
 <figcaption>五矩阵的代价表、彩色切分表和括号恢复</figcaption>
 </figure>
+
 <p>先在上表找到黄色的最小代价 <span class="arithmatex">\(C(1,5)=11875\)</span>，再从下表黄色的 <span class="arithmatex">\(s(1,5)=3\)</span> 出发，查两个橙色子区间的切分点来展开括号</p>
 <p>最后求 <span class="arithmatex">\(C(1,5)\)</span>。两个子区间的代价都直接查表，只需要给每个候选补上最后一次矩阵乘法的代价</p>
 <table>
@@ -1547,26 +1596,62 @@ k=2\colon\quad &amp;C(1,2)+C(3,3)+30\cdot15\cdot5=18000.
 </table>
 <p><span class="arithmatex">\(k=3\)</span> 把问题分成 <span class="arithmatex">\([1,3]\)</span> 和 <span class="arithmatex">\([4,5]\)</span>，再看表里的 <span class="arithmatex">\(\text{split}[1,3]=1\)</span> 和 <span class="arithmatex">\(\text{split}[4,5]=4\)</span>，恢复 <span class="arithmatex">\((A_1(A_2A_3))(A_4A_5)\)</span>。这里的 <span class="arithmatex">\(k\)</span> 表示最后一次相乘把整条链切在哪里，求值顺序还要先沿两边各自的括号算完</p>
 <h2 id="obst">最优二叉搜索树（OBST）<a class="headerlink" href="#obst" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=26">课件第 20–34 页</a></p>
+<p>在二叉搜索树里，拿查询值和当前节点比较。相等就返回对应的键，小就去左子树，大就去右子树。例如课件用键 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(6\)</span> 构树，查 <span class="arithmatex">\(3.5\)</span> 时依次比较 <span class="arithmatex">\(4,2,3\)</span>，最后走到 <span class="arithmatex">\(3\)</span> 的空右孩子。这个空位置对应失败区间 <span class="arithmatex">\((3,4)\)</span>，一共比较了 <span class="arithmatex">\(3\)</span> 次</p>
 <p>有序键为 <span class="arithmatex">\(x_1&lt;\cdots&lt;x_n\)</span>。查找命中 <span class="arithmatex">\(x_i\)</span> 的概率记为 <span class="arithmatex">\(b_i\)</span>，落在空隙 <span class="arithmatex">\((x_i,x_{i+1})\)</span> 的概率记为 <span class="arithmatex">\(a_i\)</span>，其中 <span class="arithmatex">\(x_0=-\infty\)</span>、<span class="arithmatex">\(x_{n+1}=+\infty\)</span>。每个空隙对应一个查找失败位置</p>
+<p>如果查询只会命中已有键，而且每个键等概率，把较多的键放在靠近根的层就能减少平均比较次数。实际查询有冷热差异，也可能失败。给定键集及命中、失败概率，最优二叉搜索树的目标是让所有查询的<strong>期望比较次数最小</strong></p>
 <p>以根深度为 <span class="arithmatex">\(0\)</span>，命中键 <span class="arithmatex">\(x_i\)</span> 时比较 <span class="arithmatex">\(d(x_i)+1\)</span> 次。查找失败时只与经过的实际键比较，到达深度为 <span class="arithmatex">\(d(I_i)\)</span> 的空位置便停止，所以共比较 <span class="arithmatex">\(d(I_i)\)</span> 次。整棵树的期望比较次数是</p>
 <div class="arithmatex">\[
 A(T)=\sum_{i=1}^{n} b_i(1+d(x_i))+\sum_{i=0}^{n}a_i d(I_i).
 \]</div>
-<h3 id="_5">为什么转移要加区间总权重<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_7">同一批键，为什么树形会影响平均代价<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>课件比较了两棵存放 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(6\)</span> 的树。命中概率按键的顺序为 <span class="arithmatex">\((0.10,0.20,0.20,0.10,0.10,0.05)\)</span>，失败概率按区间从左到右为 <span class="arithmatex">\((0.04,0.01,0.05,0.02,0.02,0.07,0.04)\)</span>。把各事件的比较次数乘以其概率后再相加，得到</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="28" data-slide-crop="0.044,0.088,0.904,0.93">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=28" aria-label="以 4 为根的树。红色是命中各键的概率，蓝色是落在各个空隙里的概率">查看课件原图</a></p>
+<figcaption>以 4 为根的树。红色是命中各键的概率，蓝色是落在各个空隙里的概率</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>树形</th>
+<th style="text-align: right;">命中贡献</th>
+<th style="text-align: right;">失败贡献</th>
+<th style="text-align: right;">期望比较次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>根是 <span class="arithmatex">\(4\)</span>，下一层是 <span class="arithmatex">\(2,6\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1.80\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(0.71\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(2.51\)</span></td>
+</tr>
+<tr>
+<td>根是 <span class="arithmatex">\(1\)</span>，沿右侧依次到 <span class="arithmatex">\(2,4\)</span>，再向下分支</td>
+<td style="text-align: right;"><span class="arithmatex">\(2.30\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(0.95\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(3.25\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>比如查到 <span class="arithmatex">\(3\)</span> 的概率是 <span class="arithmatex">\(0.20\)</span>，第一棵树要比较 <span class="arithmatex">\(4,2,3\)</span>，第二棵树要比较 <span class="arithmatex">\(1,2,4,3\)</span>，这一项分别贡献 <span class="arithmatex">\(0.60\)</span> 和 <span class="arithmatex">\(0.80\)</span></p>
+<h3 id="_8">为什么转移要加区间总权重<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=32">课件第 26–32 页</a></p>
 <p>假设有 <span class="arithmatex">\(100\)</span> 次查询，其中 <span class="arithmatex">\(16\)</span> 次会进入当前子树。这 <span class="arithmatex">\(16\)</span> 次都要在子树的根比较一次，因此这一次比较对所有查询的平均次数贡献 <span class="arithmatex">\(16/100=0.16\)</span>。这也是子问题要沿用原始概率的原因</p>
 <p>设 <span class="arithmatex">\(F(i,j)\)</span> 为只用键 <span class="arithmatex">\(x_i,\ldots,x_j\)</span> 建树时，这些查询从进入子树开始，对总期望比较次数的最小贡献。哪些查询会进入这棵子树？一部分命中区间里的键，另一部分落在这些键之间或两侧相邻的空隙。把两部分的概率加起来，记作 <span class="arithmatex">\(W(i,j)\)</span></p>
 <div class="arithmatex">\[
 W(i,j)=\sum_{t=i}^{j}b_t+\sum_{t=i-1}^{j}a_t.
 \]</div>
-<p>选 <span class="arithmatex">\(x_k\)</span> 作根后，第一次比较的贡献是 <span class="arithmatex">\(W(i,j)\)</span>。命中 <span class="arithmatex">\(x_k\)</span> 的查询到此结束，其余按大小进入左右子树。左右子树要做的后续比较，分别由两个更小的区间子问题算出</p>
+<p>选 <span class="arithmatex">\(x_k\)</span> 作根后，第一次比较的贡献是 <span class="arithmatex">\(W(i,j)\)</span>。也可以从子树的深度来数，接到新根下面以后，左右子树里命中键和走到空隙的查询都要多比较一次，再加上直接命中 <span class="arithmatex">\(x_k\)</span> 的概率 <span class="arithmatex">\(b_k\)</span>。三个部分恰好将 <span class="arithmatex">\(W(i,j)\)</span> 分完。左右子树接下来的比较代价分别由区间 <span class="arithmatex">\([i,k-1]\)</span> 和 <span class="arithmatex">\([k+1,j]\)</span> 决定</p>
 <div class="arithmatex">\[
 F(i,i-1)=0,\qquad
 F(i,j)=W(i,j)+\min_{i\le k\le j}
 \{F(i,k-1)+F(k+1,j)\}.
 \]</div>
 <p>空树内没有实际键可比较，因此 <span class="arithmatex">\(F(i,i-1)=0\)</span>，可落入这个空隙的概率 <span class="arithmatex">\(a_{i-1}\)</span> 已由祖先节点所在区间的 <span class="arithmatex">\(W\)</span> 项计入。普通 BST 的键顺序约束恰好让选根后的两侧都是连续区间</p>
-<h3 id="_6">手算课件里的五个键<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="_9">手算课件里的五个键<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>取键 <span class="arithmatex">\((A,B,C,D,E)\)</span>，命中概率为 <span class="arithmatex">\((0.10,0.30,0.10,0.20,0.10)\)</span>，六个空隙的概率为 <span class="arithmatex">\((0.04,0.02,0.02,0.05,0.06,0.01)\)</span></p>
+<p>先用 <span class="arithmatex">\([2,4]\)</span> 看区间概率怎么截取。这个区间含 <span class="arithmatex">\(B,C,D\)</span>，空隙从 <span class="arithmatex">\((A,B)\)</span> 数到 <span class="arithmatex">\((D,E)\)</span>。取这三个键的概率和四个空隙的概率相加，得到 <span class="arithmatex">\(W(2,4)=(0.30+0.10+0.20)+(0.02+0.02+0.05+0.06)=0.75\)</span></p>
 <p>先看右侧子区间 <span class="arithmatex">\([3,5]\)</span>。命中 <span class="arithmatex">\(C,D,E\)</span> 的概率加上这三个键周围的四个空隙，得到 <span class="arithmatex">\(W(3,5)=0.54\)</span>。选 <span class="arithmatex">\(D\)</span> 时，左侧子树只有 <span class="arithmatex">\(C\)</span>，一次比较会处理 <span class="arithmatex">\(C\)</span> 和两旁的空隙，所以 <span class="arithmatex">\(F(3,3)=0.02+0.10+0.05=0.17\)</span>。同理 <span class="arithmatex">\(F(5,5)=0.06+0.10+0.01=0.17\)</span></p>
 <p>在 <span class="arithmatex">\([3,5]\)</span> 中依次试根 <span class="arithmatex">\(C,D,E\)</span>，代价为 <span class="arithmatex">\(0.54+0+0.59=1.13\)</span>、<span class="arithmatex">\(0.54+0.17+0.17=0.88\)</span>、<span class="arithmatex">\(0.54+0.60+0=1.14\)</span>。取最小值，记下 <span class="arithmatex">\(F(3,5)=0.88\)</span> 且根为 <span class="arithmatex">\(D\)</span></p>
 <p>到了 <span class="arithmatex">\([1,5]\)</span>，所有查询都要和根比较一次，所以每种选法都加同一个 <span class="arithmatex">\(W(1,5)=1\)</span>。比如选 <span class="arithmatex">\(B\)</span>，左侧只有 <span class="arithmatex">\(A\)</span>，<span class="arithmatex">\(F(1,1)=0.04+0.10+0.02=0.16\)</span>，右侧直接查 <span class="arithmatex">\(F(3,5)=0.88\)</span></p>
@@ -1612,14 +1697,16 @@ F(i,j)=W(i,j)+\min_{i\le k\le j}
 </tr>
 </tbody>
 </table>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="39" data-slide-crop="0.1474512,0.3380762,0.5553534,0.7827199">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=39" aria-label="以 B 为根的最优二叉搜索树，节点旁是命中概率，叶子旁是各个失败区间的概率">查看课件原图</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf" data-slide-page="39" data-slide-crop="0.1474512,0.3380762,0.5553534,0.7827199">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=39" aria-label="以 B 为根的最优二叉搜索树，节点旁是命中概率，叶子旁是各个失败区间的概率">查看课件原图</a>
 <figcaption>以 B 为根的最优二叉搜索树，节点旁是命中概率，叶子旁是各个失败区间的概率</figcaption>
 </figure>
+
 <p>比如查询落在 <span class="arithmatex">\(D\)</span> 与 <span class="arithmatex">\(E\)</span> 之间，会依次与 <span class="arithmatex">\(B,D,E\)</span> 比较，再到达空位置 <span class="arithmatex">\(L_4\)</span>。这条路径比较 <span class="arithmatex">\(3\)</span> 次，贡献 <span class="arithmatex">\(3\times0.06=0.18\)</span>。直接按树的深度验算，命中的总贡献是 <span class="arithmatex">\(0.30+2(0.10+0.20)+3(0.10+0.10)=1.50\)</span>，失败的总贡献是 <span class="arithmatex">\(2(0.04+0.02)+3(0.02+0.05+0.06+0.01)=0.54\)</span>，合起来就是 <span class="arithmatex">\(2.04\)</span></p>
-<p>用前缀和计算每个 <span class="arithmatex">\(W(i,j)\)</span>，按区间长度递增填表。共有 <span class="arithmatex">\(\Theta(n^2)\)</span> 个状态，每个区间枚举其中的根，总时间为 <span class="arithmatex">\(\Theta(n^3)\)</span>，空间为 <span class="arithmatex">\(\Theta(n^2)\)</span>。另存最优根的位置，递归构造其左右子树，可在 <span class="arithmatex">\(\Theta(n)\)</span> 时间内还原一棵最优树</p>
+<p>填表时先设好所有空区间 <span class="arithmatex">\(F(i,i-1)=0\)</span>，然后按区间长度 <span class="arithmatex">\(\ell=1,\ldots,n\)</span> 计算。固定左端点 <span class="arithmatex">\(i\)</span>，右端点是 <span class="arithmatex">\(j=i+\ell-1\)</span>，根 <span class="arithmatex">\(k\)</span> 从 <span class="arithmatex">\(i\)</span> 枚举到 <span class="arithmatex">\(j\)</span>，且左右子区间都已经计算过。比如选 <span class="arithmatex">\(A\)</span> 作全树的根，左边查 <span class="arithmatex">\(F(1,0)\)</span>。如果选 <span class="arithmatex">\(E\)</span>，右边查 <span class="arithmatex">\(F(6,5)\)</span>，两格都是空树</p>
+<p>用两组前缀和，<span class="arithmatex">\(W(i,j)\)</span> 可以在常数时间内计算。共有 <span class="arithmatex">\(\Theta(n^2)\)</span> 个状态，每个区间至多枚举 <span class="arithmatex">\(n\)</span> 个根，所有区间的候选总数为 <span class="arithmatex">\(\Theta(n^3)\)</span>，空间为 <span class="arithmatex">\(\Theta(n^2)\)</span>。另存最优根的位置，递归构造其左右子树，可在 <span class="arithmatex">\(\Theta(n)\)</span> 时间内还原一棵最优树</p>
 <p>矩阵链在相邻矩阵之间切分，两个子区间都保留原来的元素。最优搜索树把根键单独取走，两侧区间分别止于 <span class="arithmatex">\(k-1\)</span>、起于 <span class="arithmatex">\(k+1\)</span>。写转移前先列出子区间包含哪些元素，下标自然能对上</p>
-<h2 id="_7">相关笔记<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_10">相关笔记<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../08-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%80/">动态规划（一）</a></li>
 <li><a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">动态规划（三）</a></li>

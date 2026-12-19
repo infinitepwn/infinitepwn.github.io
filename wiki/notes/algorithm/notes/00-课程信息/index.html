@@ -1317,6 +1317,24 @@
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
+      从十进制位值到算法
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      计算机里的算法在做什么？
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
       算法和密码学有什么关系？
     </span>
   </a>
@@ -1329,7 +1347,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       课程顺序
     </span>
@@ -1338,7 +1356,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       看懂一个算法以后怎么检验？
     </span>
@@ -1347,7 +1365,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      作业与练习
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       参考书
     </span>
@@ -1392,6 +1419,7 @@
 </blockquote>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/index.html">课程主页</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf">本讲课件</a> · <a href="../../%E5%BC%95%E8%AE%BA/">下一讲：引论</a></p>
 <h2 id="_1">基本信息<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=2">课件第 2 页</a></p>
 <p>算法设计与分析，2026 秋季，课程号 <code>sd046301400</code></p>
 <table>
 <thead>
@@ -1428,8 +1456,17 @@
 </tbody>
 </table>
 <h2 id="_2">为什么学算法？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>课件用位值记数法说明<strong>数据怎么表示，会影响算法怎么设计</strong>。在十进制里，数位决定每个数字的权重，因此加法可以从个位开始，逐位处理数字与进位。例如计算 <span class="arithmatex">\(1448+812\)</span>，先算个位 <span class="arithmatex">\(8+2=10\)</span>，记下 <span class="arithmatex">\(0\)</span> 并向十位进 <span class="arithmatex">\(1\)</span>，重复同样的规则即可得到 <span class="arithmatex">\(2260\)</span>。换成罗马数字 <code>MCDXLVIII + DCCCXII</code>，符号的含义依赖前后位置，原来的逐位进位规则无法直接套用。</p>
-<p>把两个数补齐成 <code>1448</code> 和 <code>0812</code>，可以看清每一列需要从上一列拿到什么：</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=5">课件第 4–13 页</a></p>
+<p>开场把印刷术和算法放在一起讲。活字印刷让同一份文字可以反复印制，知识因此能更快传播。十进制位值记数法让一套简单的计算步骤能用于任意多位数，计算也就能从凭经验操作变成按规则执行。</p>
+<h3 id="_3">从十进制位值到算法<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>十进制只用 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(9\)</span> 十个符号。同一个数字写在不同位置，权重就不同，比如 <code>1448</code> 里面两个 <code>4</code> 分别代表 <span class="arithmatex">\(400\)</span> 和 <span class="arithmatex">\(40\)</span>。课件从印度的十进制记数、9 世纪花剌子米介绍的算术方法，讲到这些知识传入欧洲。英文 <em>algorithm</em> 的名称也与花剌子米有关。加减乘除后来变成计算机里随手能调用的基本运算，算法的应用则扩展到了搜索、排序、路由等问题。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf" data-slide-page="12" data-slide-crop="0.29,0.216,0.71,0.675">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=12" aria-label="内圈是算术，外圈还包括搜索、排序等解决各类问题的算法">查看课件原图</a>
+<figcaption>内圈是算术，外圈还包括搜索、排序等解决各类问题的算法</figcaption>
+</figure>
+
+<p>课件拿同一组数写成两种形式，说明<strong>数据怎么表示，会影响算法怎么设计</strong>。十进制的 <span class="arithmatex">\(1448+812\)</span> 可以从个位开始。先算 <span class="arithmatex">\(8+2=10\)</span>，记下 <span class="arithmatex">\(0\)</span>，向十位进 <span class="arithmatex">\(1\)</span>，重复同样的规则就得到 <span class="arithmatex">\(2260\)</span>。换成罗马数字 <code>MCDXLVIII + DCCCXII</code>，符号的含义依赖前后位置，原来的逐位进位规则无法直接套用。</p>
+<p>把两个数补齐成 <code>1448</code> 和 <code>0812</code>，逐列记录写下的数和传给高一位的进位。</p>
 <table>
 <thead>
 <tr>
@@ -1466,12 +1503,41 @@
 </tr>
 </tbody>
 </table>
-<p>为什么处理过的列可以直接写定？算完最低的 <span class="arithmatex">\(k\)</span> 列后，已写下的数字恰好等于总和模 <span class="arithmatex">\(10^k\)</span> 的结果。其余各列的贡献都是 <span class="arithmatex">\(10^k\)</span> 的倍数，无法改变这 <span class="arithmatex">\(k\)</span> 位。这样也能顺手分析运行时间：两个数各有至多 <span class="arithmatex">\(d\)</span> 个十进制数位，逐列相加只扫一遍，最坏用 <span class="arithmatex">\(\Theta(d)\)</span> 次数位操作；若最高列还有进位，再写一位即可。</p>
-<p>搜索引擎的索引、网络中的路由、计算机中的缓存和编译都涉及同一个问题：<strong>给定一种输入表示，怎样用有限的步骤求出需要的结果？</strong> 继续问下去，就会关心不同算法在输入扩大之后各需多少时间和空间。</p>
-<h3 id="_3">算法和密码学有什么关系？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>为什么处理过的列可以直接写定？算完最低的 <span class="arithmatex">\(k\)</span> 列后，已写下的数字恰好等于总和模 <span class="arithmatex">\(10^k\)</span> 的结果。其余各列的贡献都是 <span class="arithmatex">\(10^k\)</span> 的倍数，无法改变这 <span class="arithmatex">\(k\)</span> 位。两个数各有至多 <span class="arithmatex">\(d\)</span> 个十进制数位，逐列相加只扫一遍，最坏用 <span class="arithmatex">\(\Theta(d)\)</span> 次数位操作。若最高列还有进位，再写一位即可。</p>
+<h3 id="_4">计算机里的算法在做什么？<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>课件举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>互联网和社交网络</td>
+<td>网页搜索、分组路由、分布式文件共享、推荐</td>
+</tr>
+<tr>
+<td>图形与多媒体</td>
+<td>游戏、虚拟现实、MP3 音频与 JPEG 图像压缩</td>
+</tr>
+<tr>
+<td>计算机与人工智能</td>
+<td>电路布局、数据库、缓存、编译、人脸识别</td>
+</tr>
+<tr>
+<td>科学研究</td>
+<td>基因组计划、疫苗制造、天体多体模拟、粒子碰撞模拟</td>
+</tr>
+</tbody>
+</table>
+<p>课件以 12306 为例说明，处理请求的效率会实实在在改变使用体验。算法课还会往下追一层，研究输入扩大以后，处理这些任务需要多少时间和空间，以及某个问题本身能不能高效求解。课件提到的 <span class="arithmatex">\(P\stackrel{?}{=}NP\)</span> 就属于后一个问题，下一讲用旅行商和背包引入这类问题。</p>
+<h3 id="_5">算法和密码学有什么关系？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>从密码协议看，需要同时考虑两方的计算成本。合法用户应当能高效执行加密、解密和验证等操作。对攻击者，需要在明确的攻击模型下讨论完成指定任务的难度，典型安全证明会把攻击的成功转化成对某个困难问题的求解。这里既用到算法设计，也用到复杂度分析。</p>
 <p>拿模幂 <span class="arithmatex">\(y=3^x\bmod 17\)</span> 做一个小例子。给定 <span class="arithmatex">\(x=13\)</span>，把指数写成 <span class="arithmatex">\(8+4+1\)</span>，连续平方得到 <span class="arithmatex">\(3^2\equiv9\)</span>、<span class="arithmatex">\(3^4\equiv13\)</span>、<span class="arithmatex">\(3^8\equiv16\pmod{17}\)</span>，所以 <span class="arithmatex">\(y\equiv16\cdot13\cdot3\equiv12\pmod{17}\)</span>。反过来，给定 <span class="arithmatex">\(y=12\)</span>，要求一个使 <span class="arithmatex">\(3^x\equiv12\pmod{17}\)</span> 的 <span class="arithmatex">\(x\)</span>，就是离散对数问题。这个小群可以直接枚举，换成实际协议使用的群，就要重新估计正向计算和求逆各自的代价。<a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">第 5 讲的快速幂</a>会说明正向计算为什么只需对数次乘法。</p>
-<h2 id="_4">课程顺序<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_6">课程顺序<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=23">课件第 15–16 页</a></p>
+<p>数学背景和数据结构是解题的基础。之后用四种常见方法设计和分析算法，再学习计算复杂性理论与随机算法。</p>
 <table>
 <thead>
 <tr>
@@ -1506,7 +1572,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_5">看懂一个算法以后怎么检验？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>课件在范围说明中将线性规划、二分图匹配、网络流、量子算法和线段树列为本课程之外的专题。</p>
+<h2 id="_7">看懂一个算法以后怎么检验？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=27">课件第 17–19 页</a></p>
+<p>课件把学习收获分成「器、术、法、道」。掌握已有的工具和技术以后，还要练习把具体问题抽象成算法，独立检查推理能否成立。读证明时追问每一步为什么成立，做练习时用熟悉的语言把过程实现出来。</p>
 <ol>
 <li>写清输入、输出、约束和目标，用一组小数据说明它们分别是什么</li>
 <li>写出能逐步执行的算法，手算一遍容易出错的情况</li>
@@ -1514,11 +1583,15 @@
 <li>选定输入规模和基本操作，写出时间与空间复杂度</li>
 </ol>
 <p>例如看到调度问题里的“先处理短任务”，可以取两个相邻任务，分别算交换前后的完成时间，再把这个局部变化推广到整个调度。这个例子在<a href="../../%E5%BC%95%E8%AE%BA/#sms">引论的单机调度</a>展开。</p>
-<h2 id="_6">参考书<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_8">作业与练习<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%200%20-%20Course_Information.pdf#page=33">课件第 20–21 页</a></p>
+<p>作业电子提交，给分看正确性、表述清晰度、简洁性、严谨性和效率。课件推荐用 LaTeX 模板写解答，要求独立完成作业，作答时不可通过搜索寻找答案。编程练习可以使用 LeetCode、ZOJ 和 POJ 等在线评测平台。</p>
+<h2 id="_9">参考书<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <ul>
 <li><em>Algorithms</em>，Sanjoy Dasgupta、Christos Papadimitriou、Umesh Vazirani</li>
 <li>《算法设计与分析（第二版）》，屈婉玲、刘田、张立昂、王捍贫</li>
 </ul>
+<script defer src="../../../../assets/course-figures.js"></script>
 
 
 

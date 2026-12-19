@@ -1341,24 +1341,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#poj-3069" class="md-nav__link">
-    <span class="md-ellipsis">
-      Saruman’s Army（POJ 3069）
-    </span>
-  </a>
-
-</li>
-
-          <li class="md-nav__item">
-  <a href="#poj-2456" class="md-nav__link">
-    <span class="md-ellipsis">
-      Aggressive Cows（POJ 2456）
-    </span>
-  </a>
-
-</li>
-
       </ul>
     </nav>
   
@@ -1430,6 +1412,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      扩展练习
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="扩展练习">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#poj-3069" class="md-nav__link">
+    <span class="md-ellipsis">
+      Saruman’s Army（POJ 3069）
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#poj-2456" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aggressive Cows（POJ 2456）
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
     </ul>
   
 </nav>
@@ -1467,7 +1482,10 @@
 </blockquote>
 <p><a href="../../">课程索引</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf">Lecture 6 课件</a> · <a href="../07-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%BA%8C/">贪心算法（二）</a></p>
 <h2 id="_1">怎么证明一个贪心选择是安全的<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>贪心策略每次按一条规则选定当前决策，之后继续做剩余部分。证明时，可以先拿一个最优解来比较。如果这个最优解没有采用当前的贪心选择，就试着改动它，使它采用这一步，同时保持可行性和目标值。这样就得到一个和贪心选择相容的最优解，可以继续处理剩余的问题</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=3">课件第 3–4 页</a></p>
+<p>课件用国际象棋和拼字游戏 Scrabble 引出一个区别。走棋时，眼前多吃一子可能让后面陷入被动。拼字时，挑当前得分高的走法，是一条简单的决策规则。贪心算法也是按当前的可选项和比较标准，一步一步构造解。能不能得到最优解，要看这个问题能否证明每次选择都保留了一条通往最优解的路</p>
+<p>证明时，可以先拿一个最优解来比较。如果这个最优解没有采用当前的贪心选择，就试着改动它，使它采用这一步，同时保持可行性和目标值。这样就得到一个和贪心选择相容的最优解，可以继续处理剩余的问题</p>
+<p>归纳时先说清楚对什么量归纳。区间调度数的是已经<strong>选中</strong>的任务数，每多选一个就证明新前缀还能接到某个最优解。最优装载和可分背包数的是输入的物品数，确定第一件的决策后，剩下的是规模小一的同类问题</p>
 <p>例如，面额为 <span class="arithmatex">\(\{1,3,4\}\)</span> 时，要凑出 <span class="arithmatex">\(6\)</span> 并使硬币数最少。每次选能用的最大面额会得到 <span class="arithmatex">\(4+1+1\)</span>，而 <span class="arithmatex">\(3+3\)</span> 只需要两枚。选了 <span class="arithmatex">\(4\)</span> 以后，剩余部分当然也可以求到最优，但整个结果已经比全局最优差了</p>
 <table>
 <thead>
@@ -1501,7 +1519,8 @@
 </tbody>
 </table>
 <h2 id="interval">区间调度（Interval Scheduling）<a class="headerlink" href="#interval" title="Permanent link">&para;</a></h2>
-<p>每个任务 <span class="arithmatex">\(i\)</span> 已经规定好使用机器的时间 <span class="arithmatex">\([s_i,f_i)\)</span>，其中 <span class="arithmatex">\(s_i&lt;f_i\)</span>。两项任务可以首尾相接，即 <span class="arithmatex">\(f_i=s_j\)</span> 时可以先安排 <span class="arithmatex">\(i\)</span> 再安排 <span class="arithmatex">\(j\)</span>。目标是选出<strong>数量最多</strong>的一组互不重叠的任务</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=7">课件第 6–18 页</a></p>
+<p>每个任务 <span class="arithmatex">\(i\)</span> 已经规定好使用机器的时间 <span class="arithmatex">\([s_i,f_i)\)</span>，其中 <span class="arithmatex">\(s_i&lt;f_i\)</span>。两项任务相容的条件是 <span class="arithmatex">\(f_i\le s_j\)</span> 或 <span class="arithmatex">\(f_j\le s_i\)</span>，所以 <span class="arithmatex">\(f_i=s_j\)</span> 时也可以首尾相接。目标是选出<strong>数量最多</strong>的一组互不重叠的任务，也叫无权区间调度或活动选择</p>
 <p>这里已经给定了每项任务的起止时间，所以算法只决定选哪些任务。每选完一个任务，后面还能接哪些任务只取决于它的结束时间。结束越早，剩余候选就越多</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>按 f[i] 从小到大排序
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>last = -∞
@@ -1520,7 +1539,7 @@
 <figcaption>区间调度示例，紫色为选中的三个任务</figcaption>
 </figure>
 
-<p>图中的任务按结束时间排序后，扫描顺序为 <span class="arithmatex">\(2,3,1,5,4,6,7,8\)</span></p>
+<p>图中的任务按结束时间排序后，扫描顺序为 <span class="arithmatex">\(2,3,1,5,4,6,7,8\)</span>。红线指出任务 <span class="arithmatex">\(4=[3,8)\)</span> 和任务 <span class="arithmatex">\(7=[6,10)\)</span> 共享 <span class="arithmatex">\([6,8)\)</span>，两者最多选一项</p>
 <table>
 <thead>
 <tr>
@@ -1571,25 +1590,15 @@ s_{o_{k+1}}\ge f_{o_k}\ge f_{g_k}
 <li><strong>持续时间最短</strong>。对 <span class="arithmatex">\([0,3),[3,6),[2,4)\)</span>，会先选 <span class="arithmatex">\([2,4)\)</span>，挡住两边本来可以各做的一项</li>
 <li><strong>冲突最少</strong>。取四个可依次完成的区间 <span class="arithmatex">\([0,2),[3,5),[6,8),[9,11)\)</span>，加入 <span class="arithmatex">\([4,7)\)</span>，再加入三个互相重叠的 <span class="arithmatex">\([1,4)\)</span> 任务和三个互相重叠的 <span class="arithmatex">\([7,10)\)</span> 任务。<span class="arithmatex">\([4,7)\)</span> 只和中间两个原任务冲突，冲突数唯一最小。先选它后，两侧各只剩至多一项可做，最终最多三项</li>
 </ul>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf" data-slide-page="14" data-slide-crop="0.195,0.206,0.807,0.773">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=14" aria-label="橙色任务的冲突最少，先选它就会同时挡住中间两项紫色任务">查看课件原图</a>
+<figcaption>橙色任务的冲突最少，先选它就会同时挡住中间两项紫色任务</figcaption>
+</figure>
+
 <p>如果任务有价值，目标变成最大化价值和，这条规则也会失效。例如 <span class="arithmatex">\([0,1)\)</span> 的价值为 <span class="arithmatex">\(1\)</span>，与其冲突的 <span class="arithmatex">\([0,2)\)</span> 的价值为 <span class="arithmatex">\(100\)</span>，这个实例里应选后者</p>
-<h3 id="poj-3069">Saruman’s Army（POJ 3069）<a class="headerlink" href="#poj-3069" title="Permanent link">&para;</a></h3>
-<p>每颗石头必须放在一名士兵的位置 <span class="arithmatex">\(p\)</span>，能覆盖 <span class="arithmatex">\([p-R,p+R]\)</span> 内的所有士兵。目标是让每名士兵都被覆盖，同时用最少的石头</p>
-<p>先按坐标排序。设最左边还没覆盖的士兵在 <span class="arithmatex">\(s\)</span>，就选 <span class="arithmatex">\([s,s+R]\)</span> 内最靠右的士兵放石头。放好后，跳过所有已经覆盖的士兵，再找下一个 <span class="arithmatex">\(s\)</span></p>
-<p>例如 <span class="arithmatex">\(R=10\)</span>，坐标为 <span class="arithmatex">\(1,7,15,20,30,50,70\)</span>。先从 <span class="arithmatex">\(1\)</span> 出发，把石头放在 <span class="arithmatex">\(7\)</span>，最远覆盖到 <span class="arithmatex">\(17\)</span>。接着从 <span class="arithmatex">\(20\)</span> 出发，<strong>可以选 <span class="arithmatex">\(30\)</span></strong>，因为 <span class="arithmatex">\(30-20=10\)</span>，刚好还能覆盖 <span class="arithmatex">\(20\)</span>，并且把右端推到 <span class="arithmatex">\(40\)</span>。这里的 <span class="arithmatex">\(20\)</span> 是本轮必须覆盖的位置，<span class="arithmatex">\(30\)</span> 才是石头的位置。继续给 <span class="arithmatex">\(50\)</span> 和 <span class="arithmatex">\(70\)</span> 各放一颗，一共用 <span class="arithmatex">\(4\)</span> 颗</p>
-<p>为什么每轮都能选最右？设某个最优方案把覆盖 <span class="arithmatex">\(s\)</span> 的石头放在 <span class="arithmatex">\(p\)</span>，而贪心选的是 <span class="arithmatex">\(g\)</span>。因为 <span class="arithmatex">\(p\le s+R\)</span>，有 <span class="arithmatex">\(p\le g\)</span>。换到 <span class="arithmatex">\(g\)</span> 后，左端 <span class="arithmatex">\(g-R\le s\)</span>，所以 <span class="arithmatex">\(s\)</span> 还在范围内。右端 <span class="arithmatex">\(g+R\ge p+R\)</span>，所以 <span class="arithmatex">\(p\)</span> 原先覆盖到的、位于 <span class="arithmatex">\(s\)</span> 或其右侧的士兵也都还在范围内。<span class="arithmatex">\(s\)</span> 左边的士兵已经由前面选好的石头覆盖，换这颗石头不会影响他们</p>
-<p>这样每轮都能把一个最优方案改成采用当前的贪心选择。固定这颗石头，剩下的士兵还是同样的覆盖问题，所以可以继续换，直到全部覆盖。排序用时 <span class="arithmatex">\(O(n\log n)\)</span>，之后只向右扫描，用时 <span class="arithmatex">\(O(n)\)</span></p>
-<h3 id="poj-2456">Aggressive Cows（POJ 2456）<a class="headerlink" href="#poj-2456" title="Permanent link">&para;</a></h3>
-<p>给定 <span class="arithmatex">\(n\)</span> 个牛栏，要放下 <span class="arithmatex">\(C\)</span> 头牛，每栏最多一头，让任意两头牛之间的最小距离尽可能大。先固定一个候选距离 <span class="arithmatex">\(d\)</span>，只判断能不能放下 <span class="arithmatex">\(C\)</span> 头。把牛按坐标排好后，检查相邻两头的距离就够了，因为跨过几头牛的距离是这些相邻距离之和</p>
-<p>把第一头放在最左边，后面每头都放到与上一头相距至少 <span class="arithmatex">\(d\)</span> 的<strong>第一个</strong>空栏。比如牛栏在 <span class="arithmatex">\(1,2,4,8,9\)</span>，要放 <span class="arithmatex">\(3\)</span> 头。取 <span class="arithmatex">\(d=3\)</span> 时，依次放在 <span class="arithmatex">\(1,4,8\)</span>。取 <span class="arithmatex">\(d=4\)</span> 时，从 <span class="arithmatex">\(1\)</span> 开始只能接到 <span class="arithmatex">\(8\)</span>，再往右就放不下第三头</p>
-<p>第一头牛总能挪到最左边。如果一组可行安排把第一头放在别处，只把它向左挪，和第二头的距离只会增大，后面的间距保持不变。<strong>这一步只证明第一头可以这么放</strong>，后面的选择也要证明</p>
-<p>把牛栏按坐标排序，记第 <span class="arithmatex">\(i\)</span> 栏的坐标为 <span class="arithmatex">\(x_i\)</span>。用 <span class="arithmatex">\(g_k\)</span> 和 <span class="arithmatex">\(p_k\)</span> 分别表示贪心方案和任意可行方案中第 <span class="arithmatex">\(k\)</span> 头牛的栏号。第一头有 <span class="arithmatex">\(g_1\le p_1\)</span>。假设 <span class="arithmatex">\(g_k\le p_k\)</span>，可行方案的下一栏 <span class="arithmatex">\(p_{k+1}\)</span> 的栏号就比 <span class="arithmatex">\(g_k\)</span> 大，而且</p>
-<div class="arithmatex">\[
-x_{p_{k+1}}-x_{g_k}\ge x_{p_{k+1}}-x_{p_k}\ge d
-\]</div>
-<p>所以 <span class="arithmatex">\(p_{k+1}\)</span> 也是贪心这一步能选的栏。贪心取第一个符合条件的栏，得到 <span class="arithmatex">\(g_{k+1}\le p_{k+1}\)</span>。这样，只要有一种安排放得下 <span class="arithmatex">\(C\)</span> 头，贪心就一定也放得下。如果扫完只放了更少的牛，这个距离就不可行</p>
-<p>先排序一次，用时 <span class="arithmatex">\(O(n\log n)\)</span>。每次固定 <span class="arithmatex">\(d\)</span> 的判断只扫一遍，用时 <span class="arithmatex">\(O(n)\)</span>。配合二分查找，设牛栏最右与最左坐标之差为 <span class="arithmatex">\(D\)</span>，总用时为 <span class="arithmatex">\(O(n\log n+n\log(D+1))\)</span></p>
 <h2 id="optimal-loading">最优装载（Optimal Loading）<a class="headerlink" href="#optimal-loading" title="Permanent link">&para;</a></h2>
-<p>容量为 <span class="arithmatex">\(W\)</span>，箱子 <span class="arithmatex">\(i\)</span> 重 <span class="arithmatex">\(w_i&gt;0\)</span>。每个箱子只能整件装上，目标是使装载数量最多</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=27">课件第 20–27 页</a></p>
+<p>船的载重上限为 <span class="arithmatex">\(W\)</span>，箱子 <span class="arithmatex">\(i\)</span> 重 <span class="arithmatex">\(w_i&gt;0\)</span>。只考虑总重量，每个箱子只能整件装上，目标是使装载数量最多</p>
 <div class="arithmatex">\[
 \max \sum_{i=1}^n x_i,\qquad
 \sum_{i=1}^n w_i x_i\le W,\qquad x_i\in\{0,1\}
@@ -1607,13 +1616,21 @@ F(S,W)=1+F(S\setminus\{i\},W-w_i)
 \]</div>
 <p>例如 <span class="arithmatex">\(W=10\)</span>，重量排序后为 <span class="arithmatex">\(2,3,4,6\)</span>，前缀重量依次为 <span class="arithmatex">\(2,5,9,15\)</span>，前三件可装，任何四件都超过容量。这里每件的价值都等于 <span class="arithmatex">\(1\)</span>，这个条件对应 <a href="../../%E5%BC%95%E8%AE%BA/">0–1 背包</a> 的一个特例</p>
 <h2 id="minimizing-maximum-lateness">最小化最大延迟（Minimizing Maximum Lateness）<a class="headerlink" href="#minimizing-maximum-lateness" title="Permanent link">&para;</a></h2>
-<p>所有任务从时刻 <span class="arithmatex">\(0\)</span> 就可以开始，单机串行执行，每项任务都必须完成，中途不抢占。任务 <span class="arithmatex">\(j\)</span> 的处理时长为 <span class="arithmatex">\(t_j\)</span>，截止时间为 <span class="arithmatex">\(d_j\)</span>，完成时间为 <span class="arithmatex">\(C_j\)</span>，目标为</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=36">课件第 29–41 页</a></p>
+<p>所有任务从时刻 <span class="arithmatex">\(0\)</span> 就可以开始，单机串行执行，每项任务都必须完成，中途不抢占。任务 <span class="arithmatex">\(j\)</span> 的处理时长为 <span class="arithmatex">\(t_j\)</span>，截止时间为 <span class="arithmatex">\(d_j\)</span>。调度要为它指定开始时间 <span class="arithmatex">\(s_j\)</span>，完成时间为 <span class="arithmatex">\(C_j=s_j+t_j\)</span>。任意两个任务 <span class="arithmatex">\(i,j\)</span> 要满足 <span class="arithmatex">\(C_i\le s_j\)</span> 或 <span class="arithmatex">\(C_j\le s_i\)</span>，目标为</p>
 <div class="arithmatex">\[
 \min L_{\max},\qquad
 L_{\max}=\max_j L_j,\qquad L_j=C_j-d_j
 \]</div>
 <p>提前完成的 <span class="arithmatex">\(L_j\)</span> 是负数。如果题目用的是只计逾期量的 tardiness，则单项是 <span class="arithmatex">\(T_j=\max\{0,L_j\}\)</span>，最大值是 <span class="arithmatex">\(T_{\max}=\max\{0,L_{\max}\}\)</span>。两种记法要与题目的目标对应</p>
-<p>算法按截止时间从早到晚（Earliest Due Date，课件称 Earliest Deadline First）排序，从时刻 <span class="arithmatex">\(0\)</span> 连续执行，耗时 <span class="arithmatex">\(O(n\log n)\)</span>。以 <span class="arithmatex">\(A=(3,4)\)</span>、<span class="arithmatex">\(B=(1,7)\)</span>、<span class="arithmatex">\(C=(2,5)\)</span> 为例，每个二元组依次是处理时间和截止时间</p>
+<p>算法按截止时间从早到晚（Earliest Due Date，课件称 Earliest Deadline First）排序，从时刻 <span class="arithmatex">\(0\)</span> 连续执行。若当前时刻为 <span class="arithmatex">\(t\)</span>，就把任务 <span class="arithmatex">\(j\)</span> 放在 <span class="arithmatex">\([t,t+t_j)\)</span>，再把时刻推进到 <span class="arithmatex">\(t+t_j\)</span>。排序加扫描耗时 <span class="arithmatex">\(O(n\log n)\)</span></p>
+<p>课件的五项任务按编号的处理时间是 <span class="arithmatex">\((5,8,4,10,3)\)</span>，截止时间是 <span class="arithmatex">\((10,12,15,11,20)\)</span>。直接按编号执行，任务 <span class="arithmatex">\(4\)</span> 到时刻 <span class="arithmatex">\(27\)</span> 才完成，最大延迟为 <span class="arithmatex">\(27-11=16\)</span>。按截止时间改排成 <span class="arithmatex">\(1,4,2,3,5\)</span>，五项任务分别在 <span class="arithmatex">\(5,15,23,27,30\)</span> 完成，按 <span class="arithmatex">\(C_j-d_j\)</span> 算依次为 <span class="arithmatex">\(-5,4,11,12,10\)</span>，最大延迟降到 <span class="arithmatex">\(12\)</span>。课件表格中第一项记为 <span class="arithmatex">\(0\)</span>，用的是只计逾期的写法</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf" data-slide-page="39" data-slide-crop="0.092,0.16,0.88,0.83">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=39" aria-label="按截止时间排成 1、4、2、3、5，红色的 12 来自任务 3 的完成时刻 27 减去截止时间 15">查看课件原图</a>
+<figcaption>按截止时间排成 1、4、2、3、5，红色的 12 来自任务 3 的完成时刻 27 减去截止时间 15</figcaption>
+</figure>
+
+<p>再用三项任务比较截止时间优先与最短处理时间优先。设 <span class="arithmatex">\(A=(3,4)\)</span>、<span class="arithmatex">\(B=(1,7)\)</span>、<span class="arithmatex">\(C=(2,5)\)</span>，每个二元组依次是处理时间和截止时间</p>
 <table>
 <thead>
 <tr>
@@ -1639,8 +1656,10 @@ L_{\max}=\max_j L_j,\qquad L_j=C_j-d_j
 </tbody>
 </table>
 <p>第二个顺序就是按最短处理时间排序，而 <a href="../../%E5%BC%95%E8%AE%BA/">Lecture 1 的单机调度</a> 要最小化的是所有任务完成时间之和 <span class="arithmatex">\(\sum_j C_j\)</span></p>
+<p>按最小余量 <span class="arithmatex">\(d_j-t_j\)</span> 排也会失败。若两项任务分别是 <span class="arithmatex">\((1,2)\)</span> 和 <span class="arithmatex">\((10,10)\)</span>，余量为 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(0\)</span>。先做余量为 <span class="arithmatex">\(0\)</span> 的任务，第一项要到时刻 <span class="arithmatex">\(11\)</span> 才完成，最大延迟为 <span class="arithmatex">\(9\)</span>。按截止时间先做第一项，第二项在时刻 <span class="arithmatex">\(11\)</span> 完成，最大延迟只有 <span class="arithmatex">\(1\)</span></p>
 <h3 id="_5">交换相邻逆序任务<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>所有任务都在时刻 <span class="arithmatex">\(0\)</span> 就绪，所以可以把任意最优调度整体向前压紧，消除空闲时间。各任务完成得更早或保持原样，<span class="arithmatex">\(L_{\max}\)</span> 不会增大</p>
+<p>只要截止时间的整体顺序还有逆序，就能找到一对相邻逆序。因为如果所有相邻的截止时间都按升序排列，整个顺序也已经排好了</p>
 <p>在压紧后的顺序里，若有相邻任务 <span class="arithmatex">\(j,i\)</span> 且 <span class="arithmatex">\(d_i&lt;d_j\)</span>，设这两项结束的共同时间点为 <span class="arithmatex">\(F\)</span>。交换成 <span class="arithmatex">\(i,j\)</span> 时，其他任务的完成时间保持相同，任务 <span class="arithmatex">\(i\)</span> 提前完成，而任务 <span class="arithmatex">\(j\)</span> 的新延迟为</p>
 <div class="arithmatex">\[
 L'_j=F-d_j\le F-d_i=L_i,\qquad L'_i\le L_i
@@ -1650,12 +1669,13 @@ L'_j=F-d_j\le F-d_i=L_i,\qquad L'_i\le L_i
 <figcaption>相邻任务 j 和 i 互换，两个任务整体的起止时刻保持相同</figcaption>
 </figure>
 <p>图中上排先做 <span class="arithmatex">\(j\)</span> 再做 <span class="arithmatex">\(i\)</span>，下排反过来。两项任务的总处理时间仍为 <span class="arithmatex">\(t_i+t_j\)</span>，所以右端 <span class="arithmatex">\(t^*\)</span> 就是两种顺序共同的完成时刻 <span class="arithmatex">\(F\)</span></p>
-<p>因此交换后这对任务的最大延迟不超过交换前的最大延迟。每次交换消去一个截止时间逆序，直到按 <span class="arithmatex">\(d_j\)</span> 升序排列。同一截止时间 <span class="arithmatex">\(d\)</span> 的任务可以任意排序，因为它们作为一组连续执行，组内最大延迟都是<strong>这组结束时刻减去 <span class="arithmatex">\(d\)</span></strong></p>
+<p>因此交换后这对任务的最大延迟不超过交换前的最大延迟。相邻的两项与其他任务的相对次序保持相同，每次恰好减少一个逆序。逆序对最多有 <span class="arithmatex">\(n(n-1)/2\)</span> 个，于是从任意最优调度出发，有限次交换就能得到按 <span class="arithmatex">\(d_j\)</span> 升序的最优调度。同一截止时间 <span class="arithmatex">\(d\)</span> 的任务可以任意排序，因为它们作为一组连续执行，组内最大延迟都是<strong>这组结束时刻减去 <span class="arithmatex">\(d\)</span></strong></p>
 <h3 id="_6">怎样直接算出最大延迟的下界<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>用截止时间升序给任务编号，令 <span class="arithmatex">\(P_k=\sum_{i=1}^k t_i\)</span>。任意调度中，前 <span class="arithmatex">\(k\)</span> 个任务里最后完成的那项至少在时刻 <span class="arithmatex">\(P_k\)</span> 才完成，它的截止时间至多为 <span class="arithmatex">\(d_k\)</span>。所以对每个 <span class="arithmatex">\(k\)</span> 都有 <span class="arithmatex">\(L_{\max}\ge P_k-d_k\)</span></p>
 <p>按截止时间连续调度时，第 <span class="arithmatex">\(k\)</span> 项恰好在 <span class="arithmatex">\(P_k\)</span> 完成，调度的最大延迟就是 <span class="arithmatex">\(\max_k(P_k-d_k)\)</span>。它达到了任意调度都必须满足的下界</p>
 <p>所有任务在时刻 <span class="arithmatex">\(0\)</span> 就绪，让消除空闲这一操作可行。若 <span class="arithmatex">\(A\)</span> 在时刻 <span class="arithmatex">\(0\)</span> 释放，处理时间为 <span class="arithmatex">\(3\)</span>，截止时间为 <span class="arithmatex">\(5\)</span>，而 <span class="arithmatex">\(B\)</span> 在时刻 <span class="arithmatex">\(1\)</span> 释放，处理时间为 <span class="arithmatex">\(1\)</span>，截止时间为 <span class="arithmatex">\(2\)</span>，则立即执行 <span class="arithmatex">\(A\)</span> 会让 <span class="arithmatex">\(B\)</span> 在 <span class="arithmatex">\(4\)</span> 完成，最大延迟为 <span class="arithmatex">\(2\)</span>。先等到 <span class="arithmatex">\(1\)</span>，再做 <span class="arithmatex">\(B,A\)</span>，两项恰好都能按时完成</p>
 <h2 id="fractional-knapsack">可分背包（Fractional Knapsack）<a class="headerlink" href="#fractional-knapsack" title="Permanent link">&para;</a></h2>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=50">课件第 43–47 页</a></p>
 <p>每件物品可以分割，<span class="arithmatex">\(x_i\in[0,1]\)</span> 表示取物品 <span class="arithmatex">\(i\)</span> 的比例。假设 <span class="arithmatex">\(w_i&gt;0\)</span>、<span class="arithmatex">\(v_i\ge0\)</span>，问题为</p>
 <div class="arithmatex">\[
 \max \sum_{i=1}^{n}x_i v_i,\qquad
@@ -1672,7 +1692,24 @@ x_i=\min\left\{1,\frac{R}{w_i}\right\},\qquad R\leftarrow R-x_iw_i
 \Delta(\rho_i-\rho_j)\ge0
 \]</div>
 <p>设最优解当前装载总重量为 <span class="arithmatex">\(U\)</span>，物品 <span class="arithmatex">\(i\)</span> 的取量为 <span class="arithmatex">\(x_i^\star\)</span>，还需给物品 <span class="arithmatex">\(i\)</span> 增加重量 <span class="arithmatex">\(\Delta\)</span>。有 <span class="arithmatex">\(W-U\)</span> 的空位，其他物品还占着 <span class="arithmatex">\(U-x_i^\star w_i\)</span>，二者之和为 <span class="arithmatex">\(W-x_i^\star w_i\ge\Delta\)</span>，所以空间一定足够。先利用空位，再按需要切出等重的其他物品，收益不会下降</p>
-<p>固定物品 <span class="arithmatex">\(i\)</span> 的取量后，对剩余物品和容量重复这个论证。因此，按密度装满前缀物品后，至多再取一件的部分重量。对于 <a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">0–1 背包</a>，整件物品无法任意腾出等重的一部分，这一步交换可能无法进行</p>
+<p>只有一件物品时，取到物品用完或容量耗尽即可。一般地，固定物品 <span class="arithmatex">\(i\)</span> 的贪心取量后，如果剩下的取法还能换成价值更高的一组，接回物品 <span class="arithmatex">\(i\)</span> 就能改进整个最优解。因此余下部分也必须最优，可以对少一件物品的子问题归纳。按密度装满前缀物品后，至多再取一件的部分重量。对于 <a href="../10-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%89/">0–1 背包</a>，整件物品无法任意腾出等重的一部分，这一步交换可能无法进行</p>
+<h2 id="_8">扩展练习<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="poj-3069">Saruman’s Army（POJ 3069）<a class="headerlink" href="#poj-3069" title="Permanent link">&para;</a></h3>
+<p>每颗石头必须放在一名士兵的位置 <span class="arithmatex">\(p\)</span>，能覆盖 <span class="arithmatex">\([p-R,p+R]\)</span> 内的所有士兵。目标是让每名士兵都被覆盖，同时用最少的石头</p>
+<p>先按坐标排序。设最左边还没覆盖的士兵在 <span class="arithmatex">\(s\)</span>，就选 <span class="arithmatex">\([s,s+R]\)</span> 内最靠右的士兵放石头。放好后，跳过所有已经覆盖的士兵，再找下一个 <span class="arithmatex">\(s\)</span></p>
+<p>例如 <span class="arithmatex">\(R=10\)</span>，坐标为 <span class="arithmatex">\(1,7,15,20,30,50,70\)</span>。先从 <span class="arithmatex">\(1\)</span> 出发，把石头放在 <span class="arithmatex">\(7\)</span>，最远覆盖到 <span class="arithmatex">\(17\)</span>。接着从 <span class="arithmatex">\(20\)</span> 出发，<strong>可以选 <span class="arithmatex">\(30\)</span></strong>，因为 <span class="arithmatex">\(30-20=10\)</span>，刚好还能覆盖 <span class="arithmatex">\(20\)</span>，并且把右端推到 <span class="arithmatex">\(40\)</span>。这里的 <span class="arithmatex">\(20\)</span> 是本轮必须覆盖的位置，<span class="arithmatex">\(30\)</span> 才是石头的位置。继续给 <span class="arithmatex">\(50\)</span> 和 <span class="arithmatex">\(70\)</span> 各放一颗，一共用 <span class="arithmatex">\(4\)</span> 颗</p>
+<p>为什么每轮都能选最右？设某个最优方案把覆盖 <span class="arithmatex">\(s\)</span> 的石头放在 <span class="arithmatex">\(p\)</span>，而贪心选的是 <span class="arithmatex">\(g\)</span>。因为 <span class="arithmatex">\(p\le s+R\)</span>，有 <span class="arithmatex">\(p\le g\)</span>。换到 <span class="arithmatex">\(g\)</span> 后，左端 <span class="arithmatex">\(g-R\le s\)</span>，所以 <span class="arithmatex">\(s\)</span> 还在范围内。右端 <span class="arithmatex">\(g+R\ge p+R\)</span>，所以 <span class="arithmatex">\(p\)</span> 原先覆盖到的、位于 <span class="arithmatex">\(s\)</span> 或其右侧的士兵也都还在范围内。<span class="arithmatex">\(s\)</span> 左边的士兵已经由前面选好的石头覆盖，换这颗石头不会影响他们</p>
+<p>这样每轮都能把一个最优方案改成采用当前的贪心选择。固定这颗石头，剩下的士兵还是同样的覆盖问题，所以可以继续换，直到全部覆盖。排序用时 <span class="arithmatex">\(O(n\log n)\)</span>，之后只向右扫描，用时 <span class="arithmatex">\(O(n)\)</span></p>
+<h3 id="poj-2456">Aggressive Cows（POJ 2456）<a class="headerlink" href="#poj-2456" title="Permanent link">&para;</a></h3>
+<p>给定 <span class="arithmatex">\(n\)</span> 个牛栏，要放下 <span class="arithmatex">\(C\)</span> 头牛，每栏最多一头，让任意两头牛之间的最小距离尽可能大。先固定一个候选距离 <span class="arithmatex">\(d\)</span>，只判断能不能放下 <span class="arithmatex">\(C\)</span> 头。把牛按坐标排好后，检查相邻两头的距离就够了，因为跨过几头牛的距离是这些相邻距离之和</p>
+<p>把第一头放在最左边，后面每头都放到与上一头相距至少 <span class="arithmatex">\(d\)</span> 的<strong>第一个</strong>空栏。比如牛栏在 <span class="arithmatex">\(1,2,4,8,9\)</span>，要放 <span class="arithmatex">\(3\)</span> 头。取 <span class="arithmatex">\(d=3\)</span> 时，依次放在 <span class="arithmatex">\(1,4,8\)</span>。取 <span class="arithmatex">\(d=4\)</span> 时，从 <span class="arithmatex">\(1\)</span> 开始只能接到 <span class="arithmatex">\(8\)</span>，再往右就放不下第三头</p>
+<p>第一头牛总能挪到最左边。如果一组可行安排把第一头放在别处，只把它向左挪，和第二头的距离只会增大，后面的间距保持不变。<strong>这一步只证明第一头可以这么放</strong>，后面的选择也要证明</p>
+<p>把牛栏按坐标排序，记第 <span class="arithmatex">\(i\)</span> 栏的坐标为 <span class="arithmatex">\(x_i\)</span>。用 <span class="arithmatex">\(g_k\)</span> 和 <span class="arithmatex">\(p_k\)</span> 分别表示贪心方案和任意可行方案中第 <span class="arithmatex">\(k\)</span> 头牛的栏号。第一头有 <span class="arithmatex">\(g_1\le p_1\)</span>。假设 <span class="arithmatex">\(g_k\le p_k\)</span>，可行方案的下一栏 <span class="arithmatex">\(p_{k+1}\)</span> 的栏号就比 <span class="arithmatex">\(g_k\)</span> 大，而且</p>
+<div class="arithmatex">\[
+x_{p_{k+1}}-x_{g_k}\ge x_{p_{k+1}}-x_{p_k}\ge d
+\]</div>
+<p>所以 <span class="arithmatex">\(p_{k+1}\)</span> 也是贪心这一步能选的栏。贪心取第一个符合条件的栏，得到 <span class="arithmatex">\(g_{k+1}\le p_{k+1}\)</span>。这样，只要有一种安排放得下 <span class="arithmatex">\(C\)</span> 头，贪心就一定也放得下。如果扫完只放了更少的牛，这个距离就不可行</p>
+<p>先排序一次，用时 <span class="arithmatex">\(O(n\log n)\)</span>。每次固定 <span class="arithmatex">\(d\)</span> 的判断只扫一遍，用时 <span class="arithmatex">\(O(n)\)</span>。配合二分查找，设牛栏最右与最左坐标之差为 <span class="arithmatex">\(D\)</span>，总用时为 <span class="arithmatex">\(O(n\log n+n\log(D+1))\)</span></p>
 <script defer src="../../../../assets/course-figures.js"></script>
 
 
