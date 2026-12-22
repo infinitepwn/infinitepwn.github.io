@@ -52,8 +52,55 @@
       [array[left], array[right]] = [array[right], array[left]];
     }
 
+    // Lecture 04, pp. 26 and 70. Each recursive call uses a local, one-based k.
+    function buildDistinct(array, k) {
+      const frames = [];
+      for (let round = 1; ; round++) {
+        const pivot = array[0];
+        const base = { distinct: true, round, k, pivot, input: array.slice() };
+        if (array.length === 1) {
+          frames.push({ ...base, left: [], right: [], choice: 2,
+            title: "只剩一个元素", detail: "k = 1，直接返回 " + pivot });
+          break;
+        }
+
+        // Partition returns j. Place the pivot at j before reading |S₁|.
+        let i = 0, j = array.length;
+        for (;;) {
+          do { j--; } while (array[j] > pivot);
+          do { i++; } while (i < array.length && array[i] <= pivot);
+          if (i >= j) break;
+          swap(array, i, j);
+        }
+        swap(array, 0, j);
+        const left = array.slice(0, j), right = array.slice(j + 1);
+        const split = { ...base, left, right };
+        frames.push({ ...split, title: "第 " + round + " 轮 · 枢轴归位",
+          detail: "首元素 m* = " + pivot + "，比它小的有 " + j + " 个。它排第 " +
+            (j + 1) + "，要找第 " + k + " 小，该选哪种情况？" });
+        if (k <= j) {
+          frames.push({ ...split, choice: 1, title: "① 进入左段 S₁，k 不变",
+            detail: "k = " + k + " ≤ |S₁| = " + j + "。前 " + j + " 名都在左段，继续找第 " + k + " 小。" });
+          array = left.slice();
+        } else if (k === j + 1) {
+          frames.push({ ...split, choice: 2, title: "② 命中枢轴，返回 " + pivot,
+            detail: "k = |S₁| + 1 = " + j + " + 1 = " + k + "。两边都不用再找。" });
+          break;
+        } else {
+          const next = k - j - 1;
+          frames.push({ ...split, choice: 3, title: "③ 进入右段 S₂，重新计数",
+            detail: k + " > " + (j + 1) + "。跳过 S₁ 和 m*，在右段找第 " + k + " − " + j + " − 1 = " + next + " 小。" });
+          array = right.slice();
+          k = next;
+        }
+      }
+      return frames;
+    }
+
     function build(values) {
       const { array, rank } = readInput(values);
+      if (new Set(array).size === array.length) return buildDistinct(array, rank);
+      // With repeated values, keep the full equal interval in the three-way trace.
       const frames = [];
       let l = 0;
       let r = array.length;
@@ -144,13 +191,43 @@
         ".qs-board .qs-key{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}",
         ".qs-board .qs-swatch.tile{width:.7rem;height:.7rem;min-width:0;min-height:0;padding:0;flex:none}",
         ".qs-board .qs-keep .tile{box-shadow:inset 0 -3px currentColor}",
+        ".qs-split{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:start}",
+        ".qs-part{display:grid;gap:.35rem;min-width:0;max-width:100%}",
+        ".qs-input{overflow-wrap:anywhere}",
         ".qs-board .qs-answer.tile{outline:2px solid currentColor;outline-offset:2px}"
     ].join("\n");
 
+    function renderDistinct(stage, frame) {
+      const { round, input, k, pivot, left, right, choice } = frame;
+      const board = element("div", "qs-board");
+      board.append(element("div", "viz-meta", "第 " + round + " 轮　k = " + k + "　m* = " + pivot),
+        element("div", "mono small qs-input", "S = [" + input.join(", ") + "]"));
+      const groups = element("div", "qs-split");
+      function group(label, values, color, branch) {
+        const active = choice === branch;
+        const part = element("div", "qs-part" + (active ? " qs-keep" : ""));
+        const row = element("div", "qs-row");
+        const suffix = active ? (branch === 2 ? " · 答案" : " · 保留") : "";
+        part.append(element("strong", active ? "viz-label" : "small", label + suffix), row);
+        for (const value of values) {
+          row.append(element("span", "tile " + color + (active && branch === 2 ? " qs-answer" : ""), value));
+        }
+        if (!values.length) row.append(element("span", "tile muted", "∅"));
+        groups.append(part);
+      }
+      group("S₁ · 小于 " + pivot, left, "selected", 1);
+      group("m*", [pivot], "accent", 2);
+      group("S₂ · 大于 " + pivot, right, "done", 3);
+      board.append(groups, element("div", "viz-meta", "枢轴的名次　|S₁| + 1 = " + left.length + " + 1 = " + (left.length + 1)));
+      stage.replaceChildren(board);
+    }
+
     function render(stage, frame) {
+      if (frame.distinct) return renderDistinct(stage, frame);
       const board = element("div", "qs-board");
       const meta = element("div", "viz-meta");
       [
+        "重复值扩展 · 三路划分",
         "当前区间 A[" + frame.l + "…" + (frame.r - 1) + "]",
         "枢轴 " + frame.pivot,
         "当前找第 " + frame.k + " 小"
@@ -207,8 +284,8 @@
       styles,
       title: "快速选择",
       fields: [
-        { id: "array", label: "数组", value: "9, 2, 5, 2, 7, 2, 5, 1" },
-        { id: "k", label: "目标秩 k", value: "5" }
+        { id: "array", label: "数组 S", value: "3, 4, 8, 2, 5, 9, 10" },
+        { id: "k", label: "目标秩 k", value: "4" }
       ],
       build,
       render
@@ -1595,7 +1672,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
   const hints = {
     hanoi: "输入 1 到 6。对照课件第 13 页，先猜最大盘在第几步移动，再拖动进度条验证。",
     queens: "输入 1 到 6 的整数，比较不同大小的棋盘有几种解。",
-    quickselect: "用逗号分隔整数，k 从 1 开始。",
+    quickselect: "用逗号分隔整数，k 从 1 开始。每轮取首元素为枢轴。输入重复值会切换到三路划分。",
     interval: "写成 起点-终点，用逗号分隔任务。",
     lcs: "每个字符串最多 9 个字符，也可以留空。",
     cable: "最多 12 根绳子，用逗号分隔，绳长最多两位小数。每轮取向下取整的中点。"

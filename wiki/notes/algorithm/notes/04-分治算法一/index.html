@@ -1608,17 +1608,44 @@
           <li class="md-nav__item">
   <a href="#quickselect" class="md-nav__link">
     <span class="md-ellipsis">
-      Quickselect：只递归到目标所在的一侧
+      QuickSelect：只递归到目标所在的一侧
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Quickselect：只递归到目标所在的一侧">
+    <nav class="md-nav" aria-label="QuickSelect：只递归到目标所在的一侧">
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#70-quickselect" class="md-nav__link">
     <span class="md-ellipsis">
-      把课件中的单个枢轴改成等值段
+      第 70 页 · QuickSelect 怎样决定往哪边找？
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#68" class="md-nav__link">
+    <span class="md-ellipsis">
+      把第 68 页的例子走一遍
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#70" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 70 页 · 为什么平均只要线性时间？
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 71 页 · 怎样改善最坏时间复杂度？
     </span>
   </a>
 
@@ -1658,7 +1685,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       为什么五个一组能保住线性时间
     </span>
@@ -1667,7 +1694,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       三个一组与七个一组有什么不同
     </span>
@@ -1681,7 +1708,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_22" class="md-nav__link">
+  <a href="#_21" class="md-nav__link">
     <span class="md-ellipsis">
       中位数的应用：水平主管道放在哪个高度
     </span>
@@ -1695,7 +1722,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_23" class="md-nav__link">
+  <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       平面最近点对：把跨中线比较控制在线性时间
     </span>
@@ -1714,7 +1741,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_24" class="md-nav__link">
+  <a href="#_23" class="md-nav__link">
     <span class="md-ellipsis">
       图里为什么是六格，扫描却看后面七个
     </span>
@@ -1733,7 +1760,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_25" class="md-nav__link">
+  <a href="#_24" class="md-nav__link">
     <span class="md-ellipsis">
       第二版怎样把左右两份有序表传下去
     </span>
@@ -1752,7 +1779,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_26" class="md-nav__link">
+  <a href="#_25" class="md-nav__link">
     <span class="md-ellipsis">
       扩展练习
     </span>
@@ -2894,51 +2921,121 @@ W(n)=2W(n/2)+2
 W(n)=(n-1)+(\lceil\log_2 n\rceil-1)=n+\lceil\log_2 n\rceil-2.
 \]</div>
 <p>原例恰为 <span class="arithmatex">\(7+2=9\)</span> 次，直接找两遍要 13 次。全部名单加起来每场只记一项，共 <span class="arithmatex">\(n-1\)</span> 项，额外空间为 <span class="arithmatex">\(O(n)\)</span>。</p>
-<h3 id="quickselect">Quickselect：只递归到目标所在的一侧<a class="headerlink" href="#quickselect" title="Permanent link">&para;</a></h3>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=98">课件第 68–70 页</a></p>
-<p>第 68 页要在 <span class="arithmatex">\([3,4,8,2,5,9,10]\)</span> 中找第 4 小。课件给出输入和答案，下面选 3、8、5 当作连续三轮的枢轴，把第 70 页的三种分支都走一遍。为了看清哪些数被扔掉，表里按原先的相对顺序列出两段。</p>
+<h3 id="quickselect">QuickSelect：只递归到目标所在的一侧<a class="headerlink" href="#quickselect" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=98">课件第 68 页 · General Selection Problem</a> · <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=101">第 69 页 · Naive Algorithms</a></p>
+<p>给定 <span class="arithmatex">\(n\)</span> 个数和 <span class="arithmatex">\(1\le k\le n\)</span>，找出第 <span class="arithmatex">\(k\)</span> 小的数。第 68 页要求在 <span class="arithmatex">\(A=[3,4,8,2,5,9,10]\)</span> 中找第 4 小。把 <span class="arithmatex">\(k\)</span> 取成 <span class="arithmatex">\(\lceil n/2\rceil\)</span>，就是课件里的另一个例子，求中位数。</p>
+<p>直接找第 <span class="arithmatex">\(k\)</span> 小有两种入手办法。反复扫描并删掉当前最小值，最多花 <span class="arithmatex">\(O(kn)\)</span>。
+先排序再取对应下标，花 <span class="arithmatex">\(O(n\log n)\)</span>。</p>
+<p>能不能到线性复杂度？</p>
+<p>假设元素互异。要判断 <span class="arithmatex">\(5\)</span> 是不是第 4 小，只要数一数，有没有恰好 3 个数比它小。至于 <span class="arithmatex">\(8,9,10\)</span> 谁排在谁前面，对答案没有影响。</p>
+<p>第 47 页还提到二叉堆。已有小根堆时，反复取最小值要 <span class="arithmatex">\(O(k\log n)\)</span> 时间。从无序数组开始，还应把建堆的 <span class="arithmatex">\(O(n)\)</span> 算上。</p>
+<h4 id="70-quickselect">第 70 页 · QuickSelect 怎样决定往哪边找？<a class="headerlink" href="#70-quickselect" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=104">课件第 70 页 · Algorithm 65: Find</a>（[Hoa71]）</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="104" data-slide-crop="0,0,1,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=104" aria-label="第 70 页 QuickSelect。枢轴归位后，按左段长度判断三种情况。">查看课件原图</a>
+<figcaption>第 70 页 QuickSelect。枢轴归位后，按左段长度判断三种情况。</figcaption>
+</figure>
+
+<p>把本轮的数组记作 <span class="arithmatex">\(S\)</span>，<span class="arithmatex">\(k\)</span> 从 1 开始数。和 QuickSort 一样，选一个元素 <span class="arithmatex">\(m^*\)</span> 作枢轴，划分后让 <span class="arithmatex">\(m^*\)</span> 归位。</p>
+<ul>
+<li>左边 <span class="arithmatex">\(S_1\)</span> 放所有小于 <span class="arithmatex">\(m^*\)</span> 的数。</li>
+<li>中间只有枢轴 <span class="arithmatex">\(m^*\)</span>。它前面恰好有 <span class="arithmatex">\(|S_1|\)</span> 个数，所以它是本轮的<strong>第 <span class="arithmatex">\(|S_1|+1\)</span> 小</strong>。</li>
+<li>右边 <span class="arithmatex">\(S_2\)</span> 放所有大于 <span class="arithmatex">\(m^*\)</span> 的数。两边内部可以都没排好序。</li>
+</ul>
+<p>按课件的顺序分三种情况。</p>
+<ol>
+<li><strong><span class="arithmatex">\(k\le |S_1|\)</span></strong>。去 <span class="arithmatex">\(S_1\)</span> 找第 <span class="arithmatex">\(k\)</span> 小。前 <span class="arithmatex">\(|S_1|\)</span> 名都在左边，仍从第 1 名数起。</li>
+<li><strong><span class="arithmatex">\(k=|S_1|+1\)</span></strong>。<span class="arithmatex">\(m^*\)</span> 正好是第 <span class="arithmatex">\(k\)</span> 小，直接返回。</li>
+<li><strong><span class="arithmatex">\(k&gt;|S_1|+1\)</span></strong>。去 <span class="arithmatex">\(S_2\)</span> 找第 <span class="arithmatex">\(k-|S_1|-1\)</span> 小。跳过左边的 <span class="arithmatex">\(|S_1|\)</span> 个数，还要跳过枢轴自己。</li>
+</ol>
+<p><strong>为什么还要减 1？</strong> 右边最小的数在整个 <span class="arithmatex">\(S\)</span> 里排第 <span class="arithmatex">\(|S_1|+2\)</span>。进入 <span class="arithmatex">\(S_2\)</span> 后，它应该排第 1。代进去正好是 <span class="arithmatex">\((|S_1|+2)-|S_1|-1=1\)</span>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>QuickSelect(S, k):
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    if |S| == 1: return S 中唯一的元素
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    选 m* ∈ S 作枢轴，划分并让 m* 归位，得到 S₁ 和 S₂
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    if k &lt;= |S₁|:     return QuickSelect(S₁, k)
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    if k == |S₁| + 1: return m*
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    if k &gt;  |S₁| + 1: return QuickSelect(S₂, k - |S₁| - 1)
+</code></pre></div>
+<h4 id="68">把第 68 页的例子走一遍<a class="headerlink" href="#68" title="Permanent link">&para;</a></h4>
+<p>在 <span class="arithmatex">\([3,4,8,2,5,9,10]\)</span> 里找第 4 小。下面沿用第 26 页的双指针 Partition，每轮取当前首元素作枢轴。第一次扫描，左指针停在 <span class="arithmatex">\(4\)</span>，右指针停在 <span class="arithmatex">\(2\)</span>。交换这两个数，指针交错后再把枢轴 <span class="arithmatex">\(3\)</span> 和 <span class="arithmatex">\(2\)</span> 交换，得到 <span class="arithmatex">\([2,3,8,4,5,9,10]\)</span>。</p>
 <table>
 <thead>
 <tr>
-<th>当前目标</th>
-<th style="text-align: right;">枢轴 <span class="arithmatex">\(m^*\)</span></th>
-<th>比它小的 <span class="arithmatex">\(S_1\)</span></th>
-<th>比它大的 <span class="arithmatex">\(S_2\)</span></th>
-<th style="text-align: right;">枢轴在本轮的秩</th>
-<th>下一步</th>
+<th style="text-align: right;">本轮 <span class="arithmatex">\(k\)</span></th>
+<th>左段 <span class="arithmatex">\(S_1\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(m^*\)</span></th>
+<th>右段 <span class="arithmatex">\(S_2\)</span></th>
+<th style="text-align: right;"><span class="arithmatex">\(\lvert S_1\rvert+1\)</span></th>
+<th>按第 70 页判断</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>第 4 小</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
 <td><span class="arithmatex">\([2]\)</span></td>
-<td><span class="arithmatex">\([4,8,5,9,10]\)</span></td>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\([8,4,5,9,10]\)</span></td>
 <td style="text-align: right;">2</td>
-<td>丢掉 2 和 3，在右段找第 <span class="arithmatex">\(4-2=2\)</span> 小</td>
+<td>③ <span class="arithmatex">\(4&gt;2\)</span>，去右边找第 <span class="arithmatex">\(4-1-1=2\)</span> 小</td>
 </tr>
 <tr>
-<td>第 2 小</td>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\([5,4]\)</span></td>
 <td style="text-align: right;">8</td>
-<td><span class="arithmatex">\([4,5]\)</span></td>
 <td><span class="arithmatex">\([9,10]\)</span></td>
 <td style="text-align: right;">3</td>
-<td>留在左段，仍找第 2 小</td>
+<td>① <span class="arithmatex">\(2\le 2\)</span>，去左边，仍找第 2 小</td>
 </tr>
 <tr>
-<td>第 2 小</td>
-<td style="text-align: right;">5</td>
-<td><span class="arithmatex">\([4]\)</span></td>
-<td>空</td>
 <td style="text-align: right;">2</td>
-<td>返回 5</td>
+<td><span class="arithmatex">\([4]\)</span></td>
+<td style="text-align: right;">5</td>
+<td><span class="arithmatex">\(\varnothing\)</span></td>
+<td style="text-align: right;">2</td>
+<td>② <span class="arithmatex">\(2=1+1\)</span>，返回 <span class="arithmatex">\(5\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>直接找第 <span class="arithmatex">\(k\)</span> 小有两种入手办法。反复扫描并删掉当前最小值，最多花 <span class="arithmatex">\(O(kn)\)</span>。先排序再取对应下标，花 <span class="arithmatex">\(O(n\log n)\)</span>。Quickselect 根据枢轴的名次范围，缩小下一轮需要处理的区间</p>
-<p>第 47 页还提到二叉堆。已有小根堆时，反复取最小值要 <span class="arithmatex">\(O(k\log n)\)</span> 时间。从无序数组开始，还应把建堆的 <span class="arithmatex">\(O(n)\)</span> 算上。</p>
-<h4 id="_19">把课件中的单个枢轴改成等值段<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h4>
-<p>跟着下面的演示找 <span class="arithmatex">\([9,2,5,2,7,2,5,1]\)</span> 的第 <span class="arithmatex">\(5\)</span> 小。演示每轮取当前区间的第一个数当枢轴，用它把数分成小于、等于和大于三段</p>
+<p>第一轮已经确定 <span class="arithmatex">\(2\)</span> 是第 1 小、<span class="arithmatex">\(3\)</span> 是第 2 小。原来的第 3、4 小到了右边，分别变成第 1、2 小。第二轮排除的 <span class="arithmatex">\(8,9,10\)</span> 全在目标后面，所以 <span class="arithmatex">\(k\)</span> 仍是 2。</p>
+<div class="algorithm-demo" data-algorithm="quickselect" data-array="3, 4, 8, 2, 5, 9, 10" data-k="4" markdown="0">
+<p>交互演示 · 每轮先看枢轴的名次，猜一猜该选哪种情况，再点「下一步」。把 k 改成 2，第一轮就能命中 3。</p>
+</div>
+
+<script defer src="../../../../assets/algorithm-demo.js"></script>
+
+<h4 id="70">第 70 页 · 为什么平均只要线性时间？<a class="headerlink" href="#70" title="Permanent link">&para;</a></h4>
+<p>QuickSort 要把 <span class="arithmatex">\(S_1\)</span> 和 <span class="arithmatex">\(S_2\)</span> 都排好。QuickSelect 一轮至多递归到其中一边，命中枢轴就直接结束。</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>一轮过后还要处理多少个数</th>
+<th>QuickSelect 时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最好</td>
+<td>第一次划分就命中，仍要扫描本轮的元素</td>
+<td><span class="arithmatex">\(O(n)\)</span></td>
+</tr>
+<tr>
+<td>平均</td>
+<td>随机排列下取首元素，或每轮均匀随机选枢轴，平均能排除固定比例的元素</td>
+<td><span class="arithmatex">\(O(n)\)</span></td>
+</tr>
+<tr>
+<td>最坏</td>
+<td>每轮只排除一个，规模依次为 <span class="arithmatex">\(n,n-1,\ldots,1\)</span></td>
+<td><span class="arithmatex">\(O(n^2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>先看恰好平分的情况。QuickSelect 只走一条分支，总工作量约为 <span class="arithmatex">\(n+n/2+n/4+\cdots&lt;2n\)</span>。QuickSort 两边都走，每层合计约 <span class="arithmatex">\(n\)</span>，一共约 <span class="arithmatex">\(\log_2 n\)</span> 层。</p>
+<p>实际不必次次平分。随机选到中间一半名次的概率约为 <span class="arithmatex">\(1/2\)</span>，这时无论往哪边走，剩余规模都至多约为原来的 <span class="arithmatex">\(3/4\)</span>。平均每两轮就有一次这样的缩小，累计工作量仍由几何级数控制。这就是第 70 页里平均时间从 <span class="arithmatex">\(O(n\log n)\)</span> 降到 <span class="arithmatex">\(O(n)\)</span> 的原因。</p>
+<details>
+<summary>补充 · 有重复值时，为什么要把枢轴扩成等值段？</summary>
+<p>把上面的数组换成 <code>9, 2, 5, 2, 7, 2, 5, 1</code>，把 <span class="arithmatex">\(k\)</span> 改成 <span class="arithmatex">\(5\)</span>。演示每轮取当前区间的第一个数当枢轴，用它把数分成小于、等于和大于三段</p>
 <ol>
 <li>第一轮先用 <span class="arithmatex">\(9\)</span>。其他七个数都比它小，所以去左段继续找第 <span class="arithmatex">\(5\)</span> 小</li>
 <li>第二轮才轮到 <span class="arithmatex">\(2\)</span>。比它小的有一个 <span class="arithmatex">\(1\)</span>，等于它的有三个 <span class="arithmatex">\(2\)</span>，合起来已经占了前四名。丢开这四个数，到右段找第 <span class="arithmatex">\(5-4=1\)</span> 小</li>
@@ -2968,31 +3065,38 @@ W(n)=(n-1)+(\lceil\log_2 n\rceil-1)=n+\lceil\log_2 n\rceil-2.
 </tbody>
 </table>
 <p>只留下左段时，从原来的起点数，<span class="arithmatex">\(k\)</span> 照旧。只留下右段时，要跳过左段和等值段所有的名次，所以从 <span class="arithmatex">\(k\)</span> 里减掉这两段的长度</p>
-<div class="algorithm-demo" data-algorithm="quickselect" data-array="9, 2, 5, 2, 7, 2, 5, 1" data-k="5" markdown="0">
-<p>交互演示：快速选择。修改数组和目标秩，观察每次划分后保留哪一段。</p>
-</div>
-
-<script defer src="../../../../assets/algorithm-demo.js"></script>
-
 <p>用前面的半开区间划分可以写成循环。<span class="arithmatex">\(lt-l\)</span> 是左段长度，<span class="arithmatex">\(gt-l\)</span> 是左段和等值段的总长度。要先用旧的 <span class="arithmatex">\(l\)</span> 算出偏移量，再更新区间左端</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>select(A, l, r, k):                       # 1 &lt;= k &lt;= r-l
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    while r-l &gt; 1:
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>        p = 从 A[l:r] 任选一个元素值
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        lt, gt = partition(A, l, r, p)
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>        left = lt-l
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>        left_and_equal = gt-l
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        if k &lt;= left:
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>            r = lt
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>        else if k &lt;= left_and_equal:
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>            return p
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        else:
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>            k -= left_and_equal
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>            l = gt
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    return A[l]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>select(A, l, r, k):                       # 1 &lt;= k &lt;= r-l
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    while r-l &gt; 1:
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        p = 从 A[l:r] 任选一个元素值
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        lt, gt = partition(A, l, r, p)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        left = lt-l
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        left_and_equal = gt-l
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        if k &lt;= left:
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>            r = lt
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        else if k &lt;= left_and_equal:
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>            return p
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        else:
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>            k -= left_and_equal
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>            l = gt
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    return A[l]
 </code></pre></div>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=108">课件第 71 页</a></p>
-<p>能保证缩小的是等值段至少有枢轴自己。固定取区间末尾的元素时，在升序数组中每次枢轴都是最大值。比如从 <span class="arithmatex">\([1,2,3,4,5]\)</span> 找第 <span class="arithmatex">\(3\)</span> 小，只能先后排除 <span class="arithmatex">\(5\)</span> 和 <span class="arithmatex">\(4\)</span>，每次规模仅减 <span class="arithmatex">\(1\)</span>。把例子扩展到任意 <span class="arithmatex">\(n\)</span>，即使只求中位数，也可能花 <span class="arithmatex">\(\Theta(n^2)\)</span></p>
-<p>若每轮在当前区间均匀随机选枢轴，约有一半概率抽到中间一半的秩，这时保留的规模至多约为当前规模的 <span class="arithmatex">\(3/4\)</span>。按这类有效缩小分阶段，缩小到下一档平均只需常数次划分，每档的代价上界按几何级数下降，所以期望总时间为 <span class="arithmatex">\(\Theta(n)\)</span>。具体一轮留下多少，仍由抽到的秩和目标 <span class="arithmatex">\(k\)</span> 决定</p>
+</details>
+<h4 id="71">第 71 页 · 怎样改善最坏时间复杂度？<a class="headerlink" href="#71" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=108">课件第 71 页 · How to Improve the Worst-Case Complexity?</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="108" data-slide-crop="0,0,1,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=108" aria-label="第 71 页 如何改善最坏复杂度？从固定取首元素、随机选取，到用近似中位数作枢轴。">查看课件原图</a>
+<figcaption>第 71 页 如何改善最坏复杂度？从固定取首元素、随机选取，到用近似中位数作枢轴。</figcaption>
+</figure>
+
+<p>怎样选出一个好的枢轴？</p>
+<p>关键在于 <strong><span class="arithmatex">\(m^*\)</span> 能让我们一次排除多少个数</strong>。</p>
+<ol>
+<li><strong>固定选首元素。</strong> 取起来很快，随机排列下平均表现也好。但在 <span class="arithmatex">\([1,2,3,4,5]\)</span> 里找第 5 小，每次都选到最小值，依次只能丢掉 <span class="arithmatex">\(1,2,3,4\)</span>。推广到 <span class="arithmatex">\(n\)</span> 个数，总工作量是 <span class="arithmatex">\(n+(n-1)+\cdots+1=\Theta(n^2)\)</span>。</li>
+<li><strong>随机选。</strong> 期望时间是 <span class="arithmatex">\(O(n)\)</span>，但仍有可能每轮都抽到最小值。只要这条执行路径存在，最坏时间就仍是 <span class="arithmatex">\(O(n^2)\)</span>。</li>
+<li><strong>理想情况，选精确中位数。</strong> 每轮最多留下约一半。可要从 <span class="arithmatex">\(n\)</span> 个数里找中位数，就得先解一个规模同样是 <span class="arithmatex">\(n\)</span> 的选择问题。</li>
+<li><strong>实际做法，选近似中位数（quasi-median）。</strong> 只要能保证每轮排除固定比例的数就够了。下一页用 Median of Medians 来找这样的枢轴。</li>
+</ol>
 <h3 id="median-of-medians">Median of Medians：给划分比例一个确定性保证<a class="headerlink" href="#median-of-medians" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=110">课件第 72–73 页</a></p>
 <p>如果每轮都能用真正的中位数划分，就能对半缩小。但眼下连第 <span class="arithmatex">\(k\)</span> 小都还没求出来，先去求 <span class="arithmatex">\(n\)</span> 个数的精确中位数，相当于提前解了一道同样大的选择题。第 71 页的办法是先求一份短得多的列表的中位数，只要求它能让左右两段都别太长。</p>
@@ -3051,24 +3155,24 @@ W(n)=(n-1)+(\lceil\log_2 n\rceil-1)=n+\lceil\log_2 n\rceil-2.
 <h4 id="algorithm-13">Algorithm 13 里的两次递归各在找谁<a class="headerlink" href="#algorithm-13" title="Permanent link">&para;</a></h4>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=114">课件第 76–77 页</a></p>
 <p>下面保留第 76 页的四区划分，同时补上递归出口。假定元素互异。最后一组不足五个时，可以把该组除枢轴外的元素逐个与枢轴比较。遇到重复键，就按上面三路划分的办法计入整个等值段。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>QuickSelect(S, k):
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    if size(S) &lt;= 5:
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        排序 S，返回第 k 项
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    把 S 每五项分一组，各组降序排列
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    M = 各组的中位数列表
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    p = QuickSelect(M, ceil(size(M)/2))
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    对照 p 把各完整列分到左边、中间或右边
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    S1 = C 区的所有数
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    S2 = B 区的所有数
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    for x in 尚未归类的数，跳过 p 本身:
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        if x &lt; p: S1.append(x)
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        else:     S2.append(x)
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    if k == size(S1) + 1: return p
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>    if k &lt;= size(S1):     return QuickSelect(S1, k)
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    return QuickSelect(S2, k - size(S1) - 1)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>QuickSelect(S, k):
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    if size(S) &lt;= 5:
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        排序 S，返回第 k 项
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    把 S 每五项分一组，各组降序排列
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    M = 各组的中位数列表
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    p = QuickSelect(M, ceil(size(M)/2))
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    对照 p 把各完整列分到左边、中间或右边
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    S1 = C 区的所有数
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    S2 = B 区的所有数
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    for x in 尚未归类的数，跳过 p 本身:
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>        if x &lt; p: S1.append(x)
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        else:     S2.append(x)
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    if k == size(S1) + 1: return p
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    if k &lt;= size(S1):     return QuickSelect(S1, k)
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    return QuickSelect(S2, k - size(S1) - 1)
 </code></pre></div>
 <p>非基本情形下，原课件第 3 行的递归要先完成，例子里它在 3 个数中找第 2 小，返回 9。原课件第 8、9 行最多只走一行，本例走第 8 行，在 8 个数中找第 6 小。枢轴刚好命中时，连这次递归也省了。</p>
-<h4 id="_20">为什么五个一组能保住线性时间<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
+<h4 id="_19">为什么五个一组能保住线性时间<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h4>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=116">课件第 78–81 页</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="116" data-slide-crop="0.16,0.09,0.84,0.64">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=116" aria-label="第 78 页把所有未知区域都往较大的一侧算，红点是枢轴，A、D 各有 2r 个数">查看课件原图</a>
@@ -3090,7 +3194,7 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 \]</div>
 <p>两个递归规模之和是 <span class="arithmatex">\(0.9n+O(1)\)</span>。对足够大的 <span class="arithmatex">\(n\)</span>，用归纳假设把它们的时间分别压到各自规模的 <span class="arithmatex">\(c\)</span> 倍，就有 <span class="arithmatex">\(T(n)\le0.9cn+O(c)+O(n)\)</span>，取足够大的 <span class="arithmatex">\(c\)</span> 即得 <span class="arithmatex">\(T(n)=O(n)\)</span>。根结点要扫描数组，所以最坏时间为 <span class="arithmatex">\(\Theta(n)\)</span></p>
 <p>从课件的递归树看，略去取整时，每个父问题分给子调用的总规模至多是自己的 <span class="arithmatex">\(9/10\)</span>。各层总工作量上界依次是 <span class="arithmatex">\(cn,0.9cn,0.9^2cn,\ldots\)</span>。每层都比上一层少一成，加起来还是线性级</p>
-<h4 id="_21">三个一组与七个一组有什么不同<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h4>
+<h4 id="_20">三个一组与七个一组有什么不同<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h4>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=120">课件第 82–86 页</a></p>
 <p>如果每组三个，类似的上界是 <span class="arithmatex">\(T(n/3)+T(2n/3)+O(n)\)</span>，这一层的规模上界不再以固定倍率下降，照此推只能得到 <span class="arithmatex">\(O(n\log n)\)</span></p>
 <p>把第 83 页的计算推广到 7，可以看到差别。下表只考虑完整奇数组，省掉取整与常数项。</p>
@@ -3130,7 +3234,7 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 </table>
 <p>7 也能保证线性，但组内找中位数更花工夫。第 85 页把这条确定性选择路线追溯到 Blum、Floyd、Pratt、Rivest、Tarjan 在 1973 年的工作，常称 BFPRT，原算法名为 PICK。</p>
 <p>课件还提到 IntroSelect 的思路，先用普通 Quickselect，连续划分效果太差时再切换到有最坏线性保证的选择算法。这让多数划分可以用开销较低的枢轴策略</p>
-<h3 id="_22">中位数的应用：水平主管道放在哪个高度<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<h3 id="_21">中位数的应用：水平主管道放在哪个高度<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=125">课件第 87–90 页</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="129" data-slide-crop="0.154,0.366,0.84,0.934">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=129" aria-label="第 88 页把绿色主管道下移到红线，按在上方、被越过和留在下方分开统计各支管的长度变化">查看课件原图</a>
@@ -3168,7 +3272,7 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 <p>向上挪的计算对称。偶数行的下界可以等于零。例如纵坐标 <span class="arithmatex">\([1,3,7,9]\)</span>，主管道从 7 挪到 5，两边各有两根支管变长或变短，总长都为 12。继续往下超过 3，就会越挪越长。</p>
 <p><strong>再用配对法复核。</strong> 油井 <span class="arithmatex">\(i\)</span> 的纵坐标为 <span class="arithmatex">\(y_i\)</span>，主管道高度为 <span class="arithmatex">\(h\)</span>，每条支管沿竖直方向连接油井和主管道，总长度是 <span class="arithmatex">\(\sum_i\lvert y_i-h\rvert\)</span>。把排序后的最小和最大纵坐标配成一对、次小和次大配成一对。对任意一对 <span class="arithmatex">\(a\le b\)</span>，有 <span class="arithmatex">\(\lvert a-h\rvert+\lvert b-h\rvert\ge b-a\)</span>，当且仅当 <span class="arithmatex">\(h\in[a,b]\)</span> 取等</p>
 <p>各对对应的区间从外往内嵌套，取中位数可以同时使每一对达到下界。<span class="arithmatex">\(n\)</span> 为奇数时把未配对的中位数也取到，<span class="arithmatex">\(n\)</span> 为偶数时中间两个值之间任意高度都最优。这里只要选出中位数即可，因此可以用最坏线性的选择算法定位主管道</p>
-<h2 id="_23">平面最近点对：把跨中线比较控制在线性时间<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h2>
+<h2 id="_22">平面最近点对：把跨中线比较控制在线性时间<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=137">课件第 92–104 页</a></p>
 <p>先看课件的一维版本。坐标排序后只需比较相邻点，因为隔着第三个点时，原距离是两段距离之和，其中至少一段更短。例如 <span class="arithmatex">\([1,4,5,9]\)</span> 只需看间距 <span class="arithmatex">\(3,1,4\)</span>。在平面里，横坐标相邻的两点纵向可能相差很远，直接枚举则要检查 <span class="arithmatex">\(\binom n2\)</span> 对</p>
 <p>举个反例，按 <span class="arithmatex">\(x\)</span> 排好是 <span class="arithmatex">\((0,0),(1,100),(2,1)\)</span>。真正相距最近的是首尾两点，横坐标在中间的点离它们很远。第 93 页为了讲清几何关系先假设任意两点的横坐标不同、纵坐标也不同。</p>
@@ -3213,7 +3317,7 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 </table>
 <p>两个点总共只有三种位置关系，左左、右右、左右。前两种都由递归解决。若第三种直接拿每个左点去比每个右点，在十个点的例子中要比 <span class="arithmatex">\(5\times5=25\)</span> 次，推广到 <span class="arithmatex">\(n\)</span> 个点单是根结点就花掉 <span class="arithmatex">\(\Theta(n^2)\)</span> 次。第 97 页把问题集中到这里。</p>
 <p>给定平面上的 <span class="arithmatex">\(n\)</span> 个点，按 <span class="arithmatex">\(x\)</span> 坐标把点集平分，得到两半最近距离 <span class="arithmatex">\(\delta_L,\delta_R\)</span>，先取 <span class="arithmatex">\(\delta=\min(\delta_L,\delta_R)\)</span>。若有更近的跨边点对，其两个端点到中线的水平距离都必须小于 <span class="arithmatex">\(\delta\)</span>，且纵坐标差也小于 <span class="arithmatex">\(\delta\)</span></p>
-<h3 id="_24">图里为什么是六格，扫描却看后面七个<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<h3 id="_23">图里为什么是六格，扫描却看后面七个<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=148">课件第 98–99 页</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="148" data-slide-crop="0.1102439,0.1616886,0.8798838,0.7006507">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=148" aria-label="最近点对的跨中线候选区域被分成小矩形，各格对角线短于当前距离 δ">查看课件原图</a>
@@ -3233,18 +3337,18 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 <li>八个小方格共至多八个点，包含 <span class="arithmatex">\(p\)</span> 自己，所以按 <span class="arithmatex">\(y\)</span> 顺序往后最多检查七个点即可。只检查后面的点就能覆盖每对候选</li>
 </ul>
 <p>课件说向上至多七个、向下至多七个。按 <span class="arithmatex">\(y\)</span> 从小到大遍历时，向下的配对已经检查过了，向上扫描便够。七个候选里可能还有同侧的点，遇到它们直接跳过。这样便能区分图中两个数字的含义。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Cross(Y, side, mid, best):
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    d = best.distance
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    B = 从 Y 中按原顺序取出所有 abs(x - mid) &lt; d 的点
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    for i = 1 to size(B):
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        for j = i+1 to min(i+7, size(B)):
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>            if B[j].y - B[i].y &gt;= best.distance:
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>                break
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            if side[B[j]] == side[B[i]]:
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>                continue
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>            if distance(B[i], B[j]) &lt; best.distance:
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>                best = 这两个点及其距离
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    return best
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Cross(Y, side, mid, best):
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    d = best.distance
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    B = 从 Y 中按原顺序取出所有 abs(x - mid) &lt; d 的点
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    for i = 1 to size(B):
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        for j = i+1 to min(i+7, size(B)):
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>            if B[j].y - B[i].y &gt;= best.distance:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>                break
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>            if side[B[j]] == side[B[i]]:
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>                continue
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>            if distance(B[i], B[j]) &lt; best.distance:
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>                best = 这两个点及其距离
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    return best
 </code></pre></div>
 <p>筛出竖带用的是递归返回的初始距离。后面有了更短的距离，可以提早跳出内循环。竖带里即使留着少数已经没必要检查的点，每个点最多仍只往后看七次。</p>
 <p>如果发现 <span class="arithmatex">\(\delta=0\)</span>，已经得到全局最小值。点的 <span class="arithmatex">\(x\)</span> 坐标相同时，按预排序后的点编号划分左右，随后用编号判定每个点属于哪一边</p>
@@ -3335,25 +3439,25 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 </tbody>
 </table>
 <p>所以最近点对是 <span class="arithmatex">\(p_1,p_2\)</span>，正好跨中线。若第 6 行后直接返回，得到的会是 <span class="arithmatex">\(p_3,p_1\)</span>。</p>
-<h4 id="_25">第二版怎样把左右两份有序表传下去<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h4>
+<h4 id="_24">第二版怎样把左右两份有序表传下去<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h4>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=162">课件第 104 页</a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Closest(P):
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    X = 所有点编号按 x 排序
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    Y = 所有点编号按 y 排序
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    return Solve(X, Y)
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Solve(X, Y):
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    if size(X) &lt;= 3:
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        直接比较全部点对，返回最近点对和距离
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    XL, XR = 从 X 的中间位置切开
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    mid = 左侧最大横坐标与右侧最小横坐标的平均值
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    H = 按 XL, XR 给各点编号记录左右归属
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    YL, YR = 按 H 顺序分发 Y
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>    left = Solve(XL, YL)
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    right = Solve(XR, YR)
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    best = left, right 中距离较小者
-<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>    if best.distance == 0: return best
-<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    return Cross(Y, H, mid, best)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Closest(P):
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    X = 所有点编号按 x 排序
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    Y = 所有点编号按 y 排序
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    return Solve(X, Y)
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Solve(X, Y):
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    if size(X) &lt;= 3:
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        直接比较全部点对，返回最近点对和距离
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    XL, XR = 从 X 的中间位置切开
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    mid = 左侧最大横坐标与右侧最小横坐标的平均值
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    H = 按 XL, XR 给各点编号记录左右归属
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    YL, YR = 按 H 顺序分发 Y
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    left = Solve(XL, YL)
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    right = Solve(XR, YR)
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    best = left, right 中距离较小者
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    if best.distance == 0: return best
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    return Cross(Y, H, mid, best)
 </code></pre></div>
 <p>第 96 页写的是少于 3 个点时直接求，最后的复杂度分析把 3 个点也放进直接求解的情况，两者都只做常数次比较。实现 <span class="arithmatex">\(H\)</span> 时可以每层保存自己的标记，按当前点数分配并用本层编号。若只开一张按全局编号索引的数组，子调用会覆盖标记，回到父层后要按 <span class="arithmatex">\(X_L,X_R\)</span> 重新标记再进入 <code>Cross</code>，仍然是线性代价。</p>
 <table>
@@ -3379,7 +3483,7 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 </table>
 <p>把预处理和递归分开写就是 <span class="arithmatex">\(T(n)=\Theta(n\log n)+T'(n)\)</span>，其中 <span class="arithmatex">\(T'(n)=2T'(n/2)+\Theta(n)\)</span>。主定理第二种情况给出 <span class="arithmatex">\(T'(n)=\Theta(n\log n)\)</span>。深度优先执行并及时释放子数组时，同时占用的数组规模按 <span class="arithmatex">\(n+n/2+n/4+\cdots\)</span> 下降，额外空间 <span class="arithmatex">\(O(n)\)</span>，其中递归栈深度为 <span class="arithmatex">\(O(\log n)\)</span>。第 104 页还指出，在课件采用的二次决策树模型下，即使是一维问题也有 <span class="arithmatex">\(\Omega(n\log n)\)</span> 的下界。</p>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=163">第 105 页参考文献</a>列出了本讲选择问题的三条线索，Hoare 的 FIND、Blum 等人的线性选择和 Musser 的内省式选择。</p>
-<h2 id="_26">扩展练习<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h2>
+<h2 id="_25">扩展练习<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h2>
 <h3 id="poj-2299">POJ 2299：归并时为什么加 lena - i<a class="headerlink" href="#poj-2299" title="Permanent link">&para;</a></h3>
 <p>假设数组是 <span class="arithmatex">\([99,2,4,1,2,9]\)</span>，这次只排 <span class="arithmatex">\([l,r)=[1,5)\)</span>，也就是下标 <span class="arithmatex">\(1,2,3,4\)</span>。<span class="arithmatex">\(r\)</span> 是结束边界，区间长度直接写成 <span class="arithmatex">\(r-l=4\)</span>。取 <span class="arithmatex">\(\text{mid}=3\)</span>，左段 <span class="arithmatex">\([1,3)\)</span> 是 <span class="arithmatex">\([2,4]\)</span>，右段 <span class="arithmatex">\([3,5)\)</span> 是 <span class="arithmatex">\([1,2]\)</span>。代码里传给 <code>merge</code> 的 <code>a + l</code>、<code>a + mid</code> 是两段首元素的地址。所以 <code>merge</code> 内的左段 <code>a[0]</code> 读到原数组的 <code>a[1]</code>，右段 <code>b[0]</code> 读到原数组的 <code>a[3]</code>，两段都可以从下标 <span class="arithmatex">\(0\)</span> 开始扫描</p>
 <p>递归已经数过左右两段内部的逆序对，这次只数跨两段的。左段元素在原数组中的位置都早于右段。当 <code>a[i] &gt; b[j]</code> 时，左段已排好，从 <code>a[i]</code> 到最后的数都大于 <code>b[j]</code>。这些位置共有 <code>lena - i</code> 个，所以右边这个数只取一次，就能把这批逆序对都计入</p>
