@@ -1408,7 +1408,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#quicksort-subtraction" class="md-nav__link">
     <span class="md-ellipsis">
       先化简再迭代：快速排序的平均比较次数
     </span>
@@ -1417,7 +1417,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       递归树：按层算当前调用做的事
     </span>
@@ -1427,7 +1427,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       平衡的归并递归树
     </span>
@@ -1436,7 +1436,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       不平衡递归树怎么数
     </span>
@@ -1445,7 +1445,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       同样每次分两支，汉诺塔为什么长得快得多？
     </span>
@@ -1464,7 +1464,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       主定理
     </span>
@@ -1506,7 +1506,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       本讲小结
     </span>
@@ -1515,7 +1515,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       扩展练习
     </span>
@@ -1734,26 +1734,44 @@ U_k=U_{k-1}+1-2^{-k}
 <p>展开得 <span class="arithmatex">\(U_k=k-1+2^{-k}\)</span>，还原后 <span class="arithmatex">\(W(n)=n\log_2 n-n+1\)</span>。这个换元同时消掉了递归分支数带来的系数 <span class="arithmatex">\(2\)</span></p>
 <p>其中 <span class="arithmatex">\(U_0=0\)</span>。逐项展开时，常数 <span class="arithmatex">\(1\)</span> 一共加了 <span class="arithmatex">\(k\)</span> 次，被减去的量是 <span class="arithmatex">\(\sum_{j=1}^k2^{-j}=1-2^{-k}\)</span>，所以得到 <span class="arithmatex">\(U_k=k-(1-2^{-k})\)</span>。也可以直接用 <span class="arithmatex">\(n=8\)</span> 检查。规模为 <span class="arithmatex">\(2\)</span>、<span class="arithmatex">\(4\)</span> 和 <span class="arithmatex">\(8\)</span> 的合并分别最多比较 <span class="arithmatex">\(1\)</span>、<span class="arithmatex">\(3\)</span>、<span class="arithmatex">\(7\)</span> 次，整棵树上这三种规模分别出现 <span class="arithmatex">\(4\)</span>、<span class="arithmatex">\(2\)</span>、<span class="arithmatex">\(1\)</span> 次，总共 <span class="arithmatex">\(4+6+7=17\)</span>，和 <span class="arithmatex">\(8\log_2 8-8+1\)</span> 一致</p>
 <p>课件也直接把 <span class="arithmatex">\(W(2^k)\)</span> 展开。每一层中子问题的大小减半，个数翻倍，所以每层增加的比较次数依次为 <span class="arithmatex">\(2^k-1,2^k-2,2^k-4,\ldots\)</span>。这个过程和上面求 <span class="arithmatex">\(U_k\)</span> 一样，都在把每一层新增的量加起来。</p>
-<h3 id="_11">先化简再迭代：快速排序的平均比较次数<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=74">课件第 55–62 页</a></p>
-<p>设键互异，按课件的方式选首元素为枢轴。若输入的排列均匀随机，枢轴最后落到第 <span class="arithmatex">\(1,\ldots,n\)</span> 个位置的概率各为 <span class="arithmatex">\(1/n\)</span>。划分时其余每个键和枢轴各比较一次。若左边有 <span class="arithmatex">\(i\)</span> 个元素，右边就有 <span class="arithmatex">\(n-1-i\)</span> 个，因此每种枢轴秩对应的总期望是 <span class="arithmatex">\(n-1+C_i+C_{n-1-i}\)</span>。把 <span class="arithmatex">\(n\)</span> 种情况平均，可得</p>
+<h3 id="quicksort-subtraction">先化简再迭代：快速排序的平均比较次数<a class="headerlink" href="#quicksort-subtraction" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=74">课件第 55–59 页 · 按最终位置求平均</a></p>
+<p>设键互异，输入的所有排列等可能，取首元素为枢轴。用 <span class="arithmatex">\(T(n)\)</span> 表示排序 <span class="arithmatex">\(n\)</span> 个数的平均比较次数。枢轴最终排第 <span class="arithmatex">\(r\)</span> 时，左边有 <span class="arithmatex">\(r-1\)</span> 个数，右边有 <span class="arithmatex">\(n-r\)</span> 个数。课件按每个其余元素都与枢轴比较一次来计数，本轮划分要 <span class="arithmatex">\(n-1\)</span> 次比较。</p>
+<p>例如 <span class="arithmatex">\(n=3\)</span> 时，枢轴排第一或第三，剩下两个数还要再比一次。枢轴排第二，两边各一个数就结束了。三种情况等可能，所以 <span class="arithmatex">\(T(3)=(3+2+3)/3=8/3\)</span>。</p>
+<p>把 <span class="arithmatex">\(n\)</span> 种情况的左右递归代价分别加起来，每一列都包含 <span class="arithmatex">\(T(0),\ldots,T(n-1)\)</span> 各一次。<span class="arithmatex">\(T(0)=0\)</span>，于是得到与<a href="../04-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%B8%80/#quicksort-average">第 4 讲第 30–31 页</a>相同的递推式。</p>
 <div class="arithmatex">\[
-C_n=n-1+\frac{2}{n}\sum_{i=0}^{n-1}C_i,
-\qquad C_0=C_1=0
+T(n)=\frac{2}{n}\sum_{k=1}^{n-1}T(k)+n-1,\qquad T(0)=T(1)=0.
 \]</div>
-<p>例如 <span class="arithmatex">\(n=3\)</span> 时，当前划分总比较 <span class="arithmatex">\(2\)</span> 次。枢轴排第一或第三时还剩一个规模为 <span class="arithmatex">\(2\)</span> 的子问题，要再比 <span class="arithmatex">\(1\)</span> 次。排中间时左右都是单个元素，直接结束。三种秩等概率，所以 <span class="arithmatex">\(C_3=(3+2+3)/3=8/3\)</span>。递推式前面的 <span class="arithmatex">\(2/n\)</span> 来自两边子问题的规模在求和时各遍历一次 <span class="arithmatex">\(0,\ldots,n-1\)</span></p>
-<p>先乘 <span class="arithmatex">\(n\)</span> 去掉分母，再减去规模 <span class="arithmatex">\(n-1\)</span> 对应的式子。两道累加和之间只差 <span class="arithmatex">\(C_{n-1}\)</span></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=79">课件第 60–62 页 · Simplification via Subtraction</a></p>
+<p><strong>第 60 页，先去掉分母，再把规模减一。</strong> 写成两行，可以直接看出哪些项会抵消。</p>
 <div class="arithmatex">\[
-nC_n-(n-1)C_{n-1}
-=2C_{n-1}+2(n-1)
+\begin{aligned}
+nT(n)&amp;=2\sum_{k=1}^{n-1}T(k)+n(n-1),\\
+(n-1)T(n-1)&amp;=2\sum_{k=1}^{n-2}T(k)+(n-1)(n-2).
+\end{aligned}
 \]</div>
-<p>移项、两边除以 <span class="arithmatex">\(n(n+1)\)</span> 后</p>
+<p><strong>第 61 页，上式减下式。</strong> 两个和式里从 <span class="arithmatex">\(T(1)\)</span> 到 <span class="arithmatex">\(T(n-2)\)</span> 都消掉，只剩 <span class="arithmatex">\(2T(n-1)\)</span>。另外两项提取公因子 <span class="arithmatex">\(n-1\)</span> 后得到 <span class="arithmatex">\((n-1)[n-(n-2)]=2(n-1)\)</span>。</p>
 <div class="arithmatex">\[
-\frac{C_n}{n+1}-\frac{C_{n-1}}n
-=\frac{2(n-1)}{n(n+1)}
+\begin{aligned}
+nT(n)-(n-1)T(n-1)&amp;=2T(n-1)+2(n-1),\\
+nT(n)&amp;=(n+1)T(n-1)+2(n-1).
+\end{aligned}
 \]</div>
-<p>右边是 <span class="arithmatex">\(\Theta(1/n)\)</span>，累加得到 <span class="arithmatex">\(C_n=\Theta(n\log n)\)</span>。若继续拆成 <span class="arithmatex">\(-2/n+4/(n+1)\)</span>，还能得到 <span class="arithmatex">\(C_n=2(n+1)H_n-4n\)</span></p>
-<h3 id="_12">递归树：按层算当前调用做的事<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>为什么要除以 <span class="arithmatex">\(n(n+1)\)</span>？这样下一行的左边正好能和上一行的右边抵消。</p>
+<div class="arithmatex">\[
+\frac{T(n)}{n+1}=\frac{T(n-1)}{n}+\frac{2(n-1)}{n(n+1)}.
+\]</div>
+<p><strong>第 62 页，逐项迭代到 <span class="arithmatex">\(T(1)\)</span>。</strong> 最后一项为 <span class="arithmatex">\(\Theta(1/(n+1))\)</span>，展开后出现调和级数。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\frac{T(n)}{n+1}
+&amp;=\frac{T(1)}{2}+\sum_{k=2}^{n}\frac{2(k-1)}{k(k+1)}\\
+&amp;=\Theta\left(\frac1{n+1}+\frac1n+\cdots+\frac13\right)
+=\Theta(\log n).
+\end{aligned}
+\]</div>
+<p>最后乘回 <span class="arithmatex">\(n+1\)</span>，得到 <span class="arithmatex">\(T(n)=\Theta(n\log n)\)</span>。若要精确值，把求和项拆成 <span class="arithmatex">\(-2/k+4/(k+1)\)</span> 再求和，得到 <span class="arithmatex">\(T(n)=2(n+1)H_n-4n\)</span>，其中 <span class="arithmatex">\(H_n=\sum_{k=1}^n 1/k\)</span>。</p>
+<h3 id="_11">递归树：按层算当前调用做的事<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=83">课件第 64–74 页</a></p>
 <p>用开头的四个元素画树，根结点只记最后合并的 <span class="arithmatex">\(3\)</span> 次比较，左右孩子各记 <span class="arithmatex">\(1\)</span> 次，三个结点合计 <span class="arithmatex">\(5\)</span> 次。一般写成 <span class="arithmatex">\(T(n)=aT(n/b)+f(n)\)</span> 时，<span class="arithmatex">\(a\)</span> 是每次调用分出的子问题数，<span class="arithmatex">\(n/b\)</span> 是每个子问题的大小，<span class="arithmatex">\(f(n)\)</span> 是当前调用直接做的工作。以 <span class="arithmatex">\(n=b^k\)</span> 为例，可以逐层数结点和比较次数</p>
 <table>
@@ -1785,7 +1803,7 @@ nC_n-(n-1)C_{n-1}
 T(n)=a^jT(n/b^j)+\sum_{i=0}^{j-1}a^i f(n/b^i).
 \]</div>
 <p>例如取 <span class="arithmatex">\(j=2\)</span>，两个已经展开的深度分别贡献 <span class="arithmatex">\(f(n)\)</span> 和 <span class="arithmatex">\(af(n/b)\)</span>，仍带有 <span class="arithmatex">\(T\)</span> 的那一项 <span class="arithmatex">\(a^2T(n/b^2)\)</span> 对应深度 <span class="arithmatex">\(2\)</span> 的全部子树。等到 <span class="arithmatex">\(j=k\)</span> 再代入 <span class="arithmatex">\(T(1)\)</span>，这样每个结点的工作只加一次</p>
-<h4 id="_13">平衡的归并递归树<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<h4 id="_12">平衡的归并递归树<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
 <p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf" data-slide-page="89" data-slide-crop="0.13,0.145,0.868,0.87">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=89" aria-label="右边红框逐层写出归并比较次数的上界，底层长度为 1 的数组无需比较">查看课件原图</a></p>
 <figcaption>右边红框逐层写出归并比较次数的上界，底层长度为 1 的数组无需比较</figcaption>
@@ -1839,7 +1857,7 @@ T(n)=a^jT(n/b^j)+\sum_{i=0}^{j-1}a^i f(n/b^i).
 </table>
 <p>所以 <span class="arithmatex">\(T(8)=7+6+4=17\)</span>。如果你填第二行时写成了 <span class="arithmatex">\(2T(4)\)</span>，下面两行就已经算在里面了，再加一次会重复。<strong>按层加的时候，每个结点只写自己动手做的那一部分。</strong></p>
 <p>有些递归每到一个叶结点仍要做常数次操作，可以像前面表格一样，把每片叶子的初值乘上叶子数，再加到内部结点的和里。</p>
-<h4 id="_14">不平衡递归树怎么数<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
+<h4 id="_13">不平衡递归树怎么数<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
 <p>若左右子问题的比例不相同，也可以直接看树。例如</p>
 <div class="arithmatex">\[
 T(n)=T(n/3)+T(2n/3)+\Theta(n)
@@ -1852,7 +1870,7 @@ T(n)=T(n/3)+T(2n/3)+\Theta(n)
 <p>先按图里的比例求界，结点规模降到 <span class="arithmatex">\(1\)</span> 或更小就停止。深度 <span class="arithmatex">\(1\)</span> 的两个规模相加是 <span class="arithmatex">\(n/3+2n/3=n\)</span>，深度 <span class="arithmatex">\(2\)</span> 的四个规模相加也是 <span class="arithmatex">\(n\)</span>。只要一层仍完整，每个父结点把自己的规模全部分给孩子，规模和就仍是 <span class="arithmatex">\(n\)</span>。提前终止的分支会使后面某层的规模和变小</p>
 <p>最长路径一直选 <span class="arithmatex">\(2m/3\)</span> 的子问题，经过 <span class="arithmatex">\(\lceil\log_{3/2}n\rceil\)</span> 层到底。每层的非叶工作是 <span class="arithmatex">\(O(n)\)</span>，叶结点的规模都大于 <span class="arithmatex">\(1/3\)</span>，而所有叶结点规模之和为 <span class="arithmatex">\(n\)</span>，所以叶子另有 <span class="arithmatex">\(O(n)\)</span> 的基本情况代价。合起来给出 <span class="arithmatex">\(O(n\log n)\)</span></p>
 <p>最短路径一直选 <span class="arithmatex">\(m/3\)</span> 的子问题，要经过 <span class="arithmatex">\(\lceil\log_3 n\rceil\)</span> 层才到底。在这之前，任意一条路径都没有到叶子。若非叶结点的线性代价从规模 <span class="arithmatex">\(m_0\)</span> 开始成立，只取满足 <span class="arithmatex">\(n/3^j\ge m_0\)</span> 的完整层。这些层仍有 <span class="arithmatex">\(\Theta(\log n)\)</span> 层，每层代价为 <span class="arithmatex">\(\Theta(n)\)</span>，相加得到 <span class="arithmatex">\(\Omega(n\log n)\)</span>。例如 <span class="arithmatex">\(n=81\)</span> 且按图中每个结点的规模计算工作量时，最快路径是 <span class="arithmatex">\(81\to27\to9\to3\to1\)</span>，所以深度 <span class="arithmatex">\(0,1,2,3\)</span> 四层都完整。最长路径要到深度 <span class="arithmatex">\(11\)</span> 才停止</p>
-<h4 id="_15">同样每次分两支，汉诺塔为什么长得快得多？<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<h4 id="_14">同样每次分两支，汉诺塔为什么长得快得多？<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
 <p>把<a href="../04-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%B8%80/">第 4 讲的汉诺塔</a>也画成树，按移动次数计，<span class="arithmatex">\(H(1)=1\)</span>，<span class="arithmatex">\(H(n)=2H(n-1)+1\)</span>。以 4 个盘为例，根自己移动一次最大盘，深度 1 有两个三盘问题，各移动一次自己的最大盘。深度 2 有四个两盘问题，各移动一次。深度 3 落到八个单盘问题，每个直接移动一次。共 <span class="arithmatex">\(1+2+4+8=15\)</span> 次。</p>
 <table>
 <thead>
@@ -1886,7 +1904,7 @@ T(n)=T(n/3)+T(2n/3)+\Theta(n)
 </tbody>
 </table>
 <p>汉诺塔同样能用递归树，逐层相加得到 <span class="arithmatex">\(H(n)=\sum_{j=0}^{n-1}2^j=2^n-1\)</span>。但若要把 <span class="arithmatex">\(n-1\)</span> 写成 <span class="arithmatex">\(n/b\)</span>，就要令 <span class="arithmatex">\(b=n/(n-1)\)</span>，它随着 <span class="arithmatex">\(n\)</span> 改变。下一节的主定理要求 <span class="arithmatex">\(b\)</span> 是固定常数，所以不能看到两次递归就把 <span class="arithmatex">\(a=b=2\)</span> 填进去。</p>
-<h2 id="_16">主定理<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_15">主定理<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=95">课件第 76–96 页</a></p>
 <p>假设每次恰好分出 <span class="arithmatex">\(a\)</span> 个同样大的子问题，规模各缩小为原来的 <span class="arithmatex">\(1/b\)</span>。如果从 <span class="arithmatex">\(n\)</span> 一直除以 <span class="arithmatex">\(b\)</span> 直到 <span class="arithmatex">\(1\)</span>，要走 <span class="arithmatex">\(\log_b n\)</span> 层，最下面共有 <span class="arithmatex">\(a^{\log_b n}=n^{\log_b a}\)</span> 个叶子。因此主定理拿 <span class="arithmatex">\(n^{\log_b a}\)</span> 和每次调用直接做的 <span class="arithmatex">\(f(n)\)</span> 比较，以判断工作主要堆在哪几层。</p>
 <p>令 <span class="arithmatex">\(p=\log_b a\)</span>。对 <span class="arithmatex">\(a\ge1,b&gt;1\)</span> 为常数、<span class="arithmatex">\(f(n)\)</span> 非负、基本情况代价为正常数的递推 <span class="arithmatex">\(T(n)=aT(n/b)+f(n)\)</span>，三种基本情况为</p>
@@ -1985,10 +2003,10 @@ n\,[k+(k-1)+\cdots+1]=\frac{nk(k+1)}2.
 <p>例如 <span class="arithmatex">\(n=8\)</span> 时，三层分别做 <span class="arithmatex">\(24,16,8\)</span> 单位的非叶工作，另加 <span class="arithmatex">\(8T(1)\)</span></p>
 <p>反过来也要小心。<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=107">第 88 页的简写</a>把第一种情况写成了 <span class="arithmatex">\(f(n)=o(n^p)\)</span>，做题时仍应核对第 77 页的多项式间隔。取 <span class="arithmatex">\(T(n)=2T(n/2)+n/\log_2 n\)</span>，在 <span class="arithmatex">\(n=1\)</span> 直接返回常数。虽然 <span class="arithmatex">\(f(n)=o(n)\)</span>，但 <span class="arithmatex">\(n=2^k\)</span> 时第 <span class="arithmatex">\(j\)</span> 层代价是 <span class="arithmatex">\(n/(k-j)\)</span>，全部非叶层求和为 <span class="arithmatex">\(n(1/k+1/(k-1)+\cdots+1)=nH_k\)</span>，总时间为 <span class="arithmatex">\(\Theta(n\log\log n)\)</span>。仅凭比值趋于 0 就套第一种情况，会少算这个因子。</p>
 <p>同样，子问题分别是 <span class="arithmatex">\(n/3\)</span> 和 <span class="arithmatex">\(2n/3\)</span> 时，没有统一的 <span class="arithmatex">\(n/b\)</span>，可以沿用上面递归树的上下界计算。</p>
-<h2 id="_17">本讲小结<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<h2 id="_16">本讲小结<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%203%20-%20Series_Summation_and_Recurrence_Relation.pdf#page=116">课件第 97 页</a></p>
 <p>面对循环，先把每一轮的工作写成一个和式。面对递归，先写清初值、子问题规模和本层额外工作。能直接展开就逐层相加，出现累加项可以尝试相邻两式相减。想看哪一层最费时就画递归树。最后检查子问题是否等规模、额外工作是否满足条件，再决定能否套主定理。</p>
-<h2 id="_18">扩展练习<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<h2 id="_17">扩展练习<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <h3 id="poj-1064">POJ 1064 切绳子，为什么最后输出 right<a class="headerlink" href="#poj-1064" title="Permanent link">&para;</a></h3>
 <p>本讲的二分查找直接比较有序键。这里用二分定位「能切够」变成「切不够」的分界点。</p>
 <p>给你四根电缆，长 <code>8.02、7.43、4.57、5.39</code> 米，至少要切出 11 段等长的电缆。每段最长能有多少米？先猜 2 米，再试试多加 1 厘米会怎样</p>

@@ -1459,6 +1459,15 @@
 
 </li>
 
+          <li class="md-nav__item">
+  <a href="#quicksort-average" class="md-nav__link">
+    <span class="md-ellipsis">
+      快速排序的平均情况（Average-Case Complexity）
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
 
@@ -2312,7 +2321,7 @@ W(n)=n\log_2 n-n+1.
 <td>4</td>
 <td><span class="arithmatex">\(j=7\)</span>，16</td>
 <td><span class="arithmatex">\(i=8\)</span>，86</td>
-<td><span class="arithmatex">\(i\ge j\)</span>，返回 7，停止内部交换</td>
+<td><span class="arithmatex">\(i&gt;j\)</span>，返回 7，停止内部交换</td>
 </tr>
 </tbody>
 </table>
@@ -2331,17 +2340,132 @@ W(n)=n\log_2 n-n+1.
 </figure>
 
 <p>最短路径约有 <span class="arithmatex">\(\log_{10} n\)</span> 层，最长约有 <span class="arithmatex">\(\log_{10/9} n\)</span> 层。前者给出整层都在工作的层数下界，后者给出总层数上界，每层工作量至多为线性。两者只差常数倍，所以固定比例 <span class="arithmatex">\(1:9\)</span> 的总时间仍为 <span class="arithmatex">\(\Theta(n\log n)\)</span>。若比例随规模变成 <span class="arithmatex">\(1:(n-1)\)</span>，长路每次只少常数个，这个论证就失效了。</p>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=38">课件第 30–31 页 · 平均情况</a></p>
-<p><strong>枢轴落到每个名次的概率相同。</strong> 先拿 <span class="arithmatex">\(n=4\)</span> 看求和式的每一项。若枢轴是第 1、2、3、4 小，去掉它之后，左右规模依次为 <span class="arithmatex">\((0,3),(1,2),(2,1),(3,0)\)</span>。每个规模都出现两次，故</p>
+<h4 id="quicksort-average">快速排序的平均情况（Average-Case Complexity）<a class="headerlink" href="#quicksort-average" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=38">课件第 30 页 · 按首元素的最终位置分类</a></p>
+<p>设 <span class="arithmatex">\(n\)</span> 个元素互不相同，输入的所有排列等可能。取首元素 <span class="arithmatex">\(x\)</span> 作枢轴，它最终出现在第 <span class="arithmatex">\(1,2,\ldots,n\)</span> 个位置的概率都是 <span class="arithmatex">\(1/n\)</span>。按课件的计数方式，记 <span class="arithmatex">\(T(n)\)</span> 为排序 <span class="arithmatex">\(n\)</span> 个元素的平均比较次数，<span class="arithmatex">\(T(0)=T(1)=0\)</span>。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="38" data-slide-crop="0.043,0.169,0.958,0.856">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=38" aria-label="第 30 页。每行对应枢轴的一个最终位置，左列从 T(0) 递增，右列从 T(n−1) 递减">查看课件原图</a>
+<figcaption>第 30 页。每行对应枢轴的一个最终位置，左列从 T(0) 递增，右列从 T(n−1) 递减</figcaption>
+</figure>
+
+<p><strong>先看每一行。</strong> 上面演示里的 27 放在下标 7，换成这页从 1 开始的编号，就是第 8 个位置。总共 13 个数，左边 7 个，右边 5 个。按本页的平均情况模型，这一类输入的两次递归代价为 <span class="arithmatex">\(T(7)+T(5)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">首元素最终的位置</th>
+<th style="text-align: right;">左子问题</th>
+<th style="text-align: right;">右子问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(0)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(n-1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(1)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(n-2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(r\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(r-1)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(n-r)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(\vdots\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(n-1\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(n-2)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;"><span class="arithmatex">\(n\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(n-1)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(0)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>再竖着看两列。</strong> 第 30 页两行红字分别算了两笔账。</p>
+<ul>
+<li><strong>The cost of all subproblems</strong>。左列从 <span class="arithmatex">\(T(0)\)</span> 加到 <span class="arithmatex">\(T(n-1)\)</span>，右列倒着再加一遍。去掉两个值为 0 的 <span class="arithmatex">\(T(0)\)</span>，两列合计 <span class="arithmatex">\(2\bigl(T(1)+T(2)+\cdots+T(n-1)\bigr)\)</span>。这是把 <span class="arithmatex">\(n\)</span> 种情况加起来的总和，还没有取平均。</li>
+<li><strong>The cost of partition</strong>。每种情况都要把其余 <span class="arithmatex">\(n-1\)</span> 个元素与枢轴比较。平均后这部分仍是 <span class="arithmatex">\(\frac{n(n-1)}{n}=n-1\)</span>。</li>
+</ul>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=39">课件第 31 页 · 写成递推式</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="39" data-slide-crop="0.055,0.132,0.779,0.904">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=39" aria-label="第 31 页。第一式把两列放进同一个求和号，第二式合并两列，最后用错位相减">查看课件原图</a>
+<figcaption>第 31 页。第一式把两列放进同一个求和号，第二式合并两列，最后用错位相减</figcaption>
+</figure>
+
+<p>按 PPT 的写法，先对两列子问题的代价取平均，再加上本轮划分的比较次数。</p>
 <div class="arithmatex">\[
-C_4=3+\frac{(C_0+C_3)+(C_1+C_2)+(C_2+C_1)+(C_3+C_0)}4.
+T(n)=\frac{1}{n}\sum_{k=1}^{n-1}\bigl(T(k)+T(n-k)\bigr)+n-1
 \]</div>
-<p>一般地，固定首元素并假设互异元素的输入排列均匀随机，或每轮均匀随机选择一个枢轴，都能得到下面的递推。这里 <span class="arithmatex">\(j\)</span> 表示<strong>左边已有几个元素</strong>，左右规模之和一定是 <span class="arithmatex">\(n-1\)</span>。</p>
 <div class="arithmatex">\[
-C_n=n-1+\frac1n\sum_{j=0}^{n-1}(C_j+C_{n-1-j})
-=n-1+\frac2n\sum_{j=0}^{n-1}C_j,\qquad C_0=C_1=0.
+T(n)=\frac{2}{n}\sum_{k=1}^{n-1}T(k)+n-1,\qquad T(1)=0
 \]</div>
-<p>第 31 页第一行的求和下标与第 30 页的枚举不一致，上面按第 30 页逐项列出的两侧规模来写。把等式乘以 <span class="arithmatex">\(n\)</span>，再减去规模为 <span class="arithmatex">\(n-1\)</span> 的对应等式，得到 <span class="arithmatex">\(nC_n=(n+1)C_{n-1}+2(n-1)\)</span>。两边除以 <span class="arithmatex">\(n(n+1)\)</span> 后就能逐项累加，详见<a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/">第 3 讲的错位相减</a>，结果为 <span class="arithmatex">\(\Theta(n\log n)\)</span>。普通递归实现的调用栈在平衡时为 <span class="arithmatex">\(\Theta(\log n)\)</span>，一路偏向一边时为 <span class="arithmatex">\(\Theta(n)\)</span>。</p>
+<p><strong>为什么第 30 页两边规模加起来是 <span class="arithmatex">\(n-1\)</span>，第 31 页却能写 <span class="arithmatex">\(T(k)+T(n-k)\)</span>？</strong></p>
+<p>拿 <span class="arithmatex">\(n=4\)</span> 来看。先按第 30 页排好四行，再分别删去两列中的 <span class="arithmatex">\(T(0)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">枢轴位置</th>
+<th style="text-align: right;">左列</th>
+<th style="text-align: right;">右列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"><span class="arithmatex">\(T(0)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><span class="arithmatex">\(T(1)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><span class="arithmatex">\(T(2)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><span class="arithmatex">\(T(3)\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(T(0)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>左列删的是第一项，右列删的是最后一项。把各自剩下的三项重新对齐，就得到</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\text{左列}&amp;\quad T(1)+T(2)+T(3),\\
+\text{右列}&amp;\quad T(3)+T(2)+T(1).
+\end{aligned}
+\]</div>
+<p>现在第一个括号是 <span class="arithmatex">\(T(1)+T(3)\)</span>。其中 <span class="arithmatex">\(T(1)\)</span> 来自原表第 2 行，<span class="arithmatex">\(T(3)\)</span> 来自原表第 1 行。<strong>这里的 <span class="arithmatex">\(k\)</span> 是删掉零项后重新编号的求和下标，已经不表示枢轴的位置。</strong> 重新配对不改变总和，取平均仍然除以原来的 4 种情况。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+T(4)&amp;=\frac{1}{4}\bigl[(T(1)+T(3))+(T(2)+T(2))+(T(3)+T(1))\bigr]+3\\
+    &amp;=\frac{2}{4}\bigl(T(1)+T(2)+T(3)\bigr)+3\\
+    &amp;=\frac{2}{4}\left(0+1+\frac{8}{3}\right)+3=\frac{29}{6}.
+\end{aligned}
+\]</div>
+<p>最后按第 31 页的提示，将 <span class="arithmatex">\(nT(n)\)</span> 和 <span class="arithmatex">\((n-1)T(n-1)\)</span> 相减，消掉重复的求和项，得到</p>
+<div class="arithmatex">\[
+nT(n)=(n+1)T(n-1)+2(n-1).
+\]</div>
+<p>两边除以 <span class="arithmatex">\(n(n+1)\)</span>，再逐项累加，得到 <span class="arithmatex">\(T(n)=\Theta(n\log n)\)</span>。完整的<a href="../03-%E7%BA%A7%E6%95%B0%E6%B1%82%E5%92%8C%E4%B8%8E%E9%80%92%E6%8E%A8%E5%85%B3%E7%B3%BB/#quicksort-subtraction">错位相减推导</a>对应第 3 讲第 60–62 页。普通递归实现的调用栈在平衡时为 <span class="arithmatex">\(\Theta(\log n)\)</span>，一路偏向一边时为 <span class="arithmatex">\(\Theta(n)\)</span>。</p>
 <h3 id="_9">补充实现 · 有重复值时，用三路划分分出整个等值段<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>以下是便于处理重复键的三路原地划分，区间用左闭右开。循环不变量为 <span class="arithmatex">\([l,lt)\)</span> 小于 <span class="arithmatex">\(p\)</span>，<span class="arithmatex">\([lt,i)\)</span> 等于 <span class="arithmatex">\(p\)</span>，<span class="arithmatex">\([i,gt)\)</span> 待处理，<span class="arithmatex">\([gt,r)\)</span> 大于 <span class="arithmatex">\(p\)</span></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>partition(A, l, r, p):
