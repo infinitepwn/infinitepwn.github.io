@@ -1522,6 +1522,21 @@
     </span>
   </a>
 
+    <nav class="md-nav" aria-label="偶数先配对，奇数先处理落单者">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#chip-even-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      偶数个芯片的分治正确性证明
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
 
           <li class="md-nav__item">
@@ -2630,40 +2645,46 @@ nT(n)=(n+1)T(n-1)+2(n-1).
 </ol>
 <p>两种办法都可能每轮只丢一两枚。要把总次数降到线性，课件接下来换成一轮至少消去一半的办法。</p>
 <h3 id="_13">偶数先配对，奇数先处理落单者<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=54">课件第 40–41 页</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=54">课件第 40 页 · 配对与淘汰规则</a></p>
 <p>先假设 <span class="arithmatex">\(n\)</span> 为偶数。把芯片两两配对，每对做一次互测。双方都说好就任选一枚进入下一轮，其余情况整对丢弃。每轮只需要读报告，下面的真实身份用于证明。</p>
-<table>
-<thead>
-<tr>
-<th>配对的真实情况</th>
-<th style="text-align: right;">对数</th>
-<th>互测报告</th>
-<th>下一轮</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>好、好</td>
-<td style="text-align: right;"><span class="arithmatex">\(u\)</span></td>
-<td>一定互称好</td>
-<td>恰有 <span class="arithmatex">\(u\)</span> 枚好芯片</td>
-</tr>
-<tr>
-<td>好、坏</td>
-<td style="text-align: right;"><span class="arithmatex">\(v\)</span></td>
-<td>至少有一方报告坏</td>
-<td>一枚不留</td>
-</tr>
-<tr>
-<td>坏、坏</td>
-<td style="text-align: right;"><span class="arithmatex">\(w\)</span></td>
-<td>任意</td>
-<td>最多 <span class="arithmatex">\(w\)</span> 枚坏芯片</td>
-</tr>
-</tbody>
-</table>
-<p>配对前有 <span class="arithmatex">\(2u+v\)</span> 枚好芯片、<span class="arithmatex">\(2w+v\)</span> 枚坏芯片。由 <span class="arithmatex">\(2u+v&gt;2w+v\)</span> 得 <span class="arithmatex">\(u&gt;w\)</span>。配对后好芯片严格过半，至少还剩一枚，所以能把剩余芯片继续交给同一个函数。</p>
-<p><strong>用 8 枚芯片试一次。</strong> 假设配成两对好好、一对好坏和一对坏坏。原来有 5 好 3 坏。即使最后一对互相包庇，留下的也只有 2 好 1 坏。若这一对互相指责，剩下的就全是好的。</p>
+<h4 id="chip-even-proof">偶数个芯片的分治正确性证明<a class="headerlink" href="#chip-even-proof" title="Permanent link">&para;</a></h4>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=55">课件第 41 页 · Correctness of Divide-and-Conquer Algorithm</a></p>
+<p><strong>Claim（命题）</strong>　当 <span class="arithmatex">\(n\)</span> 为偶数时，完成一整轮互测和淘汰后，剩下的好芯片至少比坏芯片多一枚。</p>
+<div class="arithmatex">\[
+\#(\text{good chips})-\#(\text{bad chips})\ge 1.
+\]</div>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="55" data-slide-crop="0.012,0.02,0.985,0.856">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=55" aria-label="第 41 页。好好有 i 组，好坏有 j 组，坏坏有 k 组。用测试前的数量关系证明一轮后好芯片仍占多数">查看课件原图</a>
+<figcaption>第 41 页。好好有 i 组，好坏有 j 组，坏坏有 k 组。用测试前的数量关系证明一轮后好芯片仍占多数</figcaption>
+</figure>
+
+<p><strong>Proof（证明）</strong>　按两枚芯片的真实好坏分三种情况。<span class="arithmatex">\(i,j,k\)</span> 数的是<strong>组数</strong>，每组有两枚芯片。实际操作时只看互测报告，证明时才把各组的真实情况分开数。</p>
+<ol>
+<li><strong>Both are good（<span class="arithmatex">\(i\)</span> 组）</strong>。两枚都好，双方一定都说对方好。每组随机留一枚，恰好留下 <span class="arithmatex">\(i\)</span> 枚好芯片。</li>
+<li><strong>One is good, one is bad（<span class="arithmatex">\(j\)</span> 组）</strong>。好芯片一定会指出另一枚是坏的，不可能出现双方都说好的报告。每组两枚全丢，一共丢掉 <span class="arithmatex">\(j\)</span> 枚好芯片和 <span class="arithmatex">\(j\)</span> 枚坏芯片。</li>
+<li><strong>Both are bad（<span class="arithmatex">\(k\)</span> 组）</strong>。两枚都坏，可能互相包庇，也可能有人报坏。互相说好就随机留一枚，否则两枚全丢，所以至多留下 <span class="arithmatex">\(k\)</span> 枚坏芯片。</li>
+</ol>
+<p><strong>一轮测试后</strong>，好芯片只来自第 1 类，坏芯片只可能来自第 3 类。因此</p>
+<div class="arithmatex">\[
+\#(\text{good chips})=i,\qquad
+\#(\text{bad chips})\le k.
+\]</div>
+<p><strong>再看测试前</strong>。第 1 类每组有两枚好芯片，第 2 类每组各有一好一坏，第 3 类每组有两枚坏芯片。按 PPT 把总数和好坏数量关系列在一起。</p>
+<div class="arithmatex">\[
+\left.
+\begin{aligned}
+2i+2j+2k&amp;=n &amp;&amp;\text{测试前的芯片总数}\\
+2i+j&amp;&gt;2k+j &amp;&amp;\text{好芯片多于坏芯片}
+\end{aligned}
+\right\}
+\Longrightarrow i&gt;k.
+\]</div>
+<p>第二行两边同时减去 <span class="arithmatex">\(j\)</span>，得到 <span class="arithmatex">\(2i&gt;2k\)</span>。由于 <span class="arithmatex">\(i,k\)</span> 都是整数，<span class="arithmatex">\(i-k\ge 1\)</span>。代回一轮后的计数，得到</p>
+<div class="arithmatex">\[
+\#(\text{good chips})-\#(\text{bad chips})\ge i-k\ge 1.
+\]</div>
+<p><strong>每对好芯片都丢掉一枚，为什么还能占多数？</strong> 好坏混合的组同时丢掉一好一坏，好坏之差不变。剩下的同类配对里，好好有 <span class="arithmatex">\(i\)</span> 组，坏坏只有 <span class="arithmatex">\(k\)</span> 组。即使每组坏坏也都保住一枚，仍然是好好组更多。课件保证的是<strong>整轮结束时</strong>的数量关系。</p>
+<p>例如 8 枚芯片配成 <span class="arithmatex">\(i=2,j=1,k=1\)</span>。测试前有 <span class="arithmatex">\(2\times2+1=5\)</span> 枚好芯片、<span class="arithmatex">\(2\times1+1=3\)</span> 枚坏芯片。若先处理两组好好，暂时只剩 3 好 3 坏。再处理好坏组，变成 2 好 2 坏。最后处理坏坏组，最多只留一枚坏芯片，整轮结束时就是 <strong>2 好 1 坏或 2 好 0 坏</strong>。这时才把剩余芯片交给下一次递归。</p>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=56">课件第 42 页</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf" data-slide-page="56" data-slide-crop="0.1598536,0.2082353,0.8502557,0.6149067">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%204%20-%20Divide_and_Conquer%20%28I%29.pdf#page=56" aria-label="奇数枚芯片两两配对，最右侧的落单芯片单独测试">查看课件原图</a>
