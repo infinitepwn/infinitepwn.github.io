@@ -1357,27 +1357,54 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#1314" class="md-nav__link">
     <span class="md-ellipsis">
-      先照竖式分块，为什么没有加快
+      第 13–14 页 · 整数加减与乘法
     </span>
   </a>
 
 </li>
 
           <li class="md-nav__item">
-  <a href="#karatsuba" class="md-nav__link">
+  <a href="#1516" class="md-nav__link">
     <span class="md-ellipsis">
-      从高斯的复数乘法到 Karatsuba
+      第 15–16 页 · 第一次分治
     </span>
   </a>
 
 </li>
 
           <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#17-gausss-trick" class="md-nav__link">
     <span class="md-ellipsis">
-      子问题规模为什么可以按折半算
+      第 17 页 · Gauss’s Trick
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#1819-karatsubas-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 18–19 页 · Karatsuba’s Algorithm
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#20-theory" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 20 页 · Theory
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#21-some-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 21 页 · Some Notes
     </span>
   </a>
 
@@ -1389,7 +1416,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       矩阵乘法：八次块乘法变七次
     </span>
@@ -1422,7 +1449,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       多项式的表示与乘法
     </span>
@@ -1432,7 +1459,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       系数表示：单点求值与卷积
     </span>
@@ -1441,7 +1468,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       点值表示：已知同一组点的值，可以直接逐点相乘
     </span>
@@ -1474,7 +1501,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       把八个系数分成两组之后，还剩几个点要算
     </span>
@@ -1483,7 +1510,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       第一次尝试为什么没有得到想要的递推式
     </span>
@@ -1492,7 +1519,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       为什么选单位根
     </span>
@@ -1528,7 +1555,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       手算一次多项式乘法
     </span>
@@ -1537,7 +1564,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       从复数到有限域，再回到整数乘法
     </span>
@@ -1551,7 +1578,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       分治的优化从哪里来
     </span>
@@ -1745,72 +1772,91 @@ M^5=M M^4=\begin{pmatrix}8&amp;5\\5&amp;3\end{pmatrix}.
 <p>读取右上角的 <span class="arithmatex">\(5\)</span>。第 11 页数的是算术操作，普通二阶矩阵乘法有 4 个内积，每个用两次标量乘法，所以总乘法次数只是原递归次数的 8 倍。页末还提到对角化。若 <span class="arithmatex">\(M=PDP^{-1}\)</span>，则相邻的 <span class="arithmatex">\(P^{-1}P\)</span> 抵消，只需计算 <span class="arithmatex">\(PD^nP^{-1}\)</span>。对角线上出现含 <span class="arithmatex">\(\sqrt 5\)</span> 的数，实际用浮点数计算时要考虑舍入误差。</p>
 <h2 id="_4">大整数乘法：四次半规模乘法能不能少做一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=16">课件第 13–21 页</a></p>
-<h3 id="_5">先照竖式分块，为什么没有加快<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>课件先比较按位计算的代价。两个 <span class="arithmatex">\(n\)</span> 位数做加减时，沿各位处理进位或借位，需要 <span class="arithmatex">\(\Theta(n)\)</span> 次位操作。竖式乘法要把一个数的每一位与另一个数相乘，再加起各行部分积，因此用了 <span class="arithmatex">\(\Theta(n^2)\)</span> 次位操作</p>
-<p>对 <span class="arithmatex">\(n\)</span> 位整数按高低位拆成 <span class="arithmatex">\(x=x_HB+x_L\)</span>、<span class="arithmatex">\(y=y_HB+y_L\)</span>，其中 <span class="arithmatex">\(B=2^{\lfloor n/2\rfloor}\)</span></p>
-<p>比如课件里的 <span class="arithmatex">\(x=(1011\,0110)_2\)</span> 有八位，取 <span class="arithmatex">\(B=2^4\)</span>，则 <span class="arithmatex">\(x_H=(1011)_2\)</span>、<span class="arithmatex">\(x_L=(0110)_2\)</span>。乘 <span class="arithmatex">\(B\)</span> 就是左移四位。把 <span class="arithmatex">\(xy\)</span> 展开，最高位那项乘 <span class="arithmatex">\(B^2\)</span>，两项交叉积都乘同一个 <span class="arithmatex">\(B\)</span></p>
-<div class="arithmatex">\[
-xy=x_Hy_HB^2+(x_Hy_L+x_Ly_H)B+x_Ly_L
-\]</div>
-<p>第 15–16 页中，拆出高位用整除，低位用余数。若 <span class="arithmatex">\(m=4\)</span>，上例中 <span class="arithmatex">\(x_H=\lfloor182/16\rfloor=11\)</span>，<span class="arithmatex">\(x_L=182\bmod16=6\)</span>。同样拆开 <span class="arithmatex">\(y\)</span>，先各算一次高高、高低、低高、低低四种组合，最后依次左移 <span class="arithmatex">\(2m,m,m,0\)</span> 位，相加即可。每一层的四个调用都只处理一半位数，但连续分两层就变成了 16 个调用。</p>
-<p>直接递归计算四个乘积，得到 <span class="arithmatex">\(T(n)=4T(n/2)+\Theta(n)\)</span>，仍是平方级。中间两项只需要它们的和，因此可以复用高位积和低位积</p>
-<h3 id="karatsuba">从高斯的复数乘法到 Karatsuba<a class="headerlink" href="#karatsuba" title="Permanent link">&para;</a></h3>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=20">课件第 17–20 页</a></p>
-<p>高斯计算复数乘法用了一个可以复用的中间量。<span class="arithmatex">\((a+bi)(c+di)\)</span> 的实部为 <span class="arithmatex">\(ac-bd\)</span>，虚部为 <span class="arithmatex">\((a+b)(c+d)-ac-bd\)</span>。已经为了实部算过 <span class="arithmatex">\(ac,bd\)</span>，求虚部只需再做一次乘法。把 <span class="arithmatex">\(a,b,c,d\)</span> 依次换成 <span class="arithmatex">\(x_H,x_L,y_H,y_L\)</span>，虚部正好是大整数乘法要的交叉项。</p>
-<p>第 18 页回顾了这个问题的来历。1960 年 Kolmogorov 在研讨班提出竖式乘法可能已达到最优量级。当时 23 岁的 Karatsuba 在一周内找到了更快的方法，后来与 Ofman 于 1962 年发表。关键在于把同一个恒等式用在每一层。</p>
+<h3 id="1314">第 13–14 页 · 整数加减与乘法<a class="headerlink" href="#1314" title="Permanent link">&para;</a></h3>
+<p>对两个 <span class="arithmatex">\(n\)</span> 位整数，竖式加减法需要 <span class="arithmatex">\(\Theta(n)\)</span> 次位操作，已经达到渐近最优。</p>
+<p>竖式乘法需要 <span class="arithmatex">\(\Theta(n^2)\)</span> 次位乘法和 <span class="arithmatex">\(\Theta(n^2)\)</span> 次位加法，总计 <span class="arithmatex">\(\Theta(n^2)\)</span> 次位操作。</p>
+<h3 id="1516">第 15–16 页 · 第一次分治<a class="headerlink" href="#1516" title="Permanent link">&para;</a></h3>
+<p><strong>Divide</strong>　令 <span class="arithmatex">\(m=n/2\)</span>。将 <span class="arithmatex">\(x,y\)</span> 分成左右两半，左边为高位，右边为低位。</p>
 <div class="arithmatex">\[
 \begin{aligned}
-p&amp;=x_Hy_H,&amp;q&amp;=x_Ly_L,\\
-r&amp;=(x_H+x_L)(y_H+y_L),\\
-xy&amp;=pB^2+(r-p-q)B+q
+x_L&amp;=\lfloor x/2^m\rfloor,&amp; x_R&amp;=x\bmod 2^m,\\
+y_L&amp;=\lfloor y/2^m\rfloor,&amp; y_R&amp;=y\bmod 2^m.
 \end{aligned}
 \]</div>
-<p>以十进制的 <span class="arithmatex">\(12\times34\)</span> 为例，<span class="arithmatex">\(B=10\)</span>，<span class="arithmatex">\(p=1\cdot3=3\)</span>，<span class="arithmatex">\(q=2\cdot4=8\)</span>，<span class="arithmatex">\(r=(1+2)(3+4)=21\)</span>。中间系数为 <span class="arithmatex">\(21-3-8=10\)</span>，代回得到 <span class="arithmatex">\(300+100+8=408\)</span></p>
-<p>这就是 Karatsuba。为什么这三次乘法够用？展开 <span class="arithmatex">\(r\)</span> 会得到原式的四个乘积，减去已经算过的 <span class="arithmatex">\(p=x_Hy_H\)</span>、<span class="arithmatex">\(q=x_Ly_L\)</span>，就只剩中间需要的两项。两项交叉积各是多少可以留着不算</p>
+<p>例如 <span class="arithmatex">\(x=(\underbrace{1011}_{x_L}\,\underbrace{0110}_{x_R})_2=(1011)_2\cdot 2^4+(0110)_2\)</span>。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+xy&amp;=(2^{n/2}x_L+x_R)(2^{n/2}y_L+y_R)\\
+  &amp;=2^n x_Ly_L+2^{n/2}(x_Ly_R+x_Ry_L)+x_Ry_R.
+\end{aligned}
+\]</div>
+<p><strong>Conquer</strong>　递归计算 4 次 <span class="arithmatex">\(n/2\)</span> 位乘法。</p>
+<p><strong>Combine</strong>　通过加法和移位得到结果。</p>
+<div class="arithmatex">\[
+T(n)=\underbrace{4T(n/2)}_{\text{recursive calls}}+
+\underbrace{\Theta(n)}_{\text{add, shift}}
+\quad\Rightarrow\quad T(n)=\Theta(n^2).
+\]</div>
+<p>子问题太多，时间复杂度与竖式乘法相同。</p>
+<h3 id="17-gausss-trick">第 17 页 · Gauss’s Trick<a class="headerlink" href="#17-gausss-trick" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+(a+bi)(c+di)=ac-bd+(bc+ad)i
+\]</div>
+<p>利用已经算出的 <span class="arithmatex">\(ac\)</span> 和 <span class="arithmatex">\(bd\)</span>，只需再做一次乘法。</p>
+<div class="arithmatex">\[
+bc+ad=(a+b)(c+d)-ac-bd
+\]</div>
+<h3 id="1819-karatsubas-algorithm">第 18–19 页 · Karatsuba’s Algorithm<a class="headerlink" href="#1819-karatsubas-algorithm" title="Permanent link">&para;</a></h3>
+<p>1960 年，Kolmogorov 猜想竖式乘法已达到渐近最优。23 岁的 Karatsuba 在一周内找到了更快的算法，推翻了这一猜想，并于 1962 年与 Ofman 共同发表论文。</p>
+<p>这是第一个在渐近时间上快于平方级竖式乘法的算法。利用高斯的技巧，把 4 次递归乘法减少到 3 次。</p>
+<div class="arithmatex">\[
+x_Ly_R+x_Ry_L=(x_L+x_R)(y_L+y_R)-x_Ly_L-x_Ry_R
+\]</div>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="22" data-slide-crop="0.0502988,0.3723738,0.9480972,0.9101109">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=22" aria-label="Karatsuba 递归计算高位积、低位积和两组和的乘积，再移位合并">查看课件原图</a>
 <figcaption>Karatsuba 递归计算高位积、低位积和两组和的乘积，再移位合并</figcaption>
 </figure>
 
-<p>图里用 <span class="arithmatex">\(x_L,x_R\)</span> 表示写在左边的高位和右边的低位，本笔记分别记作 <span class="arithmatex">\(x_H,x_L\)</span>。顺着伪代码第 5 至 8 行看，<span class="arithmatex">\(e,f,g\)</span> 分别是上面的 <span class="arithmatex">\(p,q,r\)</span>，最后把 <span class="arithmatex">\(g-e-f\)</span> 左移 <span class="arithmatex">\(m\)</span> 位放回中间。图里用 <span class="arithmatex">\(m=\lceil n/2\rceil\)</span> 切分，补成偶数位以后两种取整写法相同</p>
-<p>把第 15 页的 <span class="arithmatex">\(x=1011\,0110_2\)</span> 用到底。为了能算出乘积，这里自选 <span class="arithmatex">\(y=0011\,0101_2=53\)</span>。下表沿用截图里“左 L、右 R”的记号，所有中间数用十进制写。</p>
-<table>
-<thead>
-<tr>
-<th>伪代码行号</th>
-<th>跟着算</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1–4</td>
-<td><span class="arithmatex">\(n=8\)</span>，令 <span class="arithmatex">\(m=4\)</span>。两数分别拆成 <span class="arithmatex">\((11,6)\)</span> 与 <span class="arithmatex">\((3,5)\)</span></td>
-</tr>
-<tr>
-<td>5–6</td>
-<td>两次递归返回 <span class="arithmatex">\(e=11\cdot3=33\)</span>，<span class="arithmatex">\(f=6\cdot5=30\)</span></td>
-</tr>
-<tr>
-<td>7</td>
-<td>第三次递归返回 <span class="arithmatex">\(g=(11+6)(3+5)=136\)</span></td>
-</tr>
-<tr>
-<td>8</td>
-<td>中间系数 <span class="arithmatex">\(136-33-30=73\)</span>，答案 <span class="arithmatex">\(33\cdot256+73\cdot16+30=9646\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>可以用直接乘法 <span class="arithmatex">\(182\cdot53=9646\)</span> 验算。第 7 行的 <span class="arithmatex">\(11+6=17\)</span> 已装不进四位二进制，写程序时若机械地把两数截成 <span class="arithmatex">\(m\)</span> 位，这一步就会算错。</p>
-<h3 id="_6">子问题规模为什么可以按折半算<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
-<p>加法、减法和移位用 <span class="arithmatex">\(O(n)\)</span> 位操作。高低位相加可能多出一位，例如两个四位的 <span class="arithmatex">\(1111_2\)</span> 相加会变成五位。因此和式版本的三个子问题规模至多为 <span class="arithmatex">\(n/2+O(1)\)</span>。如果希望每次严格调用三个半规模乘法，可以改用差的形式</p>
+<h3 id="20-theory">第 20 页 · Theory<a class="headerlink" href="#20-theory" title="Permanent link">&para;</a></h3>
+<p><strong>复杂度分析</strong></p>
 <div class="arithmatex">\[
-x_Hy_L+x_Ly_H
-=p+q+(x_H-x_L)(y_L-y_H)
+\left.
+\begin{aligned}
+T(n)&amp;=3T(n/2)+\Theta(n)\\
+T(1)&amp;=1
+\end{aligned}
+\right\}
+\quad\Rightarrow\quad
+T(n)=\Theta(n^{\log_2 3}),\qquad \log_2 3\approx 1.585
 \]</div>
-<p>两个 <span class="arithmatex">\(m\)</span> 位无符号数之差的绝对值最多是 <span class="arithmatex">\(2^m-1\)</span>，递归处理绝对值，最后补上符号即可。把输入补前导零到 <span class="arithmatex">\(2\)</span> 的幂之后，第 <span class="arithmatex">\(j\)</span> 层有 <span class="arithmatex">\(3^j\)</span> 个乘法子问题，每个规模为 <span class="arithmatex">\(n/2^j\)</span>。该层的加减与移位代价为 <span class="arithmatex">\(O(n(3/2)^j)\)</span>，叶子个数为 <span class="arithmatex">\(3^{\log_2 n}=n^{\log_2 3}\)</span>，由等比和得到总位复杂度 <span class="arithmatex">\(\Theta(n^{\log_2 3})\)</span></p>
-<p>实际大整数库往往在子问题小到能用机器乘法时就直接算。递归到底层的阈值影响常数开销，乘法子问题从四个减到三个的收益会随递归层数累积</p>
-<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=23">课件第 20–21 页</a> 还把这个结论放回实际实现。两层递归的子乘法数由 <span class="arithmatex">\(4^2=16\)</span> 降为 <span class="arithmatex">\(3^2=9\)</span>，多层以后差距更大。课件接着提到 Toom–Cook 和 Schönhage–Strassen，以及 GMP 随输入长度切换算法的做法。位数很少时，继续拆分和递归本身就可能比一条机器乘法指令贵。</p>
-<h2 id="_7">矩阵乘法：八次块乘法变七次<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>划分与合并的代价 <span class="arithmatex">\(f(n)=\Theta(n)\)</span> 较小，整体复杂度由 <span class="arithmatex">\(h(n)=n^{\log_2 3}\)</span> 主导。</p>
+<p>乘法次数从 4 次减少到 3 次，发生在<strong>递归的每一层</strong>。这一改进逐层累积，降低了渐近时间复杂度。</p>
+<ul>
+<li><strong>Toom–Cook（1963）</strong>　Karatsuba 方法的推广，速度更快。</li>
+<li><strong>Schönhage–Strassen（1971）</strong>　当 <span class="arithmatex">\(n\)</span> 足够大时，速度更快。</li>
+</ul>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="23" data-slide-crop="0,0,1,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=23" aria-label="第 20 页 · Karatsuba 的时间复杂度">查看课件原图</a>
+<figcaption>第 20 页 · Karatsuba 的时间复杂度</figcaption>
+</figure>
+
+<h3 id="21-some-notes">第 21 页 · Some Notes<a class="headerlink" href="#21-some-notes" title="Permanent link">&para;</a></h3>
+<p><strong>实际应用（Practical note）</strong></p>
+<ul>
+<li>通常无需一直递归到 1 位。对大多数处理器，16 位或 32 位乘法只需一条机器指令。</li>
+<li>GNU 多精度运算库（GMP）根据操作数的大小选择不同算法，应用于 Maple、Mathematica、GCC 和密码学等领域。</li>
+</ul>
+<p><strong>理论回顾（Theoretical recap）</strong></p>
+<ul>
+<li>竖式加减法已经具有局部性（local），因此是最优的。</li>
+<li>竖式乘法的各位之间存在全局关联（globally correlated），局部性较差，因此并非最优。分治可以缩小关联范围。</li>
+</ul>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="24" data-slide-crop="0,0,1,1">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=24" aria-label="第 21 页 · 实际应用与理论回顾">查看课件原图</a>
+<figcaption>第 21 页 · 实际应用与理论回顾</figcaption>
+</figure>
+
+<h2 id="_5">矩阵乘法：八次块乘法变七次<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=26">课件第 23–32 页</a></p>
 <p>结果的第 <span class="arithmatex">\((i,j)\)</span> 项是 <span class="arithmatex">\(A\)</span> 的第 <span class="arithmatex">\(i\)</span> 行和 <span class="arithmatex">\(B\)</span> 的第 <span class="arithmatex">\(j\)</span> 列做内积，即 <span class="arithmatex">\(C_{ij}=\sum_{k=1}^n A_{ik}B_{kj}\)</span>。每项要算 <span class="arithmatex">\(n\)</span> 个乘积，共 <span class="arithmatex">\(n^2\)</span> 项，所以按定义计算需 <span class="arithmatex">\(\Theta(n^3)\)</span> 次标量操作。把 <span class="arithmatex">\(A,B\)</span> 各拆成四块，同样套用行乘列。结果含四个块，每块是两个块乘积之和，直接递归仍需要 <span class="arithmatex">\(8T(n/2)+\Theta(n^2)\)</span></p>
 <h3 id="25">第 25 页先把普通分块写全<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
@@ -1918,10 +1964,10 @@ M_2&amp;=\begin{pmatrix}4&amp;2\\10&amp;5\end{pmatrix}
 \]</div>
 <p>两块相加得到 <span class="arithmatex">\(C_{12}=\left(\begin{smallmatrix}96&amp;0\\231&amp;0\end{smallmatrix}\right)\)</span>。回到原图右上角，对应的正是 96、231 和补出来的那一列零。这里为便于验算直接写出了二阶乘积，继续递归时这两个二阶乘法各自还会拆成七个一阶乘法。</p>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=36">课件第 30–32 页</a> 从这里回顾矩阵乘法指数。1969 年 Strassen 研究三次方下界时找到了上面的七乘法。后续工作转向三线性张量分解，课件也列出 Coppersmith–Winograd 等方法。读这几页时区分两种界。写出稠密结果的 <span class="arithmatex">\(n^2\)</span> 个元素给出 <span class="arithmatex">\(\Omega(n^2)\)</span> 的下界，展示一种更快的算法则是在降低上界。</p>
-<h2 id="_8">多项式的表示与乘法<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_6">多项式的表示与乘法<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=44">课件第 34–47 页</a></p>
 <p>课件从一个对应关系引入多项式乘法。二进制 <span class="arithmatex">\(101\)</span> 可以写成 <span class="arithmatex">\(A(x)=1+x^2\)</span>，令 <span class="arithmatex">\(x=2\)</span> 就得到整数 <span class="arithmatex">\(5\)</span>。用多项式先求乘积、再代回 <span class="arithmatex">\(2\)</span>，就回到了整数乘法。信号处理中两个序列的线性卷积也对应多项式系数相乘</p>
-<h3 id="_9">系数表示：单点求值与卷积<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="_7">系数表示：单点求值与卷积<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>系数表示按次数存放 <span class="arithmatex">\([a_0,\ldots,a_{n-1}]\)</span>。相加时直接把同一次数的系数相加，需 <span class="arithmatex">\(\Theta(n)\)</span> 次加法。求值时若对每一项都从头算幂，乘法次数达到 <span class="arithmatex">\(\Theta(n^2)\)</span>。逐次复用 <span class="arithmatex">\(x^i\)</span> 能降为 <span class="arithmatex">\(\Theta(n)\)</span>，也可以用 Horner（秦九韶算法）把式子写成</p>
 <div class="arithmatex">\[
 A(x)=a_0+x\bigl(a_1+x(\cdots+x a_{n-1})\bigr)
@@ -1975,7 +2021,7 @@ A(x)=a_0+x\bigl(a_1+x(\cdots+x a_{n-1})\bigr)
 <p>课件举了 <span class="arithmatex">\(3x+5y+xy+7\)</span>，其中只有 <span class="arithmatex">\(xy\)</span> 是两个随输入变化的量相乘，<span class="arithmatex">\(3x,5y\)</span> 都是乘已知常数。以次数 <span class="arithmatex">\(9\)</span> 为例，先算 <span class="arithmatex">\(x^2,x^3\)</span>，把多项式分成三个小块 <span class="arithmatex">\(P_j(x)=a_{3j}+a_{3j+1}x+a_{3j+2}x^2\)</span>，再对 <span class="arithmatex">\(y=x^3\)</span> 用 Horner 算 <span class="arithmatex">\(P_0+y(P_1+y(P_2+ya_9))\)</span>。一般选择块长 <span class="arithmatex">\(m\approx\sqrt n\)</span>，预计算幂和块间合并共用 <span class="arithmatex">\(O(\sqrt n)\)</span> 次两个随输入变化的量之间的乘法。这是 Paterson–Stockmeyer 的思路，乘公开常数和加法也计入时，算术操作仍为 <span class="arithmatex">\(O(n)\)</span></p>
 </div>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=50">课件第 40–44 页</a> 画出了所有 <span class="arithmatex">\(a_ib_j\)</span>。沿右上到左下的斜线看，同一条线上的 <span class="arithmatex">\(i+j\)</span> 相同。例如两个三项式相乘，中间那条有 <span class="arithmatex">\(a_0b_2,a_1b_1,a_2b_0\)</span>，把这三项加起来才是 <span class="arithmatex">\(x^2\)</span> 的系数。整张图有 <span class="arithmatex">\(n^2\)</span> 个乘积，哪怕最后只输出 <span class="arithmatex">\(2n-1\)</span> 个系数，直接做仍然得把它们算完。</p>
-<h3 id="_10">点值表示：已知同一组点的值，可以直接逐点相乘<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<h3 id="_8">点值表示：已知同一组点的值，可以直接逐点相乘<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>次数小于 <span class="arithmatex">\(N\)</span> 的多项式由任意 <span class="arithmatex">\(N\)</span> 个互异点上的值唯一确定。因为如果两个多项式在全部点上取值相同，它们的差有 <span class="arithmatex">\(N\)</span> 个根，但次数小于 <span class="arithmatex">\(N\)</span>，所以差为零。拉格朗日插值可以从点值显式还原多项式</p>
 <p>例如已知 <span class="arithmatex">\(A(0)=1\)</span>、<span class="arithmatex">\(A(2)=5\)</span>，并且 <span class="arithmatex">\(A\)</span> 的次数小于 <span class="arithmatex">\(2\)</span>。用两个基函数 <span class="arithmatex">\(1-x/2\)</span> 和 <span class="arithmatex">\(x/2\)</span>，它们在这两个点上的值分别是 <span class="arithmatex">\((1,0)\)</span> 和 <span class="arithmatex">\((0,1)\)</span>。所以 <span class="arithmatex">\(A(x)=1(1-x/2)+5(x/2)=1+2x\)</span>。这就是拉格朗日插值的构造，每个基函数只在自己对应的点上取 <span class="arithmatex">\(1\)</span>，在所有其他给定点上取 <span class="arithmatex">\(0\)</span></p>
 <p>若次数分别为 <span class="arithmatex">\(d_A,d_B\)</span>，取 <span class="arithmatex">\(N&gt;d_A+d_B\)</span>，则有</p>
@@ -2010,7 +2056,7 @@ C(x_j)=A(x_j)B(x_j)\qquad (0\le j&lt;N)
 <p>系数与点值的转换可以写成 <span class="arithmatex">\(y=Va\)</span>，其中 <span class="arithmatex">\(V_{j,k}=x_j^k\)</span>，行对应求值点，列对应次数。这就是 Vandermonde 矩阵。正向直接在 <span class="arithmatex">\(N\)</span> 个点各用一次 Horner，需要 <span class="arithmatex">\(\Theta(N^2)\)</span>。反向如果把 <span class="arithmatex">\(Va=y\)</span> 当一般方程组用高斯消元，要 <span class="arithmatex">\(\Theta(N^3)\)</span>。因此课件下一步专门选一组容易转换的求值点，让逐点相乘省下来的时间保留下来</p>
 <h2 id="fft">FFT：选择一组递归时仍然好用的求值点<a class="headerlink" href="#fft" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=61">课件第 48–81 页</a></p>
-<h3 id="_11">把八个系数分成两组之后，还剩几个点要算<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_9">把八个系数分成两组之后，还剩几个点要算<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=61">课件第 48–51 页</a></p>
 <p>第 48 页从录音开始。每隔 <span class="arithmatex">\(\Delta t\)</span> 记录一次声音的振幅，得到 <span class="arithmatex">\(a_0,\ldots,a_7\)</span>。把它们依次当作常数项到七次项的系数，问题变成在八个点同时求这个多项式的值。先只看第 49 页给出的两种拆法。</p>
 <table>
@@ -2045,7 +2091,7 @@ A(x)=A_e(x^2)+xA_o(x^2)
 \]</div>
 <p>所以一对 <span class="arithmatex">\(x,-x\)</span> 只需要把平方后的同一个点代入两个小多项式各算一次。把共有的偶数部分留着，再把奇数部分一边加、一边减，就得到两个答案</p>
 <p>课件先对照了两种拆法。八项多项式按高低次拆成 <span class="arithmatex">\(A_{\mathrm{low}}(x)+x^4A_{\mathrm{high}}(x)\)</span>，两个子式仍要分别在原先的八个点求值。按奇偶次拆以后，如果随便取八个点，平方后也仍可能有八个不同的点。要让这一步真正省求值次数，就先把点选成正负对，一对平方后合成一个点</p>
-<h3 id="_12">第一次尝试为什么没有得到想要的递推式<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_10">第一次尝试为什么没有得到想要的递推式<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=66">课件第 52–55 页</a></p>
 <p>令 <span class="arithmatex">\(E(N)\)</span> 表示一个有 <span class="arithmatex">\(N\)</span> 个系数的多项式在<strong>一个点</strong>的求值时间。Horner 给出 <span class="arithmatex">\(E(N)=\Theta(N)\)</span>。先用具体的八个点试三次。</p>
 <table>
@@ -2080,7 +2126,7 @@ A(x)=A_e(x^2)+xA_o(x^2)
 <figcaption>课件第 54 页。每个正负点对共用一个平方点，两个子多项式都只需要这一排平方点</figcaption>
 </figure>
 <p>图里每个 V 的底端只要求值一次，顶端的两个结果用一加一减拼出来。第二行实数对能做到这一层，下一层却找不到正负对，课件第 55 页因此追问“平方怎么会是负数？”关键是允许复数，例如 <span class="arithmatex">\(i^2=-1\)</span>。第三行才让图中这个动作可以递归地重复。</p>
-<h3 id="_13">为什么选单位根<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_11">为什么选单位根<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>这一层想把点两两配对，下一层也想继续配对。实数平方都非负，所以多轮需要用到复数。按课件的思路倒推，从最后只剩的 <span class="arithmatex">\(1\)</span> 出发，上一层需要 <span class="arithmatex">\(1,-1\)</span>，再上一层要把它们都开平方，得到 <span class="arithmatex">\(1,-1,i,-i\)</span>。这样得到的 <span class="arithmatex">\(N=2^k\)</span> 个点正好满足 <span class="arithmatex">\(z^N=1\)</span>，叫 <span class="arithmatex">\(N\)</span> 次单位根</p>
 <p>记 <span class="arithmatex">\(\omega_N=e^{2\pi i/N}\)</span>，单位根就是 <span class="arithmatex">\(1,\omega_N,\ldots,\omega_N^{N-1}\)</span>。相隔半圈的两个点互为相反数，平方后合并成一个点，得到的 <span class="arithmatex">\(N/2\)</span> 个点仍是一整组单位根</p>
 <div class="arithmatex">\[
@@ -2182,7 +2228,7 @@ N, &amp; i=k,\\
 \]</div>
 <p>第二种情况是一串等比和，公比的 <span class="arithmatex">\(N\)</span> 次幂为 <span class="arithmatex">\(1\)</span>，公比本身与 <span class="arithmatex">\(1\)</span> 不同。因此 <span class="arithmatex">\(a_k=\frac1N\sum_{j=0}^{N-1}y_j\omega_N^{-jk}\)</span>，可以用同一套 FFT 结构，更换单位根并在最后统一除以 <span class="arithmatex">\(N\)</span></p>
 <p>用矩阵写就是把 <span class="arithmatex">\(F_N\)</span> 中的 <span class="arithmatex">\(\omega_N\)</span> 换成 <span class="arithmatex">\(\omega_N^{-1}\)</span> 后，再整体除以 <span class="arithmatex">\(N\)</span>，得到逆矩阵。上面的等比和正是两个矩阵相乘时的第 <span class="arithmatex">\((i,k)\)</span> 项，除以 <span class="arithmatex">\(N\)</span> 后得到单位矩阵</p>
-<h3 id="_14">手算一次多项式乘法<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_12">手算一次多项式乘法<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=92">课件第 72–73 页</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="92" data-slide-crop="0.147,0.238,0.865,0.788">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=92" aria-label="课件第 72 页的乘法流程。左上角补零后做两次 FFT，沿下方逐点相乘，再从右下角逆变换回系数">查看课件原图</a>
@@ -2240,7 +2286,7 @@ N, &amp; i=k,\\
 <p>整个流程做了两次正变换、<span class="arithmatex">\(N\)</span> 次逐点乘法和一次逆变换，合计 <span class="arithmatex">\(\Theta(N\log N)\)</span> 次算术操作</p>
 <p>使用这里的基数为二的 FFT 时，选不小于 <span class="arithmatex">\(d_A+d_B+1\)</span> 的最小二次幂作为长度。课件取两个各有 <span class="arithmatex">\(n\)</span> 个系数的多项式，并设 <span class="arithmatex">\(n\)</span> 已是二次幂。此时可补零成 <span class="arithmatex">\(2n\)</span> 个系数做变换，得到的乘积最高可能是 <span class="arithmatex">\(2n-2\)</span> 次，末尾第 <span class="arithmatex">\(2n-1\)</span> 次的系数是 <span class="arithmatex">\(0\)</span></p>
 <p>如果上面这个例子偷懒取 <span class="arithmatex">\(N=2\)</span> 呢？求值点只有 <span class="arithmatex">\(1,-1\)</span>，两处的乘积都是 0。逆变换只会返回 <span class="arithmatex">\([0,0]\)</span>，分不清 <span class="arithmatex">\(1-x^2\)</span> 和零多项式。这就解释了为什么两个二项式不能只取两个点。</p>
-<h3 id="_15">从复数到有限域，再回到整数乘法<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<h3 id="_13">从复数到有限域，再回到整数乘法<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=94">课件第 74–81 页</a></p>
 <ul>
 <li><strong>NTT</strong> 在有限域中选单位根。若 <span class="arithmatex">\(N\mid(p-1)\)</span>，取 <span class="arithmatex">\(\mathbb F_p^\times\)</span> 的生成元 <span class="arithmatex">\(g\)</span>，可用 <span class="arithmatex">\(\omega=g^{(p-1)/N}\)</span> 作 <span class="arithmatex">\(N\)</span> 阶单位根。乘加和逆变换的除法都在模 <span class="arithmatex">\(p\)</span> 下进行</li>
@@ -2287,7 +2333,7 @@ N, &amp; i=k,\\
 </tbody>
 </table>
 <p>从高位往低位读得 <span class="arithmatex">\(1001_2=9\)</span>。第 81 页说的 <span class="arithmatex">\(2n-1\)</span> 是容纳卷积结果所需的最少项数。按第 72 页的二分递归版，把 <span class="arithmatex">\(n\)</span> 补到二次幂后用 <span class="arithmatex">\(2n\)</span> 个位置，就可以逐层对半拆。</p>
-<h2 id="_16">分治的优化从哪里来<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_14">分治的优化从哪里来<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=103">课件第 83–87 页</a></p>
 <p>第 83–84 页用局部性（locality）解释何时值得继续拆。课件把自然算法的开销记为 <span class="arithmatex">\(B(P)\)</span>，把任何正确算法都绕不开的代价记为 <span class="arithmatex">\(I(P)\)</span>。两者接近时，拆得更细往往只会增加开销。比如两个 <span class="arithmatex">\(n\)</span> 位整数相加，光是写出结果就可能要处理 <span class="arithmatex">\(n\)</span> 位，竖式已做到线性时间。乘法的竖式却做了平方级的工作，第 19 页的三次子乘法说明其中有计算可以共用。局部性用来寻找思路，最终的时间界仍要由递推和证明给出。</p>
 <p>课件最后用 <span class="arithmatex">\(T(n)=aT(n/b)+f(n)\)</span> 回看两讲。快速幂发现两个子问题其实相同，Karatsuba 和 Strassen 用已有乘积拼出其他项，这些办法减少递归调用数 <span class="arithmatex">\(a\)</span>。最近点对先全局排序，递归时线性拆分已有顺序，从而减少每层的划分与合并代价 <span class="arithmatex">\(f(n)\)</span>。FFT 则让正负两个求值点共用平方点和值，保证每个子调用处理的求值点数也缩小一半</p>
