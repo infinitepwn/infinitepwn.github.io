@@ -1634,12 +1634,66 @@
 <p>这个区别在密码学里尤其明显。密码方案运行时，会按规定的分布生成问题实例。如果困难实例只占极少一部分，而且生成过程很少抽到它们，那么一个最坏情况困难的结论就不足以说明生成出的实例有多难解。需要分析的是具体生成分布及其对应的计算任务。</p>
 <h3 id="linear-expectation">顺序查找的期望<a class="headerlink" href="#linear-expectation" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=19">课件第 12–15 页</a></p>
-<p>每次拿目标 <span class="arithmatex">\(x\)</span> 和一个数组元素比较，返回第一次匹配的位置。下面用 Python 的零基下标，数学计数中仍按第 <span class="arithmatex">\(1\)</span> 到第 <span class="arithmatex">\(n\)</span> 个位置编号。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="k">if</span> <span class="n">item</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            <span class="k">return</span> <span class="n">index</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+<p>每次拿目标 <span class="arithmatex">\(x\)</span> 和一个数组元素比较，返回第一次匹配的位置。先按<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=20">课件第 13 页的 Search</a>执行一遍。数组位置从 1 开始，返回 0 表示没找到。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Search(a[1..n], x):
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    flag = 0
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    for j = 1 .. n:
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        if a[j] == x:
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>            flag = 1
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>            break
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    if flag == 0:
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        j = 0
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    return j
+</code></pre></div>
+<p>在 <span class="arithmatex">\(a=[1,2,3,4,5]\)</span> 上同时跑课件的两个输入。第 3 行只检查是否相等，每执行一次就记一次元素比较。</p>
+<table>
+<thead>
+<tr>
+<th>代码走到哪里</th>
+<th><span class="arithmatex">\(x=4\)</span></th>
+<th><span class="arithmatex">\(x=2.5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 行初始化</td>
+<td><span class="arithmatex">\(flag=0\)</span></td>
+<td><span class="arithmatex">\(flag=0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(j=1,2\)</span></td>
+<td>都不等，继续</td>
+<td>都不等，继续</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(j=3\)</span>，读到 3</td>
+<td>不等，继续</td>
+<td>虽然 <span class="arithmatex">\(3&gt;2.5\)</span>，仍继续</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(j=4\)</span>，读到 4</td>
+<td><span class="arithmatex">\(flag=1\)</span>，第 5 行退出循环</td>
+<td>不等，继续</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(j=5\)</span></td>
+<td>已退出，不比较</td>
+<td>不等，循环结束</td>
+</tr>
+<tr>
+<td>第 8–9 行</td>
+<td>保留 <span class="arithmatex">\(j=4\)</span>，返回 4</td>
+<td><span class="arithmatex">\(flag=0\)</span>，把 <span class="arithmatex">\(j\)</span> 改为 0，返回 0</td>
+</tr>
+</tbody>
+</table>
+<p>第三行是容易多想的一步。数组确实有序，但第 3 行没有判断 <span class="arithmatex">\(a[j]&gt;x\)</span>。若加上这个提前退出条件，查 2.5 就只需比较三个位置，课件第 15 页把所有未命中的代价统一写成 <span class="arithmatex">\(n\)</span> 的做法也要随之改变。</p>
+<p>下面用 Python 的零基下标，数学计数中仍按第 <span class="arithmatex">\(1\)</span> 到第 <span class="arithmatex">\(n\)</span> 个位置编号。对应上表，Python 函数返回的是下标 3 和未命中的标记 <span class="arithmatex">\(-1\)</span>，实际比较次数仍是 4 和 5。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="k">if</span> <span class="n">item</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>            <span class="k">return</span> <span class="n">index</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
 </code></pre></div>
 <p>命中第 <span class="arithmatex">\(i\)</span> 个位置，比较 <span class="arithmatex">\(i\)</span> 次。例如在 <span class="arithmatex">\([1,2,3,4,5]\)</span> 里查找 <span class="arithmatex">\(4\)</span>，要比较 <span class="arithmatex">\(4\)</span> 次。查找 <span class="arithmatex">\(2.5\)</span> 会一直扫到末尾，共比较 <span class="arithmatex">\(5\)</span> 次。对于含 <span class="arithmatex">\(n\)</span> 个互异元素的有序数组，目标可能等于其中一项，也可能落在相邻元素之间或数组两端，因此有 <span class="arithmatex">\(n\)</span> 个命中位置和 <span class="arithmatex">\(n+1\)</span> 个未命中空隙。这个顺序查找只判断相等，目标落在哪个空隙都要比较 <span class="arithmatex">\(n\)</span> 次，最后一项才命中也一样。</p>
 <p>假设命中概率为 <span class="arithmatex">\(p\)</span>，且<strong>给定命中后，首次命中位置</strong>在 <span class="arithmatex">\(n\)</span> 个位置上均匀分布，则每个位置首次命中的无条件概率是 <span class="arithmatex">\(p/n\)</span>。未命中的所有情况合在一起，概率是 <span class="arithmatex">\(1-p\)</span>。</p>
@@ -1668,11 +1722,11 @@ A(n)
 \gcd(a,b)=\gcd(b,a\bmod b).
 \]</div>
 <p>因为 <span class="arithmatex">\(a=qb+r\)</span>，<span class="arithmatex">\(a,b\)</span> 的公因数也整除 <span class="arithmatex">\(r=a-qb\)</span>，<span class="arithmatex">\(b,r\)</span> 的公因数同样整除 <span class="arithmatex">\(a=qb+r\)</span>。非零余数每次严格减小，最终必到 <span class="arithmatex">\(0\)</span>。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>while b &gt; 0
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    r ← a mod b
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    a ← b
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    b ← r
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>return a
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>while b &gt; 0
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    r ← a mod b
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    a ← b
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    b ← r
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>return a
 </code></pre></div>
 <table>
 <thead>
@@ -1703,13 +1757,13 @@ A(n)
 <p>若以取模为基本操作，可以从余数的缩小速度估计次数。当前除数为 <span class="arithmatex">\(b\)</span>，余数 <span class="arithmatex">\(r\)</span> 若小于等于 <span class="arithmatex">\(b/2\)</span>，这一步就已经减半。若 <span class="arithmatex">\(r&gt;b/2\)</span>，下一步的商为 <span class="arithmatex">\(1\)</span>，新余数为 <span class="arithmatex">\(b-r&lt;b/2\)</span>。所以每至多两次取模，除数至少减半一次，共需 <span class="arithmatex">\(O(\log b)\)</span> 次取模。</p>
 <h3 id="_6">插入排序一轮里，比较和移动各算几次？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>插入排序开始处理第三项时，前缀 <span class="arithmatex">\([2,4]\)</span> 已经有序，先把待插入的 <span class="arithmatex">\(1\)</span> 存到 <span class="arithmatex">\(x\)</span>。课件中下标从 <span class="arithmatex">\(1\)</span> 开始。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>for j ← 2 to n
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    x ← A[j]
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    i ← j − 1
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    while i &gt; 0 and x &lt; A[i]
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        A[i + 1] ← A[i]
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        i ← i − 1
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    A[i + 1] ← x
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>for j ← 2 to n
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    x ← A[j]
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    i ← j − 1
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    while i &gt; 0 and x &lt; A[i]
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        A[i + 1] ← A[i]
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        i ← i − 1
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    A[i + 1] ← x
 </code></pre></div>
 <p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf" data-slide-page="28" data-slide-crop="0.0,0.0,0.999774,1">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=28" aria-label="插入排序将 1 插入有序前缀 2、4 的过程">查看课件原图</a></p>
@@ -1744,22 +1798,61 @@ A(n)
 <p>若统计<strong>元素比较</strong>，这里是 <span class="arithmatex">\(2\)</span> 次。第三次判断只检查下标，短路后没有访问 <span class="arithmatex">\(A[0]\)</span>。若统计<strong>数组写入</strong>，则是两次右移和一次填回，共 <span class="arithmatex">\(3\)</span> 次。等到后面写总比较次数的递推式，就能明确每一轮加的是什么。完整的排序过程见<a href="../%E5%BC%95%E8%AE%BA/#sorting">引论</a>。</p>
 <h3 id="_7">归并排序的递归写法<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>归并排序把 <span class="arithmatex">\(A[l\ldots r]\)</span> 分成两半，分别调用自己排序，再把两段有序结果合并。若 <span class="arithmatex">\(l\ge r\)</span>，区间至多只有一个元素，可以直接结束。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>MergeSort(A, l, r)
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    if l &lt; r
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        m ← floor((l + r) / 2)
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        MergeSort(A, l, m)
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        MergeSort(A, m + 1, r)
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        Merge(A, l, m, r)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>MergeSort(A, l, r)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    if l &lt; r
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        m ← floor((l + r) / 2)
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        MergeSort(A, l, m)
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        MergeSort(A, m + 1, r)
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        Merge(A, l, m, r)
 </code></pre></div>
 <p>以 <span class="arithmatex">\(A[1\ldots 4]\)</span> 为例，中点 <span class="arithmatex">\(m=2\)</span> 确定了两个调用的范围 <span class="arithmatex">\([1,2]\)</span> 与 <span class="arithmatex">\([3,4]\)</span>。两个调用各自排好后才开始归并。下一讲会分别计算子调用和归并的代价。</p>
 <h3 id="_8">循环中的两个变量在算什么？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%202%20-%20Complexity_Analysis.pdf#page=30">课件第 23–24 页 · Algorithm A</a></p>
+<p>先把伪代码右边的输出遮住，逐行填第 24 页的表。课件里的 <span class="arithmatex">\(y\)</span> 对应下面代码的 <code>value</code>。第 3 行先把 <code>power</code> 乘一次 <span class="arithmatex">\(x\)</span>，第 4 行就能拿到<strong>这一轮的新幂次</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>刚完成的轮次</th>
+<th>第 3 行更新 <code>power</code></th>
+<th>第 4 行给 <span class="arithmatex">\(y\)</span> 新加的项</th>
+<th>此时的 <span class="arithmatex">\(y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td><span class="arithmatex">\(1=x^0\)</span></td>
+<td>直接赋初值</td>
+<td><span class="arithmatex">\(P[0]\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i=1\)</span></td>
+<td><span class="arithmatex">\(1\cdot x=x\)</span></td>
+<td><span class="arithmatex">\(P[1]x\)</span></td>
+<td><span class="arithmatex">\(P[0]+P[1]x\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i=2\)</span></td>
+<td><span class="arithmatex">\(x\cdot x=x^2\)</span></td>
+<td><span class="arithmatex">\(P[2]x^2\)</span></td>
+<td><span class="arithmatex">\(P[0]+P[1]x+P[2]x^2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i=3\)</span></td>
+<td><span class="arithmatex">\(x^2\cdot x=x^3\)</span></td>
+<td><span class="arithmatex">\(P[3]x^3\)</span></td>
+<td><span class="arithmatex">\(P[0]+P[1]x+P[2]x^2+P[3]x^3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>为什么不能交换第 3、4 行？第一轮就能看出来。若先累加，手里的 <code>power</code> 还等于 1，给 <span class="arithmatex">\(y\)</span> 加进去的是 <span class="arithmatex">\(P[1]\)</span>，从这里起每一项的指数都会少 1。课件原来的顺序则保证进入第 <span class="arithmatex">\(i\)</span> 轮时幂次为 <span class="arithmatex">\(i-1\)</span>，离开时恰好为 <span class="arithmatex">\(i\)</span>。到 <span class="arithmatex">\(i=n\)</span> 后第 6 行直接返回，常数项已在初始化时算过。</p>
 <p>给定多项式系数 <span class="arithmatex">\(P[0],\ldots,P[n]\)</span>，从低次到高次累加。<code>power</code> 从 <span class="arithmatex">\(1\)</span> 开始，每轮乘一次 <span class="arithmatex">\(x\)</span>，更新后的值是 <span class="arithmatex">\(x^i\)</span>。到第 <span class="arithmatex">\(i\)</span> 轮结束时，<code>value</code> 是 <span class="arithmatex">\(\sum_{j=0}^i P[j]x^j\)</span>。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>power ← 1
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>value ← P[0]
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>for i ← 1 to n
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    power ← power × x
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    value ← value + P[i] × power
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>return value
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>power ← 1
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>value ← P[0]
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>for i ← 1 to n
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    power ← power × x
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    value ← value + P[i] × power
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>return value
 </code></pre></div>
 <p>例如 <span class="arithmatex">\(P=[2,3,4],x=2\)</span>。初始值为 <span class="arithmatex">\(2\)</span>，两轮分别加 <span class="arithmatex">\(3\cdot2\)</span>、<span class="arithmatex">\(4\cdot4\)</span>，得 <span class="arithmatex">\(24\)</span>。这个版本做 <span class="arithmatex">\(2n\)</span> 次标量乘法和 <span class="arithmatex">\(n\)</span> 次加法。若使用 Horner 法，从最高次项往回做 <span class="arithmatex">\(y\leftarrow yx+P[i]\)</span>，乘法可减为 <span class="arithmatex">\(n\)</span> 次，渐近量级仍为 <span class="arithmatex">\(\Theta(n)\)</span>。</p>
 <h2 id="_9">五种渐近记号<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>

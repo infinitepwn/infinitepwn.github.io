@@ -1404,10 +1404,34 @@
     </span>
   </a>
 
+    <nav class="md-nav" aria-label="把判断写进递归">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#backtrack-explore" class="md-nav__link">
+    <span class="md-ellipsis">
+      把四皇后代进课件的 BackTrack 和 Explore
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      写成代码时，怎样把最后一层也放进循环
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
 
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       两艘船装货，为什么只要搜索第一艘
     </span>
@@ -1417,7 +1441,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       先把问题变成一次子集选择
     </span>
@@ -1435,7 +1459,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       不用递归，怎样找到回溯点
     </span>
@@ -1449,7 +1473,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       图着色怎样提前发现无解
     </span>
@@ -1459,7 +1483,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       顺着图找到第一个解
     </span>
@@ -1468,7 +1492,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       对称性和向前检查各省掉什么
     </span>
@@ -1477,7 +1501,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       会议室为什么也可以用颜色表示
     </span>
@@ -1491,7 +1515,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       只走一条路，怎样估计整棵树有多大
     </span>
@@ -1519,7 +1543,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       为什么长期平均可以信
     </span>
@@ -1786,7 +1810,55 @@ P(x_1,\ldots,x_k)=0\ \Longrightarrow\ P(x_1,\ldots,x_k,x_{k+1})=0.
 <div class="arithmatex">\[
 A_k=\{a\in X_k\mid P(x_1,\ldots,x_{k-1},a)=1\}.
 \]</div>
-<p>例如四皇后的 <span class="arithmatex">\(X_2=\{1,2,3,4\}\)</span>，若第一列放在行 1，<span class="arithmatex">\(A_2=\{3,4\}\)</span>。确认剪枝满足 Domino 性质后，再决定搜索顺序和怎样保存路径。第 19 页用深度优先，最后一层直接枚举 <span class="arithmatex">\(A_n\)</span> 中的值。下面把最后一层也写成普通循环，填完才输出，便于看清每次撤销。</p>
+<p>例如四皇后的 <span class="arithmatex">\(X_2=\{1,2,3,4\}\)</span>，若第一列放在行 1，<span class="arithmatex">\(A_2=\{3,4\}\)</span>。确认剪枝满足 Domino 性质后，再决定搜索顺序和怎样保存路径。第 19 页选的是深度优先。</p>
+<h3 id="backtrack-explore">把四皇后代进课件的 BackTrack 和 Explore<a class="headerlink" href="#backtrack-explore" title="Permanent link">&para;</a></h3>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="23" data-slide-crop="0.052,0.079,0.95,0.786">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=23" aria-label="课件第 19 页。BackTrack 初始化候选集合，Explore 的第 5 行删掉已试选项，第 6 行才进入下一层">查看课件原图</a>
+<figcaption>课件第 19 页。BackTrack 初始化候选集合，Explore 的第 5 行删掉已试选项，第 6 行才进入下一层</figcaption>
+</figure>
+
+<p>先看上半段。<code>BackTrack(4)</code> 把四列的 <span class="arithmatex">\(A_k\)</span> 都初始化为 <span class="arithmatex">\(\{1,2,3,4\}\)</span>，然后只调用一次 <code>Explore(1)</code>。后面的调用都来自下半段第 6 行。每次进入 <code>Explore(k)</code>，前 <span class="arithmatex">\(k-1\)</span> 列已有皇后，<span class="arithmatex">\(A_k\)</span> 里放的是<strong>本次调用还没试过的合法行</strong>。</p>
+<p>下面每次取最小行号，跟着第 3–6 行走。特别留意同一列换过前缀以后，候选集怎样变化。</p>
+<table>
+<thead>
+<tr>
+<th>调用与当前前缀</th>
+<th>第 4 行选哪一行</th>
+<th>第 5 行给这一层留下什么</th>
+<th>第 6 行算出的下一层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Explore(1)</code>，空棋盘</td>
+<td>1</td>
+<td><span class="arithmatex">\(A_1=\{2,3,4\}\)</span></td>
+<td><span class="arithmatex">\(A_2=\{3,4\}\)</span></td>
+</tr>
+<tr>
+<td><code>Explore(2)</code>，<span class="arithmatex">\((1)\)</span></td>
+<td>3</td>
+<td><span class="arithmatex">\(A_2=\{4\}\)</span></td>
+<td><span class="arithmatex">\(A_3=\varnothing\)</span>，第三层直接返回</td>
+</tr>
+<tr>
+<td>回到 <code>Explore(2)</code>，<span class="arithmatex">\((1)\)</span></td>
+<td>4</td>
+<td><span class="arithmatex">\(A_2=\varnothing\)</span></td>
+<td><strong>重算</strong> <span class="arithmatex">\(A_3=\{2\}\)</span></td>
+</tr>
+<tr>
+<td><code>Explore(3)</code>，<span class="arithmatex">\((1,4)\)</span></td>
+<td>2</td>
+<td><span class="arithmatex">\(A_3=\varnothing\)</span></td>
+<td><span class="arithmatex">\(A_4=\varnothing\)</span>，末层没有答案可记</td>
+</tr>
+</tbody>
+</table>
+<p>退回第三层和第二层，它们的集合都已空，所以一路退到第一层。这时 <span class="arithmatex">\(A_1\)</span> 还留着 <span class="arithmatex">\(\{2,3,4\}\)</span>，接下来取 2。若第 5 行没删掉 1，退回来就会反复走同一条路。</p>
+<p>接着 <span class="arithmatex">\(A_2=\{4\}\)</span>，<span class="arithmatex">\(A_3=\{1\}\)</span>，<span class="arithmatex">\(A_4=\{3\}\)</span>。带着前缀 <span class="arithmatex">\((2,4,1)\)</span> 进入 <code>Explore(4)</code> 时，课件第 1 行发现 <span class="arithmatex">\(k=n\)</span>，直接把 <span class="arithmatex">\(A_4\)</span> 里的每个值接到前缀后面，记录 <span class="arithmatex">\((2,4,1,3)\)</span>，返回第三层。这里没有 <code>Explore(5)</code>。若最后候选集里还有其他合法值，也要逐个记录。</p>
+<h3 id="_8">写成代码时，怎样把最后一层也放进循环<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>下面的等价写法把课件的“选出并删除”改成遍历局部集合，循环本身记住了下一个选项。第 4 列也照常填，进入第 5 层才输出，方便统一处理占用标记和撤销。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Explore(k):
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    if k == n + 1:
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        if 满足全部约束:
@@ -1804,11 +1876,11 @@ A_k=\{a\in X_k\mid P(x_1,\ldots,x_{k-1},a)=1\}.
 </code></pre></div>
 <p>集合为空时，循环一次也不会执行，自然回到上一层。若 <span class="arithmatex">\(P\)</span> 只是必要条件，到了末层还得检查完整约束。如果要最优解，就在末层比较目标值，保留目前最好的方案。</p>
 <p>课件特别提醒传值和传引用的区别。每层各自保存 <span class="arithmatex">\(A\)</span>，就不会因为深一层删掉了某个选项，退回来时上一层也丢了这个选项。行号和斜线标记若共用同一份数组，递归回来必须撤销。保存答案时也要复制向量，否则后面的尝试会改掉已经记录的解。</p>
-<h2 id="_8">两艘船装货，为什么只要搜索第一艘<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_9">两艘船装货，为什么只要搜索第一艘<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=24">课件第 20–23 页</a></p>
 <p>有 <span class="arithmatex">\(n\)</span> 个不能拆开的集装箱，重量分别是 <span class="arithmatex">\(w_i\)</span>，两艘船的载重上限为 <span class="arithmatex">\(W_1,W_2\)</span>。所有箱子总重 <span class="arithmatex">\(W=\sum_iw_i\)</span>。已知 <span class="arithmatex">\(W\le W_1+W_2\)</span>，能否把每个箱子都运走？如果能，还要给出分配方案。</p>
 <p>总容量够用仍可能失败。比如两艘船各能装 5，箱子重 4、4、2。两个 4 只能分开放，剩下的两个空位各只有 1，谁也装不下重 2 的箱子。</p>
-<h3 id="_9">先把问题变成一次子集选择<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="_10">先把问题变成一次子集选择<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>令 <span class="arithmatex">\(x_i=1\)</span> 表示箱子 <span class="arithmatex">\(i\)</span> 上第一艘船，<span class="arithmatex">\(x_i=0\)</span> 表示留给第二艘。只要第一艘船的实际载重 <span class="arithmatex">\(C\)</span> 落在以下区间，分配就成功了。</p>
 <div class="arithmatex">\[
 W-W_2\le C\le W_1.
@@ -1877,7 +1949,7 @@ W-W_2\le C\le W_1.
 \end{aligned}
 \]</div>
 <p>这也说明为什么“能装就装”只能用来决定先试哪边。若走到底就结束，会误以为没有分配方案。</p>
-<h3 id="_10">不用递归，怎样找到回溯点<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<h3 id="_11">不用递归，怎样找到回溯点<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=29">课件第 22 页</a></p>
 <p>用一个数组 <span class="arithmatex">\(x\)</span> 记录当前路径。每层先试装入，放不下就记 0。走到底之后，从右往左找最近的 1，把它改成 0，再从下一位开始尝试。这样每次退回去，都能找到一条还没检查的分支。</p>
 <blockquote>
@@ -1910,7 +1982,7 @@ W-W_2\le C\le W_1.
 <a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    i = i + 1
 </code></pre></div>
 <p>按课件口径，二叉树至多有 <span class="arithmatex">\(2^{n+1}-1\)</span> 个结点。每条边向下和退回各走一次，用加减法维护 <span class="arithmatex">\(C\)</span>，搜索本身耗时 <span class="arithmatex">\(O(2^n)\)</span>，路径占 <span class="arithmatex">\(O(n)\)</span> 空间。若每次刷新纪录都复制整条路径，另有每次 <span class="arithmatex">\(O(n)\)</span> 的复制开销。也可以先只求最大重量，再按这个目标重走一次，找到匹配的路径时只复制一次。</p>
-<h2 id="_11">图着色怎样提前发现无解<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<h2 id="_12">图着色怎样提前发现无解<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=33">课件第 24–28 页</a></p>
 <p>给无向图 <span class="arithmatex">\(G=(V,E)\)</span> 的每个顶点选一种颜色，共有 <span class="arithmatex">\(m\)</span> 种可用颜色。相邻顶点必须异色。题目要求输出<strong>所有</strong>合法方案，没有方案时输出 <code>no</code>。</p>
 <p>把顶点按 <span class="arithmatex">\(1,\ldots,n\)</span> 排好，<span class="arithmatex">\(x_i\in\{1,\ldots,m\}\)</span> 表示顶点 <span class="arithmatex">\(i\)</span> 的颜色。每层最多有 <span class="arithmatex">\(m\)</span> 条分支。已经着色的两个相邻顶点一旦同色，以后给其他顶点涂什么颜色都无法消除这次冲突，符合 Domino 性质。</p>
@@ -1919,7 +1991,7 @@ W-W_2\le C\le W_1.
 <figcaption>课件第 28 页。左图是 7 个顶点的着色，右图每一层代表一个顶点，虚线表示尝试后被排除的选择</figcaption>
 </figure>
 
-<h3 id="_12">顺着图找到第一个解<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_13">顺着图找到第一个解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>把红、蓝、绿编号为 1、2、3。外圈是 <span class="arithmatex">\(1,2,3,4,5,6,1\)</span>，<strong>中心顶点 7 只连着 1、2、3、6</strong>。轮到顶点 <span class="arithmatex">\(k\)</span> 时，从全部颜色里删掉已经着色的邻居用过的颜色。</p>
 <div class="arithmatex">\[
 A_k=\{1,\ldots,m\}\setminus\{x_j\mid j&lt;k,\ (j,k)\in E\}.
@@ -1979,16 +2051,16 @@ A_k=\{1,\ldots,m\}\setminus\{x_j\mid j&lt;k,\ (j,k)\in E\}.
 </tbody>
 </table>
 <p>得到课件中的第一个解 <span class="arithmatex">\((1,2,1,2,1,2,3)\)</span>。若接着枚举，先把顶点 6 从蓝改为绿。这时 7 的邻居中已有红、蓝、绿三色，<span class="arithmatex">\(A_7\)</span> 为空，只好继续退。这个例子也说明，邻居有四个并不妨碍用三种颜色，关键在于邻居总共用掉几种不同的颜色。</p>
-<h3 id="_13">对称性和向前检查各省掉什么<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_14">对称性和向前检查各省掉什么<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=42">课件第 29 页</a></p>
 <p><strong>对称性。</strong> 颜色只是名字。顶点 1 可用三色，顶点 2 与它相邻，可以用另两色。任意一套方案都可以通过重命名颜色，变成“1 红、2 蓝”。因此固定这两步，只需搜索原来六种开头中的一种。若题目把颜色名称不同的方案分开计数，就要把找到的每个代表按 <span class="arithmatex">\(3!=6\)</span> 种方式换色输出。</p>
 <p><strong>向前检查。</strong> 试着把 1、2、3 分别涂成红、蓝、绿。这三个点之间没有同色的相邻点，眼前是合法的。可它们都连着 7，所以 7 必定无色可用。现在就能退回第 3 层，省掉给 4、5、6 试色的工作。检查更多未来顶点也有代价，只有省下的搜索量值得时才划算。</p>
 <p><strong>最坏情况。</strong> 深度 <span class="arithmatex">\(n\)</span> 的完整 <span class="arithmatex">\(m\)</span> 叉树有 <span class="arithmatex">\(m^n\)</span> 个叶子。对 <span class="arithmatex">\(m\ge2\)</span>，结点总数 <span class="arithmatex">\(1+m+\cdots+m^n=O(m^n)\)</span>。每试一个颜色，扫描至多 <span class="arithmatex">\(n\)</span> 个已着色顶点检查冲突，得到课件的 <span class="arithmatex">\(O(nm^n)\)</span> 时间上界。按深度优先只保存当前颜色向量和每层下一个要试的颜色，除输入图和输出外占 <span class="arithmatex">\(O(n)\)</span> 空间。若每层都另存完整颜色集合，则最多要 <span class="arithmatex">\(O(nm)\)</span>。</p>
-<h3 id="_14">会议室为什么也可以用颜色表示<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_15">会议室为什么也可以用颜色表示<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=44">课件第 30 页</a></p>
 <p>每场会议画成一个顶点，两场会议的时间重叠就连一条边。每个房间对应一种颜色，相邻点异色就保证时间冲突的会议分开。把全部会议安排好，用到的颜色越少，房间就越少。</p>
 <p>例如会议甲从 9 点开到 10 点，乙从 9 点半开到 10 点半，丙从 10 点开到 11 点。若结束时房间可立即复用，甲和丙可以同房，乙必须单独用一间。图上只有甲乙、乙丙两条边，两种颜色足够。这里要安排<strong>全部会议</strong>，和只用一个房间、尽量多选几场会议的区间调度目标不同。</p>
-<h2 id="_15">只走一条路，怎样估计整棵树有多大<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h2 id="_16">只走一条路，怎样估计整棵树有多大<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=45">课件第 31–35 页</a></p>
 <p>想知道剪枝到底省下多少工作，最直接的办法是数一遍搜索树。但若为了估算就先把全树走一遍，几乎已经把题做完了。第 32 页给出一种蒙特卡洛（Monte Carlo）估算方法。虽然该页标题提到叶子，公式中连根和中间各层都加进去了，估计的是<strong>剪枝后整棵树的结点总数</strong>。</p>
 <ol>
@@ -2000,33 +2072,83 @@ A_k=\{1,\ldots,m\}\setminus\{x_j\mid j&lt;k,\ (j,k)\in E\}.
 \widehat N=1+b_1+b_1b_2+\cdots+\prod_{i=1}^h b_i.
 \]</div>
 <p>最前面的 1 是根。比如上一层估计有 2 个结点，抽到的这个结点有 3 个合法孩子，就估计下一层有 <span class="arithmatex">\(2\times3=6\)</span> 个结点。第 34 页的 <span class="arithmatex">\(r_{\mathrm{prev}}\)</span> 和 <span class="arithmatex">\(r_{\mathrm{current}}\)</span> 记录的就是这两个数，<span class="arithmatex">\(\ell\)</span> 累计到目前为止的估计总数。</p>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="49" data-slide-crop="0.045,0.139,0.954,0.875">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=49" aria-label="课件第 35 页。Estimate 只抽一个分支，用当前可选分支总数更新这一层的估计">查看课件原图</a></p>
+<figcaption>课件第 35 页。Estimate 只抽一个分支，用当前可选分支总数更新这一层的估计</figcaption>
+</figure>
+<p><strong>这里不能照搬刚才的删除操作。</strong> 第 19 页的 <span class="arithmatex">\(A_k\)</span> 会随着遍历逐个减少，第 35 页只抽一次，第 6 行还要用抽样前的完整分支数。以第 37 页抽到的 <span class="arithmatex">\((1,4,2)\)</span> 为例，先按第 1 行置 <span class="arithmatex">\(\ell=r_{\mathrm{prev}}=1\)</span>，把根结点算进去。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">第 <span class="arithmatex">\(k\)</span> 层</th>
+<th>第 3 行求 <span class="arithmatex">\(A_k\)</span></th>
+<th style="text-align: right;">第 5 行抽到</th>
+<th>第 6 行算 <span class="arithmatex">\(r_{\mathrm{current}}\)</span></th>
+<th>第 7 行更新 <span class="arithmatex">\(\ell\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\(\{1,2,3,4\}\)</span></td>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\(1\times4=4\)</span></td>
+<td><span class="arithmatex">\(1+4=5\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(\{3,4\}\)</span></td>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(4\times2=8\)</span></td>
+<td><span class="arithmatex">\(5+8=13\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\(\{2\}\)</span></td>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(8\times1=8\)</span></td>
+<td><span class="arithmatex">\(13+8=21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(\varnothing\)</span></td>
+<td style="text-align: right;">不抽</td>
+<td>第 4 行提前返回</td>
+<td>保持 21</td>
+</tr>
+</tbody>
+</table>
+<p>每轮第 8 行把刚算出的层宽交给下一轮。若一路走到完整解，最后一次加完后 <span class="arithmatex">\(k\)</span> 变成 <span class="arithmatex">\(n+1\)</span>，循环自然结束，走第 11 行返回。两种出口都返回累计值 <span class="arithmatex">\(\ell\)</span>。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Estimate(n):
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    x = 空前缀
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    level = 1
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    total = 1
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    for k = 1 .. n:
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        A = 当前前缀下第 k 项的合法选择
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    ell = 1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    r_prev = 1
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    k = 1
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    while k &lt;= n:
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        A = 根据 x[1..k-1] 计算本层的 A[k]
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        if A 为空:
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            break
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        level = level * size(A)
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        total = total + level
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        在 A 中等概率选一项，追加到 x
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    return total
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>MonteCarlo(n, t):
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    sum = 0
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    repeat t times:
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>        sum = sum + Estimate(n)
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    return sum / t
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            return ell
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        x[k] = 从 A 中等概率抽一个值
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        r_current = r_prev * size(A)
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        ell = ell + r_current
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        r_prev = r_current
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        k = k + 1
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    return ell
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>MonteCarlo(n, t):
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    sum = 0
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    repeat t times:
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        sum = sum + Estimate(n)
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    return sum / t
 </code></pre></div>
 <p>一次只走一条路径，最多走 <span class="arithmatex">\(n\)</span> 步，但每一步还要找出全部合法孩子。以皇后为例，用行和两种斜线标记，每层检查 <span class="arithmatex">\(n\)</span> 行，一次估算最多花 <span class="arithmatex">\(O(n^2)\)</span> 时间。重复 <span class="arithmatex">\(t\)</span> 次是 <span class="arithmatex">\(O(tn^2)\)</span>，每次可以复用 <span class="arithmatex">\(O(n)\)</span> 的存储空间。</p>
 <h3 id="17-21-13">四皇后的真实值是 17，为什么会估成 21 或 13<a class="headerlink" href="#17-21-13" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=50">课件第 36–39 页</a></p>
 <p>先数真实的树。第 0 层是空棋盘，第 1 层有 4 个选项。第一列放在行 1 或 4 时，第二列各有 2 个选项，放在行 2 或 3 时各有 1 个，共 <span class="arithmatex">\(2+1+1+2=6\)</span>。再往下只剩 4 个合法的三列前缀，最后有 2 个完整解。所以总数为 <span class="arithmatex">\(1+4+6+4+2=17\)</span>。</p>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="51" data-slide-crop="0.102,0.124,0.927,0.894">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=51" aria-label="课件第 37 页。左边红线抽到路径 (1,4,2)，右边按它的分支数推算出 21 个结点">查看课件原图</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf" data-slide-page="51" data-slide-crop="0.102,0.124,0.927,0.894">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2011%20-%20Backtracking%20%28I%29.pdf#page=51" aria-label="课件第 37 页。左边红线抽到路径 (1,4,2)，右边按它的分支数推算出 21 个结点">查看课件原图</a>
 <figcaption>课件第 37 页。左边红线抽到路径 (1,4,2)，右边按它的分支数推算出 21 个结点</figcaption>
 </figure>
+
 <p>图中抽到 <span class="arithmatex">\((1,4,2)\)</span>。第一列有 4 种放法，选中了行 1。此时第二列有 2 种放法，估算时把其他三种开头也都当成有 2 种，于是这一层估成 8，比真实的 6 多。选中行 4 后第三列只有 1 个选择，再下一列无处可放，估算就在这里停下。</p>
 <table>
 <thead>
@@ -2070,7 +2192,7 @@ A_k=\{1,\ldots,m\}\setminus\{x_j\mid j&lt;k,\ (j,k)\in E\}.
 <blockquote>
 <p><strong>课件算术勘误</strong>　第 40 页列出的 case 编号与前面三页的估计值没有一一对应。按第 37–39 页的顺序，若三种情况实际抽到了 1、1、2 次，那么这四次的<strong>样本均值</strong>是 <span class="arithmatex">\((21\times1+17\times1+13\times2)/4=16\)</span>。课件把这个算式写成了 17。理论期望确实是 17，但任意四次抽样未必刚好平均到 17。</p>
 </blockquote>
-<h3 id="_16">为什么长期平均可以信<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_17">为什么长期平均可以信<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <p>任选树上一个结点 <span class="arithmatex">\(v\)</span>。假设从根到它要经过的分支数是 <span class="arithmatex">\(b_1,\ldots,b_k\)</span>，每次都等概率选一个孩子，所以一次抽样恰好经过它的概率为</p>
 <div class="arithmatex">\[
 p_v=\frac{1}{b_1b_2\cdots b_k}.

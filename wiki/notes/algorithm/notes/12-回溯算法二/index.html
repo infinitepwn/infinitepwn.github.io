@@ -1739,6 +1739,62 @@ E(v)=C(v)+(n-k).
 <p>后面每个顶点最多贡献 1，所以上界不会低估。不过剩下的顶点之间也许互相冲突，这个上界有时偏大。记录当前团大小，算上界只需 <span class="arithmatex">\(O(1)\)</span>。用邻接矩阵检查一个新点至多花 <span class="arithmatex">\(O(n)\)</span>，最坏仍有 <span class="arithmatex">\(O(2^n)\)</span> 个结点，总时间上界为 <span class="arithmatex">\(O(n2^n)\)</span>。</p>
 <h3 id="_8">从三人团退出来，才找到四人团<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=32">课件第 24 页 · 二叉树逐步展开</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf" data-slide-page="38" data-slide-crop="0.092,0.1,0.875,0.935">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=38" aria-label="课件第 24 页的中间一帧。橙色叶子得到三人团后，右侧第一个上界为 3 的分支停止展开">查看课件原图</a>
+<figcaption>课件第 24 页的中间一帧。橙色叶子得到三人团后，右侧第一个上界为 3 的分支停止展开</figcaption>
+</figure>
+
+<p>先在这一帧停一下。左上角红点标出了最终会找到的四人团，<strong>此刻实际保存的答案要看右侧的 <span class="arithmatex">\(MC\)</span> 和 <span class="arithmatex">\(B\)</span></strong>。沿橙色方块往上找，路径是 <span class="arithmatex">\(1,2,\bot,4,\bot\)</span>。把边上的“选”和“跳过”写成位串，就能知道退回来后哪些量还有效。</p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>已决定的前缀</th>
+<th>当前团</th>
+<th style="text-align: right;"><span class="arithmatex">\(k\)</span></th>
+<th><span class="arithmatex">\(E=C+(5-k)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到橙色叶子，更新 <span class="arithmatex">\(MC\)</span> 和 <span class="arithmatex">\(B\)</span></td>
+<td><code>11010</code></td>
+<td><span class="arithmatex">\(\{1,2,4\}\)</span></td>
+<td style="text-align: right;">5</td>
+<td><span class="arithmatex">\(3+0=3\)</span></td>
+</tr>
+<tr>
+<td>第 5 个点已经试完，撤销第 4 个点</td>
+<td><code>110</code></td>
+<td><span class="arithmatex">\(\{1,2\}\)</span></td>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\(2+2=4\)</span></td>
+</tr>
+<tr>
+<td>这次跳过 4，仍然消耗一层</td>
+<td><code>1100</code></td>
+<td><span class="arithmatex">\(\{1,2\}\)</span></td>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(2+1=3\)</span>，剪枝</td>
+</tr>
+<tr>
+<td>选 2 的所有路已搜完，退回到只选 1</td>
+<td><code>1</code></td>
+<td><span class="arithmatex">\(\{1\}\)</span></td>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\(1+4=5\)</span></td>
+</tr>
+<tr>
+<td>跳过 2，改走右支</td>
+<td><code>10</code></td>
+<td><span class="arithmatex">\(\{1\}\)</span></td>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(1+3=4\)</span>，继续</td>
+</tr>
+</tbody>
+</table>
+<p>容易写错的是第三行。跳过 4，当前团的大小没变，但还没决定的顶点从两个减到一个。再看第五行，虽然当前只选了一个点，仍有机会超过 3。回溯时要恢复当前团和下标，搜到过的最好成绩 <span class="arithmatex">\(B=3\)</span> 要一直保留。</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=39">下一帧</a>从 <code>10</code> 开始往下走，<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=40">再下一帧</a>已经走到了 <code>10111</code>。下面把完整过程和这两次更新对上。</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf" data-slide-page="43" data-slide-crop="0.092,0.095,0.846,0.94">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=43" aria-label="第 24 页，虚线表示加入失败，垂直符号表示跳过该点，橙色和红色方块是两次找到的团">查看课件原图</a>
 <figcaption>第 24 页，虚线表示加入失败，垂直符号表示跳过该点，橙色和红色方块是两次找到的团</figcaption>
@@ -1869,6 +1925,44 @@ E(i_1,\ldots,i_k,i_{k+1})
 </tr>
 </tbody>
 </table>
+<p><strong>剪掉 <span class="arithmatex">\(1\to3\to2\)</span> 之后，下一步拿哪个数接着算？</strong> 回到城市 3 时，把刚访问的 2 放回未访问集合 <span class="arithmatex">\(U\)</span>，同时撤销刚才的费用替换，<span class="arithmatex">\(E=26-13+7=20\)</span>。接下来试 4，需要用 20 做起点。若从 26 往下累加，就会把已经撤销的路程也算进去。</p>
+<table>
+<thead>
+<tr>
+<th>当前前缀</th>
+<th>剩余城市 <span class="arithmatex">\(U\)</span></th>
+<th>把哪项估价换成实价</th>
+<th>更新后的数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\((1,3)\)</span></td>
+<td><span class="arithmatex">\(\{2,4\}\)</span></td>
+<td>撤销 <span class="arithmatex">\(3\to2\)</span></td>
+<td><span class="arithmatex">\(26-13+7=20\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1,3,4)\)</span></td>
+<td><span class="arithmatex">\(\{2\}\)</span></td>
+<td><span class="arithmatex">\(3\to4\)</span></td>
+<td><span class="arithmatex">\(20-7+7=20\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((1,3,4,2)\)</span></td>
+<td><span class="arithmatex">\(\varnothing\)</span></td>
+<td><span class="arithmatex">\(4\to2\)</span></td>
+<td><span class="arithmatex">\(20-2+2=20\)</span></td>
+</tr>
+<tr>
+<td>回到 1</td>
+<td>已完成</td>
+<td><span class="arithmatex">\(2\to1\)</span></td>
+<td><span class="arithmatex">\(20-2+5=23\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>倒数第二行已经访问完四座城市，数值却还是 20。因为城市 2 的出发费仍按最便宜的 2 预留，最后只能回到 1，实际要付 5。补完回程才得到真正的路线长度 23。写递归时可以把 <span class="arithmatex">\(E\)</span> 按值传给下一层，每次返回后，父结点的估计值自然保持不变。</p>
 <p>从稠密距离矩阵算出全部 <span class="arithmatex">\(\ell_i\)</span> 花 <span class="arithmatex">\(O(n^2)\)</span>，根结点求和花 <span class="arithmatex">\(O(n)\)</span>，以后每次向下一步只花 <span class="arithmatex">\(O(1)\)</span> 更新下界。按课件的计法，每条完整路线至多走 <span class="arithmatex">\(O(n)\)</span> 步，最坏时间上界为 <span class="arithmatex">\(O(n\cdot(n-1)!)=O(n!)\)</span>。对称性和剪枝能少走很多路，最坏情况仍是阶乘级。</p>
 <h2 id="_12">把两讲的回溯放在一起看<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2012%20-%20Backtracking%20%28II%29.pdf#page=62">课件第 33–35 页 · Summary</a></p>

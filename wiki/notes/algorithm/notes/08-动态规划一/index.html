@@ -1399,6 +1399,15 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
+  <a href="#22-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 22 页的两行伪代码怎样补上第 23 页的前驱
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
   <a href="#lis-recursion" class="md-nav__link">
     <span class="md-ellipsis">
       递推式写成递归，为什么突然很慢
@@ -1477,6 +1486,15 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       手算最后一段该切在哪里
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#compress-traceback" class="md-nav__link">
+    <span class="md-ellipsis">
+      对照 Compress 和 Traceback 写完整的压缩过程
     </span>
   </a>
 
@@ -1678,6 +1696,8 @@ d[v]=\min_{(u,v)\in E}\{d[u]+w(u,v)\}.
 <p><strong>最优子结构</strong>可以用替换法理解。假如一条到 <span class="arithmatex">\(e\)</span> 的最短路最后走 <span class="arithmatex">\(d\to e\)</span>，前面到 <span class="arithmatex">\(d\)</span> 的那段却还有更短的走法。把前一段换掉，最后一条边照走，整条路就更短了，矛盾。因此固定最后一步后，前面的部分可以直接采用对应子问题的最优解。</p>
 <p>这解释了为什么能用小问题的答案。要按顺序一遍算完，还得找出<strong>先算谁、后算谁</strong>。即使题目里没有图，也能把每个子问题画成一个点。如果算 <span class="arithmatex">\(v\)</span> 需要读 <span class="arithmatex">\(u\)</span>，就画一条 <span class="arithmatex">\(u\to v\)</span>。这张依赖图无环时，沿着它的拓扑序填表，就能做到每次读到的都是算好的值。课件称它为隐式 DAG。</p>
 <p>同一个顺序还能解决别的问题。求 DAG 上从 <span class="arithmatex">\(s\)</span> 出发的最长路时，把不可达值换成 <span class="arithmatex">\(-\infty\)</span>，把取最小改成取最大。若各段独立成功且概率非负，求成功概率最高的路线时，把沿途相加换成相乘，源点初值为 <span class="arithmatex">\(1\)</span>。</p>
+<p><strong>按第 12 页的顺序，怎样从图中写出程序？</strong> 先遮住所有最短距离，只留下箭头和边权。把源点 <span class="arithmatex">\(s\)</span> 的 0 写进去，接着用手指盖住还没算过的顶点。一个点的所有入边都从已写好数的点出发时，才轮到它填数。比如刚填完 <span class="arithmatex">\(c\)</span>，虽然已经能沿 <span class="arithmatex">\(c\to d\)</span> 算出 5，这时 <span class="arithmatex">\(b\)</span> 的位置还空着，先别断言 5 就是最后的答案。等 <span class="arithmatex">\(b\)</span> 那条路也算出来，再比较 <span class="arithmatex">\(5\)</span> 和 <span class="arithmatex">\(8\)</span>，同时把胜出的 <span class="arithmatex">\(c\)</span> 记在 <span class="arithmatex">\(d\)</span> 旁边。</p>
+<p>这也解释了第 9 页 Algorithm 2 为什么把“按拓扑序”写在循环开头。程序预先排好顺序，就省去了填一格、再反复寻找下一个能填的点的过程。接下来遇到没有显式画图的题，可以反过来想，读表时需要哪些旧格子？只要这些格子都排在当前格之前，就可以按这个次序填下去。</p>
 <h2 id="floydwarshall">Floyd–Warshall 全源最短路<a class="headerlink" href="#floydwarshall" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=20">课件第 14–17 页 · All Pairs Shortest Paths</a></p>
 <p>有环的图很难直接给顶点排出上面的顺序。若还可能有负边，普通 Dijkstra 也失去了保证。一个办法是把每个顶点依次当起点，各跑一遍 Bellman–Ford，总时间 <span class="arithmatex">\(O(|V|^2|E|)\)</span>。在边数与顶点数平方同阶的稠密图上，这个上界变成 <span class="arithmatex">\(O(|V|^4)\)</span>。Floyd–Warshall 把所有点对一起算，只需 <span class="arithmatex">\(\Theta(|V|^3)\)</span>。关键在于给路径加上一个限制，恢复可以逐层计算的顺序。</p>
@@ -1772,13 +1792,70 @@ L[j]=1+\max_{\substack{i&lt;j\\a_i&lt;a_j}} L[i],
 <p>答案是 <span class="arithmatex">\(\max_j L[j]=4\)</span>。在序列末尾再接一个 <span class="arithmatex">\(1\)</span>，最后一格的值会变为 <span class="arithmatex">\(1\)</span>，全局答案仍为 <span class="arithmatex">\(4\)</span>。因此要在所有结尾位置里取最大值</p>
 <p>表中最后一行记录<strong>下标</strong>。第 6、7 格的长度并列第一。从第 6 格沿 <span class="arithmatex">\(6\to5\to4\to2\)</span> 找回去，反过来读对应的数得到 <span class="arithmatex">\((2,3,6,9)\)</span>。从第 7 格回溯就得到上面以 <span class="arithmatex">\(7\)</span> 结尾的解。只存一个前驱就能找回一组解。</p>
 <p>课件说可以建反图 <span class="arithmatex">\(G^R\)</span>，用意是让每个点能直接查到自己的前驱。已经有图时，反向建表和遍历共需 <span class="arithmatex">\(\Theta(n+|E|)\)</span> 时间。若只有数组，最简单的办法是对每个 <span class="arithmatex">\(j\)</span> 扫描所有 <span class="arithmatex">\(i&lt;j\)</span>，边判断边更新，时间 <span class="arithmatex">\(\Theta(n^2)\)</span>，额外空间 <span class="arithmatex">\(\Theta(n)\)</span>。严格递增时有 <span class="arithmatex">\(n(n-1)/2\)</span> 条边，把边全存下来反而要二次空间。</p>
+<h3 id="22-23">第 22 页的两行伪代码怎样补上第 23 页的前驱<a class="headerlink" href="#22-23" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=33">课件第 22–23 页</a></p>
+<p>第 22 页 Algorithm 7 第一行用一个最大值符号代替了整段内循环。第 23 页再问，找到最大值时，能不能顺手记下它从哪个位置来？把这两页合起来写，先初始化单个元素，再用更好的前驱替换它。这里假定数组非空，下标从 1 开始，0 表示没有前驱。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>LIS(a, n):
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    last = 1
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    for j = 1 to n:
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        L[j] = 1
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        prev[j] = 0
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        for i = 1 to j-1:
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>            if a[i] &lt; a[j] and L[i] + 1 &gt; L[j]:
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                L[j] = L[i] + 1
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                prev[j] = i
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        if L[j] &gt; L[last]:
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>            last = j
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    return L[last], last, prev
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>Trace(a, last, prev):
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    answer = []
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    while last != 0:
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        append a[last] to answer
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        last = prev[last]
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    return reverse(answer)
+</code></pre></div>
+<p>只看原例里 <span class="arithmatex">\(j=5\)</span> 的一次循环。当前数是 <span class="arithmatex">\(6\)</span>，先假设只取它自己，手里拿着 <span class="arithmatex">\((L[5],\mathrm{prev}[5])=(1,0)\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th>试哪个前驱</th>
+<th>是否能接在它后面</th>
+<th>比完后留下的长度和前驱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(a_1=5\)</span></td>
+<td><span class="arithmatex">\(5&lt;6\)</span>，候选长度为 <span class="arithmatex">\(1+1=2\)</span></td>
+<td><span class="arithmatex">\((2,1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a_2=2\)</span></td>
+<td>能接，但同样只有 2 项，严格大于才替换</td>
+<td><span class="arithmatex">\((2,1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a_3=8\)</span></td>
+<td><span class="arithmatex">\(8&gt;6\)</span>，连边的条件不成立</td>
+<td><span class="arithmatex">\((2,1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a_4=3\)</span></td>
+<td><span class="arithmatex">\(3&lt;6\)</span>，这次能接成 <span class="arithmatex">\(2+1=3\)</span> 项</td>
+<td><span class="arithmatex">\((3,4)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>因此第 5 格里存的前驱是 <strong>4</strong>。回溯时先用它作下标，才读到数值 3。再往下填，第 6 格先达到长度 4，第 7 格只能追平，所以这份代码会返回第 6 格。若把更新 <code>last</code> 的条件改成大于等于，就会选择第 7 格。两种情况下，最后沿前驱走几步就输出几个数，最多走 <span class="arithmatex">\(n\)</span> 步。</p>
 <h3 id="lis-recursion">递推式写成递归，为什么突然很慢<a class="headerlink" href="#lis-recursion" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=37">课件第 24–27 页 · Recursion? No, thanks.</a></p>
 <p>换一组<strong>严格递增</strong>的数 <span class="arithmatex">\((1,2,3,4,5)\)</span>。算 <span class="arithmatex">\(L(5)\)</span> 时，前 4 个位置都能接上来。直接调用 <span class="arithmatex">\(L(1),\ldots,L(4)\)</span>，其中 <span class="arithmatex">\(L(4)\)</span> 又会调用一遍 <span class="arithmatex">\(L(1),L(2),L(3)\)</span>。图里同名的节点算的就是同一件事。</p>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="40" data-slide-crop="0.185,0.089,0.819,0.67">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=40" aria-label="求 L(5) 的递归树。顺着最右侧 L(4) 往下看，左边已经出现的 L(3) 又被展开了一次">查看课件原图</a></p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf" data-slide-page="40" data-slide-crop="0.185,0.089,0.819,0.67">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=40" aria-label="求 L(5) 的递归树。顺着最右侧 L(4) 往下看，左边已经出现的 L(3) 又被展开了一次">查看课件原图</a>
 <figcaption>求 L(5) 的递归树。顺着最右侧 L(4) 往下看，左边已经出现的 L(3) 又被展开了一次</figcaption>
 </figure>
+
 <p><strong>数一数图中的节点。</strong> 把本次调用本身也算上，课件第 25 页各棵子树的节点数相加后，还应加上根节点的 <span class="arithmatex">\(1\)</span>。</p>
 <div class="arithmatex">\[
 C(1)=1,\qquad C(n)=1+\sum_{i=1}^{n-1} C(i).
@@ -1864,19 +1941,19 @@ E_1=A[1],\qquad E_i=\max\{A[i],\,E_{i-1}+A[i]\}.
 </table>
 <p>算到 <span class="arithmatex">\(11\)</span> 时，接上前面的 <span class="arithmatex">\(-2\)</span> 只能得到 <span class="arithmatex">\(9\)</span>，所以左边界改为 <span class="arithmatex">\(2\)</span>。下一项是 <span class="arithmatex">\(-4\)</span>，接上前面的 <span class="arithmatex">\(11\)</span> 得 <span class="arithmatex">\(7\)</span>，比单独取 <span class="arithmatex">\(-4\)</span> 更大，左边界保持为 <span class="arithmatex">\(2\)</span>。再接上 <span class="arithmatex">\(13\)</span> 得 <span class="arithmatex">\(20\)</span>，于是记录最优区间 <span class="arithmatex">\([2,4]\)</span>。后面的 <span class="arithmatex">\(15,13\)</span> 都是对应位置的最优结尾值，全局最优仍是之前记录的 <span class="arithmatex">\(20\)</span></p>
 <p>如果 <span class="arithmatex">\(E_{i-1}=0\)</span>，接上旧区间或从 <span class="arithmatex">\(i\)</span> 重新开始的和一样。课件伪代码选择重新开始。下面把全局答案和结尾值分开存，进入循环时就检查第一项，避免漏掉 <span class="arithmatex">\((5,-9)\)</span> 这种最优区间只有第一项的输入。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>best = 0, left = 0, right = 0
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ending = 0, start = 1
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>for i = 1, ..., n:
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    if ending &gt; 0:
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        ending = ending + A[i]
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    else:
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        ending = A[i]
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        start = i
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    if ending &gt; best:
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>        best = ending
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        left = start
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        right = i
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>return best, left, right
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>best = 0, left = 0, right = 0
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ending = 0, start = 1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>for i = 1, ..., n:
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    if ending &gt; 0:
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        ending = ending + A[i]
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    else:
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        ending = A[i]
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        start = i
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    if ending &gt; best:
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        best = ending
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        left = start
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        right = i
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>return best, left, right
 </code></pre></div>
 <p>按课件存下所有 <span class="arithmatex">\(\mathrm{OPT}(i)\)</span> 和左端点 <span class="arithmatex">\(L(i)\)</span> 要 <span class="arithmatex">\(\Theta(n)\)</span> 空间。下一步只读上一格，像上面这样保留当前和、当前起点和历史最优的两端就够了，时间 <span class="arithmatex">\(\Theta(n)\)</span>，额外空间 <span class="arithmatex">\(\Theta(1)\)</span>。</p>
 <div class="admonition tip">
@@ -1980,6 +2057,89 @@ F[i]=\min_{1\le\ell\le\min(256,i)}
 </table>
 <p>到 <span class="arithmatex">\(i=6\)</span> 时，选最后两个像素 <span class="arithmatex">\((1,2)\)</span> 共用 2 位，开销是 <span class="arithmatex">\(F[4]+11+2\cdot2=57\)</span>。如果在这一段的左侧加进 <span class="arithmatex">\(255\)</span>，虽然省去一次分段，三个像素的位宽会一起变成 8 位，所以得到 <span class="arithmatex">\(F[3]+11+3\cdot8=58\)</span>。从 <span class="arithmatex">\(6\)</span> 查到 <span class="arithmatex">\(L[6]=2\)</span>，减去 <span class="arithmatex">\(2\)</span> 来到 <span class="arithmatex">\(4\)</span>，继续沿 <span class="arithmatex">\(6\to4\to3\to0\)</span> 走。读出的段长依次为 <span class="arithmatex">\(2,1,3\)</span>，先读到的是最后一段，所以还要反转一次，得到 <span class="arithmatex">\((10,12,15)\)</span>、<span class="arithmatex">\((255)\)</span>、<span class="arithmatex">\((1,2)\)</span>。</p>
 <p>把表填到第 12 格，<span class="arithmatex">\(F[12]=69\)</span>，最后一段长度为 <span class="arithmatex">\(8\)</span>。回溯走 <span class="arithmatex">\(12\to4\to3\to0\)</span>，正好得到课件第 41 页的第一种切法。现在才知道它在所有合法切法里也最优。回溯每次至少减 1，最多走 <span class="arithmatex">\(n\)</span> 步。</p>
+<h3 id="compress-traceback">对照 Compress 和 Traceback 写完整的压缩过程<a class="headerlink" href="#compress-traceback" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%208%20-%20Dynamic_Programming%20%28I%29.pdf#page=67">课件第 44–47 页</a></p>
+<p>第 44 页 Algorithm 12 的第 5 行写成了 <code>length(左端点, 右端点)</code>，要算的是存下这段中<strong>一个像素</strong>需要的位宽。段内像素的个数已经由循环变量给出。第 6 行比较成功时，最少位数和最后一段的长度要一起改动。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Compress(a, n):
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    F[0] = 0
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    for i = 1 to n:
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        F[i] = infinity
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        L[i] = 0
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        b = 1
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        for t = 1 to min(i, 256):
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            b = max(b, bit_length(a[i-t+1]))
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>            cost = F[i-t] + 11 + t*b
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>            if cost &lt; F[i]:
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>                F[i] = cost
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>                L[i] = t
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    return F[n], L
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>Traceback(L, n):
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    P = []
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    while n &gt; 0:
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        t = L[n]
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>        append t to P
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>        n = n - t
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    return reverse(P)
+</code></pre></div>
+<p>对照第 45 页的问号，把 <span class="arithmatex">\(i\)</span> 固定为 6。内层每次把左边界推远一个位置，前一轮扫过的像素仍在段内，位宽只可能维持或增大。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><span class="arithmatex">\(t\)</span></th>
+<th style="text-align: right;">新纳入的像素</th>
+<th style="text-align: right;">当前位宽 <span class="arithmatex">\(b\)</span></th>
+<th>比较的式子</th>
+<th>保留的 <span class="arithmatex">\((F[6],L[6])\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(50+11+2=63\)</span></td>
+<td><span class="arithmatex">\((63,1)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(42+11+4=57\)</span></td>
+<td><span class="arithmatex">\((57,2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(23+11+24=58\)</span></td>
+<td><span class="arithmatex">\((57,2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(19+11+32=62\)</span></td>
+<td><span class="arithmatex">\((57,2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(15+11+40=66\)</span></td>
+<td><span class="arithmatex">\((57,2)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(0+11+48=59\)</span></td>
+<td><span class="arithmatex">\((57,2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>注意第 4 次加入的 15 只需 4 位，段里的 255 还在，所以 <span class="arithmatex">\(b\)</span> 仍为 8。开下一轮外循环时才把 <span class="arithmatex">\(b\)</span> 重新设为 1。把段长上限临时写成 <span class="arithmatex">\(B\)</span>，若每次都重新扫描整段，最多要检查 <span class="arithmatex">\(1+2+\cdots+B\)</span> 个像素。这样从右向左只看新加入的一个像素，每个右端点最多检查 <span class="arithmatex">\(B\)</span> 次，便得到了课件的 <span class="arithmatex">\(O(256n)\)</span>。</p>
+<p>第 47 页 Algorithm 13 的参数是整张 <span class="arithmatex">\(L\)</span> 表。只拿到最后一个数 <span class="arithmatex">\(L[6]=2\)</span>，最多能知道最后两项放在一起。要继续往前切，还得读取 <span class="arithmatex">\(L[4]\)</span> 和 <span class="arithmatex">\(L[3]\)</span>。伪代码把段长先存进 <span class="arithmatex">\(t\)</span>，这样更新 <span class="arithmatex">\(n\)</span> 后就不会误把下一段的长度当成本段长度。</p>
 <h2 id="_10">相关笔记<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../05-%E5%88%86%E6%B2%BB%E7%AE%97%E6%B3%95%E4%BA%8C/">分治算法（二）</a></li>

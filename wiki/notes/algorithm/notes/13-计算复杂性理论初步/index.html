@@ -1390,9 +1390,27 @@
 </li>
 
           <li class="md-nav__item">
+  <a href="#13-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      把第 13 页的分支和第 21 页的证书对上
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       哈密顿路径
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      沿红边实际验一次
     </span>
   </a>
 
@@ -1404,7 +1422,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       能验证就一定能求解吗
     </span>
@@ -1413,7 +1431,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       归约往哪边写
     </span>
@@ -1423,7 +1441,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       补一个图上的例子
     </span>
@@ -1456,7 +1474,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       两条常考的推论
     </span>
@@ -1470,7 +1488,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       随机选一条路和存在一条路
     </span>
@@ -1489,7 +1507,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       要投多少票
     </span>
@@ -1512,7 +1530,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       单边错误、零错误和随机算法的范围
     </span>
@@ -1521,7 +1539,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       时间花得多，空间也一定大吗
     </span>
@@ -1530,7 +1548,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       只肯回答“是或否”，怎样找出具体的解
     </span>
@@ -1540,7 +1558,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       给问题加一个上界
     </span>
@@ -1549,7 +1567,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       为什么找第一个“是”后还要减一
     </span>
@@ -1558,7 +1576,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       换一个问题，先看输入和输出
     </span>
@@ -1572,7 +1590,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#_21" class="md-nav__link">
     <span class="md-ellipsis">
       最坏情况和平均情况分别对谁取值
     </span>
@@ -1581,7 +1599,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1773,6 +1791,46 @@ x\in L \iff \exists w,\quad |w|\le p(|x|)\ \land\ V(x,w)=1,
 </tbody>
 </table>
 <p>如果把第一位改成 <span class="arithmatex">\(0\)</span>，得到 <span class="arithmatex">\(0100\)</span>，第二个子句就变成 <span class="arithmatex">\(0\lor0\lor0\)</span>。这只说明 <span class="arithmatex">\(0100\)</span> 不行，刚才的 <span class="arithmatex">\(1100\)</span> 依旧有效。</p>
+<h3 id="13-21">把第 13 页的分支和第 21 页的证书对上<a class="headerlink" href="#13-21" title="Permanent link">&para;</a></h3>
+<p>现在用同一个公式做一次非确定性计算。按顺序为四个变量各选一位，走左边表示 0，走右边表示 1。走完四层才检查公式。下表跟踪两条分支，竖着看每次多写一位。</p>
+<table>
+<thead>
+<tr>
+<th>非确定性机器做什么</th>
+<th>第一条分支</th>
+<th>第二条分支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>猜 <span class="arithmatex">\(x_1\)</span></td>
+<td>右，<code>1</code></td>
+<td>左，<code>0</code></td>
+</tr>
+<tr>
+<td>猜 <span class="arithmatex">\(x_2\)</span></td>
+<td>右，<code>11</code></td>
+<td>右，<code>01</code></td>
+</tr>
+<tr>
+<td>猜 <span class="arithmatex">\(x_3\)</span></td>
+<td>左，<code>110</code></td>
+<td>左，<code>010</code></td>
+</tr>
+<tr>
+<td>猜 <span class="arithmatex">\(x_4\)</span></td>
+<td>左，<code>1100</code></td>
+<td>左，<code>0100</code></td>
+</tr>
+<tr>
+<td>按顺序核对子句</td>
+<td>三个都真，本分支接受</td>
+<td>第二个为假，本分支拒绝</td>
+</tr>
+</tbody>
+</table>
+<p>第 21 页把猜出来的这串左右选择写成 <span class="arithmatex">\(w\)</span>。确定性验证器直接拿到 <span class="arithmatex">\(w=1100\)</span>，按上表走第一条路即可。非确定性机器的接受规则是<strong>存在一条接受分支</strong>，所以即使先看到右栏的拒绝，也不能停下来断定无解。</p>
+<p>如果按第 13 页的 BFS 用普通机器模拟，队列开始只放空串。取出空串，放入 <code>0</code> 和 <code>1</code>。再逐个取出它们，得到下一层 <code>00</code>、<code>01</code>、<code>10</code>、<code>11</code>。到第 4 层共有 16 个完整赋值。这道题的 <code>0000</code> 就已经满足公式，按这个次序找到它就可以停。只有所有候选都失败，模拟器才能回答无解。<strong>上面表里并排的两条分支只是两条示例，不代表 BFS 的访问顺序。</strong></p>
 <p>若有 <span class="arithmatex">\(n\)</span> 个变量、<span class="arithmatex">\(m\)</span> 个三文字子句，证书只占 <span class="arithmatex">\(n\)</span> 位。在能按编号直接查变量值的模型下，检查所有子句只需查看至多 <span class="arithmatex">\(3m\)</span> 个文字。自己穷举则有 <span class="arithmatex">\(2^n\)</span> 份候选赋值可试。</p>
 <h3 id="_7">哈密顿路径<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=59">课件第 24 页 · Hamilton Path</a></p>
@@ -1783,13 +1841,66 @@ x\in L \iff \exists w,\quad |w|\le p(|x|)\ \land\ V(x,w)=1,
 
 <p>题目问有没有一条简单路径，把每个顶点都访问恰好一次。图中的红边甚至围成了一个环，去掉其中任意一条红边，沿剩下的红边走，就能得到一条哈密顿路径。</p>
 <p>证书可以写成顶点序列 <span class="arithmatex">\((v_1,\ldots,v_k)\)</span>。先检查 <span class="arithmatex">\(k=|V|\)</span>，再用标记数组检查每个顶点合法且没有重复，最后逐对检查 <span class="arithmatex">\((v_i,v_{i+1})\in E\)</span>。<strong>只核对顶点没有漏掉还不够</strong>，列表里相邻的两个点可能根本没有边。若改问哈密顿<strong>回路</strong>，还要多验一条 <span class="arithmatex">\((v_k,v_1)\)</span>。</p>
-<h2 id="_8">能验证就一定能求解吗<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h3 id="_8">沿红边实际验一次<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>给图中没有名字的点临时编号。外层五边形从正上方开始顺时针记为 <span class="arithmatex">\(A_1,\ldots,A_5\)</span>，中间一圈从正上方开始顺时针记为 <span class="arithmatex">\(B_1,\ldots,B_{10}\)</span>，内层小五边形从<strong>左上角</strong>开始顺时针记为 <span class="arithmatex">\(C_1,\ldots,C_5\)</span>。中间一圈正下方的点是 <span class="arithmatex">\(B_6\)</span>，紧挨它上方的是 <span class="arithmatex">\(C_4\)</span>。</p>
+<p>先断开外层左上方的红边 <span class="arithmatex">\(A_5A_1\)</span>。从 <span class="arithmatex">\(A_1\)</span> 出发，沿图中的其余红边走，不走虚线。</p>
+<table>
+<thead>
+<tr>
+<th>走到哪一段</th>
+<th>依次写入证书的顶点</th>
+<th style="text-align: right;">已见顶点数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从顶部绕到右下角</td>
+<td><span class="arithmatex">\(A_1,A_2,A_3\)</span></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>从右下角向内拐</td>
+<td><span class="arithmatex">\(B_5,B_6\)</span></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>进入内圈，先向左上方走</td>
+<td><span class="arithmatex">\(C_4,C_5,C_1,C_2,C_3\)</span></td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>回到中间一圈，从右侧绕过顶部到左下</td>
+<td><span class="arithmatex">\(B_4,B_3,B_2,B_1,B_{10},B_9,B_8,B_7\)</span></td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>回到外圈的左下角，再往左上方走</td>
+<td><span class="arithmatex">\(A_4,A_5\)</span></td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>验证器可以边读边验，换行处也要查边，例如第 5、6 个点之间的 <span class="arithmatex">\(B_6C_4\)</span>。检查到 <span class="arithmatex">\(A_5\)</span> 时恰好见过 20 个不同的点，且连续的 19 对都相邻，路径验证结束。要验回路，最后再把刚刚断开的 <span class="arithmatex">\(A_5A_1\)</span> 查一遍。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>VerifyPath(G, w):
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    if length(w) != number_of_vertices(G):
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        return false
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    seen = 空集合
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    for i = 1 .. length(w):
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        if w[i] 不在 G 中 or w[i] 已在 seen 中:
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            return false
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        if i &gt; 1 and w[i-1] 与 w[i] 之间没有边:
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            return false
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        把 w[i] 加入 seen
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    return true
+</code></pre></div>
+<p>顶点已有连续编号、邻接矩阵已给定时，用布尔数组作 <code>seen</code>，查点和查边都只要常数时间，整次验证花 <span class="arithmatex">\(O(\lvert V\rvert)\)</span> 时间和额外空间。若用邻接表，逐段扫描前一个点的邻居，每个顶点至多作为前驱一次，总时间为 <span class="arithmatex">\(O(\lvert V\rvert+\lvert E\rvert)\)</span>。</p>
+<h2 id="_9">能验证就一定能求解吗<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=62">课件第 25–31 页 · P vs. NP</a></p>
 <p>先看确定的部分。若 <span class="arithmatex">\(L\in\mathrm P\)</span>，验证器完全可以忽略证书，自己运行判定算法。它在所有“是”实例上接受，在所有“否”实例上拒绝。这样就证明了 <span class="arithmatex">\(\mathrm P\subseteq\mathrm{NP}\)</span>。</p>
 <p>反方向才是 <strong>P 与 NP 问题</strong>。每道有短证书且容易核对的判定题，是否都能在没有证书时直接用确定性多项式时间判定？课件把历史线索串到了 1956 年 Gödel 的信、1965 年 Edmonds 对多项式时间的讨论、1971 年 Cook 的工作和 1973 年 Levin 的独立工作。</p>
 <p>如果两类相等，像 3-SAT 这样的判定题就都有多项式时间算法。甚至能用判定结果逐步缩小范围，找到具体的满足赋值，第 66 页会演示。即便是多项式时间，若次数很高，也未必适合实际规模。</p>
 <p>课件介绍的主流猜想是 <span class="arithmatex">\(\mathrm P\ne\mathrm{NP}\)</span>。注意猜想和证明的距离。<strong>穷举有 <span class="arithmatex">\(2^n\)</span> 种选择，只说明这一种算法的开销</strong>。要排除多项式时间算法，得排除所有可能更聪明的做法，包括还没被想到的做法。</p>
-<h2 id="_9">归约往哪边写<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_10">归约往哪边写<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=81">课件第 33–34 页 · Karp Reduction</a></p>
 <p>假设手头有一个能判定 <span class="arithmatex">\(B\)</span> 的程序，想拿它来解决 <span class="arithmatex">\(A\)</span>。先把任意一个 <span class="arithmatex">\(A\)</span> 的实例 <span class="arithmatex">\(x\)</span> 改写成一个 <span class="arithmatex">\(B\)</span> 的实例 <span class="arithmatex">\(R(x)\)</span>，再直接返回 <span class="arithmatex">\(B\)</span> 给出的答案。若 <span class="arithmatex">\(R\)</span> 在确定性多项式时间内完成，并且</p>
 <div class="arithmatex">\[
@@ -1797,7 +1908,7 @@ x\in A\iff R(x)\in B,
 \]</div>
 <p>就记为 <span class="arithmatex">\(A\le_p B\)</span>，叫<strong>多项式时间多对一归约</strong>，也叫 Karp 归约。双向都能归约才写 <span class="arithmatex">\(A\equiv_p B\)</span>。</p>
 <p><strong>箭头顺着题目改写的方向走。</strong> 如果 <span class="arithmatex">\(B\)</span> 有快速算法，<span class="arithmatex">\(A\)</span> 就能借来用。如果已知 <span class="arithmatex">\(A\)</span> 很难，那么能解决 <span class="arithmatex">\(A\)</span> 的 <span class="arithmatex">\(B\)</span> 至少也一样难。</p>
-<h3 id="_10">补一个图上的例子<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<h3 id="_11">补一个图上的例子<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>给定简单无向图 <span class="arithmatex">\(G\)</span> 和整数 <span class="arithmatex">\(k\)</span>，问能否选出 <span class="arithmatex">\(k\)</span> 个点，让它们两两相邻。这是团问题（CLIQUE）。现在只有一个程序能判断能否选出 <span class="arithmatex">\(k\)</span> 个两两<strong>不相邻</strong>的点，即独立集问题（INDEPENDENT SET）。</p>
 <p>把 <span class="arithmatex">\(G\)</span> 变成补图 <span class="arithmatex">\(\overline G\)</span>。每对不同顶点之间，有边就删掉，没边就加上。原来的三角形在补图中会变成三个互不相邻的点，反过来也成立。于是对于同一组顶点 <span class="arithmatex">\(S\)</span>，</p>
 <div class="arithmatex">\[
@@ -1873,7 +1984,7 @@ L\in\mathrm{coNP}\iff\overline L\in\mathrm{NP}.
 <blockquote>
 <p><strong>第 43 页的归约符号容易误读。</strong> 有 SAT 判定程序，调用它一次再把答案取反，确实能判定 UNSAT。这允许在查询后处理结果，属于图灵归约。第 34 页的 Karp 归约要求改写输入后直接保留答案。若按那个定义理解第 43 页的 <span class="arithmatex">\(\mathrm{SAT}\equiv_p\mathrm{UNSAT}\)</span>，就会推出 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>，目前没有这样的结论。哈密顿回路与它的补问题也有同一区别。</p>
 </blockquote>
-<h3 id="_11">两条常考的推论<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_12">两条常考的推论<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=119">课件第 44–45 页 · NP 与 coNP 的交集</a></p>
 <p><strong>第一条，<span class="arithmatex">\(\mathrm{NP}\ne\mathrm{coNP}\)</span> 能推出 <span class="arithmatex">\(\mathrm P\ne\mathrm{NP}\)</span>。</strong> 看逆否命题。确定性判定程序把答案翻转就能判定补语言，所以 <span class="arithmatex">\(\mathrm P\)</span> 对取补封闭。若 <span class="arithmatex">\(\mathrm P=\mathrm{NP}\)</span>，NP 也就对取补封闭，从而 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>。</p>
 <p><strong>第二条，只要有一个 NP 完全问题 <span class="arithmatex">\(L\)</span> 也属于 coNP，就有 <span class="arithmatex">\(\mathrm{NP}=\mathrm{coNP}\)</span>。</strong> 任取 <span class="arithmatex">\(A\in\mathrm{NP}\)</span>，由完全性找到 <span class="arithmatex">\(R\)</span>。把等价式两边同时取反，得到</p>
@@ -1884,7 +1995,7 @@ x\in\overline A\iff R(x)\in\overline L.
 \]</div>
 <p>由于 <span class="arithmatex">\(\overline L\in\mathrm{NP}\)</span>，先算 <span class="arithmatex">\(R(x)\)</span> 再验证 <span class="arithmatex">\(\overline L\)</span> 的证书即可说明 <span class="arithmatex">\(\overline A\in\mathrm{NP}\)</span>。于是 NP 对取补封闭，两类相等。</p>
 <p>课件引用 Edmonds 的 <em>good characterization</em>，说的是一道题若在 <span class="arithmatex">\(\mathrm{NP}\cap\mathrm{coNP}\)</span> 里，无论真实答案是哪一边，都有一份简短、可核查的理由。我们知道 <span class="arithmatex">\(\mathrm P\subseteq\mathrm{NP}\cap\mathrm{coNP}\)</span>，还不能据此推出能快速找出这些理由。</p>
-<h2 id="_12">随机选一条路和存在一条路<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<h2 id="_13">随机选一条路和存在一条路<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=122">课件第 47–49 页 · Probabilistic Turing Machine</a></p>
 <p>从大群体里抽样、模拟带随机因素的系统，都可能让程序在计算过程中抛硬币。课件给普通图灵机再加一条随机纸带，上面预先写着独立、等概率的 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(1\)</span>。每读一个新位，就可以作一次随机选择。</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="123" data-slide-crop="0.138,0.228,0.86,0.89">
@@ -1913,7 +2024,7 @@ x\notin L&amp;\Rightarrow \Pr[M(x)=1]\le \tfrac12-\varepsilon.
 \left(\frac23\right)^3=\frac{20}{27}&gt;\frac23.
 \]</div>
 <p>若改成“三次都答是才答是”，对一个本应答“是”的输入，正确率会掉到 <span class="arithmatex">\((2/3)^3=8/27\)</span>。第 53 页提醒我们，BPP 两边都可能犯错，不能只顾着压低把“否”错判成“是”的概率。重复时也得换随机位，否则同一个错误可能原样重演。</p>
-<h3 id="_13">要投多少票<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<h3 id="_14">要投多少票<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=130">课件第 52 页 · Chernoff Bound</a></p>
 <p>令 <span class="arithmatex">\(X_i\)</span> 表示第 <span class="arithmatex">\(i\)</span> 次是否答对，答对为 <span class="arithmatex">\(1\)</span>，答错为 <span class="arithmatex">\(0\)</span>。独立运行奇数次 <span class="arithmatex">\(m\)</span>，令 <span class="arithmatex">\(X=\sum_{i=1}^{m}X_i\)</span>。多数票答错意味着 <span class="arithmatex">\(X\le m/2\)</span>，而期望答对次数至少是 <span class="arithmatex">\(m/2+m\varepsilon\)</span>。课件用 Chernoff 下尾界估计这种偏离的概率。</p>
 <div class="arithmatex">\[
@@ -1924,7 +2035,7 @@ x\notin L&amp;\Rightarrow \Pr[M(x)=1]\le \tfrac12-\varepsilon.
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=133">课件第 54–56 页 · PP 与 BPP</a></p>
 <p>PP 仍要求多项式时间。对“是”实例，接受概率严格大于 <span class="arithmatex">\(1/2\)</span>。对“否”实例，接受概率小于等于 <span class="arithmatex">\(1/2\)</span>，<strong>恰好一半算“否”</strong>。于是 <span class="arithmatex">\(\mathrm{BPP}\subseteq\mathrm{PP}\)</span>。</p>
 <p>差别出在过半多少。如果优势只有 <span class="arithmatex">\(2^{-n}\)</span>，将它代入上一节的重复次数公式，得到的充分次数就是 <span class="arithmatex">\(O(n4^n)\)</span> 量级。直观上，投 <span class="arithmatex">\(m\)</span> 票，预期领先半数约 <span class="arithmatex">\(m\varepsilon\)</span> 票，而接近公平的独立投票本身就有约 <span class="arithmatex">\(\sqrt m\)</span> 量级的波动。优势太小时，多项式次数的多数投票无法保证把两种情况可靠分开。</p>
-<h2 id="_14">单边错误、零错误和随机算法的范围<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<h2 id="_15">单边错误、零错误和随机算法的范围<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=140">课件第 57–60 页 · About BPP</a></p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf" data-slide-page="141" data-slide-crop="0.04,0.081,0.938,0.982">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=141" aria-label="课件第 58 页。RP、coRP 和 ZPP 对错误方向及运行时间的要求">查看课件原图</a>
@@ -1982,7 +2093,7 @@ x\notin L&amp;\Rightarrow \Pr[M(x)=1]\le \tfrac12-\varepsilon.
 <li><span class="arithmatex">\(\mathrm P=\mathrm{BPP}\)</span> 是一个猜想。素数判定曾是典型的例子，后来 AKS 给出了确定性多项式时间算法。课件还提到多项式恒等测试（PIT），给定一个可求值的多项式，问它是否恒等于零。某个点算出非零就能排除恒等于零，只在一个点算出零却不够。</li>
 <li>第 60 页给出一个条件推论。若有 NP 完全问题属于 BPP，按归约就有 <span class="arithmatex">\(\mathrm{NP}\subseteq\mathrm{BPP}\)</span>。Adleman 定理给出 <span class="arithmatex">\(\mathrm{BPP}\subseteq\mathrm{P/poly}\)</span>，后者允许每种输入长度各用一套多项式大小的布尔电路。再由 Karp–Lipton 定理，多项式层级 PH 将坍缩到第二层。因此，在假设 PH 不坍缩时，可以排除这种可能。</li>
 </ul>
-<h2 id="_15">时间花得多，空间也一定大吗<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h2 id="_16">时间花得多，空间也一定大吗<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=145">课件第 62–63 页 · PSPACE</a></p>
 <p>PSPACE 限制的是确定性机器用过的工作空间。想象一只 <span class="arithmatex">\(n\)</span> 位的二进制里程表，从全 <span class="arithmatex">\(0\)</span> 数到全 <span class="arithmatex">\(1\)</span>。它显示过 <span class="arithmatex">\(2^n\)</span> 个不同的数，面板却只需要 <span class="arithmatex">\(n\)</span> 位，因为每次加一都复用了原来的位置。</p>
 <p>拿这只计数器做 3-SAT。依次把当前的 <span class="arithmatex">\(n\)</span> 位当作赋值，检查所有子句。成功就接受，否则把计数器加一，直到全部失败才拒绝。最坏要试 <span class="arithmatex">\(2^n\)</span> 次，但没必要把已经试过的赋值存下来，计数器和检查过程都只用多项式空间。</p>
@@ -1991,17 +2102,17 @@ x\notin L&amp;\Rightarrow \Pr[M(x)=1]\le \tfrac12-\varepsilon.
 <li>任意 NP 问题都能在多项式时间内归约到 3-SAT，转换结果的长度也是多项式。再用上面的计数器，得到 <span class="arithmatex">\(\mathrm{NP}\subseteq\mathrm{PSPACE}\)</span>。也可以直接枚举所有允许长度的证书，每次复用验证器的工作区。</li>
 <li>确定性空间算法停机后交换接受和拒绝，用到的空间不变，因此 <span class="arithmatex">\(\mathrm{coNP}\subseteq\mathrm{PSPACE}\)</span>。</li>
 </ul>
-<h2 id="_16">只肯回答“是或否”，怎样找出具体的解<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_17">只肯回答“是或否”，怎样找出具体的解<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=151">课件第 65–66 页 · Decision vs. Search</a></p>
 <p><strong>判定</strong>只问某个 3-CNF 公式 <span class="arithmatex">\(\varphi\)</span> 有没有满足赋值。<strong>搜索</strong>要求在有解时写出一份赋值。假设已经有一个快速判定 3-SAT 的程序，它每次只返回一位。第 66 页用二分查找，让这一位一位的回答提供足够多的信息。</p>
-<h3 id="_17">给问题加一个上界<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<h3 id="_18">给问题加一个上界<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=157">课件第 66 页 · Example of 3-SAT</a></p>
 <p>把赋值 <span class="arithmatex">\(w=(x_1,\ldots,x_n)\)</span> 当作一个 <span class="arithmatex">\(n\)</span> 位二进制整数，范围从 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(2^n-1\)</span>。给定一个用二进制表示的门槛 <span class="arithmatex">\(r\)</span>，问</p>
 <div class="arithmatex">\[
 Q(r)=\text{“是否存在满足 }\varphi(w)=1\text{ 且 }w&lt;r\text{ 的赋值？”}
 \]</div>
 <p>这个新问题仍在 NP 中。拿到 <span class="arithmatex">\(w\)</span> 后，代入公式，再和 <span class="arithmatex">\(r\)</span> 比大小，两步都能快速完成。因为 3-SAT 是 NP 完全的，每个这样的新问题都能在多项式时间内转回普通 3-SAT，再交给刚才的判定程序。</p>
-<h3 id="_18">为什么找第一个“是”后还要减一<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<h3 id="_19">为什么找第一个“是”后还要减一<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <p>先问 <span class="arithmatex">\(Q(2^n)\)</span>。如果答“否”，所有赋值都不行，直接报告无解。否则，随 <span class="arithmatex">\(r\)</span> 增大，允许的候选只增不减。一旦答“是”，再增大 <span class="arithmatex">\(r\)</span> 也一直答“是”。可以在 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(2^n\)</span> 之间二分查找第一个“是”的位置 <span class="arithmatex">\(r_*\)</span>。</p>
 <p>假设某道四变量题最小的满足赋值是 <span class="arithmatex">\(0101\)</span>，也就是十进制的 <span class="arithmatex">\(5\)</span>。先确认 <span class="arithmatex">\(Q(16)\)</span> 为“是”，再看二分时得到的回答。</p>
 <table>
@@ -2043,7 +2154,7 @@ Q(r)=\text{“是否存在满足 }\varphi(w)=1\text{ 且 }w&lt;r\text{ 的赋值
 <p><span class="arithmatex">\(Q(6)\)</span> 说有一个解小于 <span class="arithmatex">\(6\)</span>，<span class="arithmatex">\(Q(5)\)</span> 又说没有解小于 <span class="arithmatex">\(5\)</span>，夹在中间的唯一整数就是 <span class="arithmatex">\(5\)</span>。一般地，<span class="arithmatex">\(Q(r_*)\)</span> 为真而 <span class="arithmatex">\(Q(r_*-1)\)</span> 为假，得到的解是 <strong><span class="arithmatex">\(r_*-1\)</span></strong>，写成 <span class="arithmatex">\(n\)</span> 位时记得补齐前导零。若 <span class="arithmatex">\(r_*=1\)</span>，<span class="arithmatex">\(Q(0)\)</span> 显然为假，解就是全 <span class="arithmatex">\(0\)</span>。</p>
 <p>回到第 23 页的原式，试着代入 <span class="arithmatex">\(0000\)</span>。三个子句分别由 <span class="arithmatex">\(\neg x_1\)</span>、<span class="arithmatex">\(\neg x_2\)</span>、<span class="arithmatex">\(\neg x_1\)</span> 满足，所以这里第一个“是”恰好是 <span class="arithmatex">\(Q(1)\)</span>。课件给的 <span class="arithmatex">\(1100\)</span> 也是正确证书，只是没有要求它最小。</p>
 <p>二分只需 <span class="arithmatex">\(\log_2(2^n)=n\)</span> 次查询，外加开头的一次可满足性检查。每次转换和判定若都是多项式时间，总时间也是多项式。这里用了两件事，带上界的判定题仍在 NP 中，而且可以归约回 3-SAT。仅凭一道题有判定算法，不能直接跳到“它的搜索版也同样快”。</p>
-<h3 id="_19">换一个问题，先看输入和输出<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<h3 id="_20">换一个问题，先看输入和输出<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <p>第 67–69 页把判定与搜索的区别带到密码学场景。这里取它的一般问题形式，用第 11 讲的图着色来对照。先把题目中的已知条件圈出来，再看题目让你交什么。</p>
 <table>
 <thead>
@@ -2072,7 +2183,7 @@ Q(r)=\text{“是否存在满足 }\varphi(w)=1\text{ 且 }w&lt;r\text{ 的赋值
 </tbody>
 </table>
 <p>同样只回答“是或否”，第一行和第二行的输入却不同。第一行沿每条边检查一次就能完成。要是别人给的一套涂法恰好让相邻两点同色，你能否据此断定整张图无法三着色？想想只有一条边的图，两端都涂红色会失败，改成一红一蓝就成功了。</p>
-<h2 id="_20">最坏情况和平均情况分别对谁取值<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
+<h2 id="_21">最坏情况和平均情况分别对谁取值<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=169">课件第 70–71 页 · 最坏情况与平均情况</a></p>
 <p>固定输入长度 <span class="arithmatex">\(n\)</span>。最坏情况取所有该长度输入中耗时的最大值。平均情况要先说明输入按什么分布 <span class="arithmatex">\(D_n\)</span> 出现，再取加权平均。</p>
 <div class="arithmatex">\[
@@ -2082,7 +2193,7 @@ T_{\rm avg}(n)=\mathbb E_{x\sim D_n}[T(x)].
 <p>举个例子。假设在 <span class="arithmatex">\(2^n\)</span> 个等可能输入里，只有一个耗时 <span class="arithmatex">\(2^n\)</span> 步，其他都耗时 <span class="arithmatex">\(n\)</span> 步。最坏情况是 <span class="arithmatex">\(2^n\)</span>，平均耗时却只有 <span class="arithmatex">\(1+(1-2^{-n})n\)</span>。如果经常抽到那个特殊输入，平均耗时就会变。这就是讲“平均”之前必须说明分布的原因。</p>
 <p>还要和前面的 ZPP 区分开。这里是<strong>换不同输入</strong>取平均。ZPP 是<strong>固定同一个输入</strong>，每次换一串随机位，对程序自身的随机选择取期望。</p>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2013%20-%20Complexity.pdf#page=173">课件第 72 页 · References</a> 列出 Agrawal、Kayal 和 Saxena 于 2004 年发表的论文 <em>PRIMES is in P</em>，对应前面两次提到的 AKS 算法。</p>
-<h2 id="_21">相关笔记<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<h2 id="_22">相关笔记<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../12-%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95%E4%BA%8C/">回溯算法（二）</a></li>
 <li><a href="../14-%E9%9A%8F%E6%9C%BA%E7%AE%97%E6%B3%95/">随机算法</a></li>

@@ -1350,6 +1350,15 @@
 
 </li>
 
+          <li class="md-nav__item">
+  <a href="#16" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 16 页的两段程序怎样接起来
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
   
@@ -1392,6 +1401,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      用第 32 页的标记表把树连起来
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
   
@@ -1595,6 +1613,83 @@ k=2\colon\quad &amp;C(1,2)+C(3,3)+30\cdot15\cdot5=18000.
 </tbody>
 </table>
 <p><span class="arithmatex">\(k=3\)</span> 把问题分成 <span class="arithmatex">\([1,3]\)</span> 和 <span class="arithmatex">\([4,5]\)</span>，再看表里的 <span class="arithmatex">\(\text{split}[1,3]=1\)</span> 和 <span class="arithmatex">\(\text{split}[4,5]=4\)</span>，恢复 <span class="arithmatex">\((A_1(A_2A_3))(A_4A_5)\)</span>。这里的 <span class="arithmatex">\(k\)</span> 表示最后一次相乘把整条链切在哪里，求值顺序还要先沿两边各自的括号算完</p>
+<h3 id="16">第 16 页的两段程序怎样接起来<a class="headerlink" href="#16" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=18">课件第 14–18 页</a></p>
+<p>第 15 页把 8 个矩阵排成一行，是在演示<strong>窗口怎么走</strong>。当 <span class="arithmatex">\(\ell=3\)</span> 时，窗口依次覆盖 <span class="arithmatex">\([1,3],[2,4],\ldots,[6,8]\)</span>，共 6 格。最后一格结束，才把长度加到 4，从 <span class="arithmatex">\([1,4]\)</span> 重新开始。第 18 页换成了上面这 5 个带尺寸的矩阵，窗口的移动规则不变。</p>
+<p>跟着第 16 页 Algorithm 2 算一次容易被略过的 <span class="arithmatex">\(C(2,5)\)</span>。第 2–4 行取 <span class="arithmatex">\(\ell=4\)</span>、<span class="arithmatex">\(i=2\)</span>，算出 <span class="arithmatex">\(j=5\)</span>。第 5 行的 <span class="arithmatex">\(k\)</span> 只走 <span class="arithmatex">\(2,3,4\)</span>，因为左右必须各有至少一个矩阵。第 6 行查表，接着第 7–8 行决定是否同时覆盖代价和切分点。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(k\)</span></th>
+<th>先算左右两段，再补最后一次相乘</th>
+<th>算完留下的 <span class="arithmatex">\((C(2,5),s(2,5))\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(0+2500+35\cdot15\cdot20=13000\)</span></td>
+<td><span class="arithmatex">\((13000,2)\)</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="arithmatex">\(2625+1000+35\cdot5\cdot20=7125\)</span></td>
+<td><span class="arithmatex">\((7125,3)\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\(4375+0+35\cdot10\cdot20=11375\)</span></td>
+<td><span class="arithmatex">\((7125,3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>这里的 <span class="arithmatex">\(35\)</span> 是区间第一个矩阵 <span class="arithmatex">\(A_2\)</span> 的行数，<span class="arithmatex">\(20\)</span> 是最后一个矩阵 <span class="arithmatex">\(A_5\)</span> 的列数。变动的只有中间维度 <span class="arithmatex">\(p_k\)</span>。这格的 7125 正好被上面整条链尝试 <span class="arithmatex">\(k=1\)</span> 时用到。最后这条路输了，所以<strong>填过的格子不一定都出现在最终括号里</strong>。</p>
+<p>还可以用这个格子排查一种常见错误。假如外层从上到下枚举左端点，内层从左到右枚举右端点，那么第一行很快就会算到 <span class="arithmatex">\(C(1,5)\)</span>。此时尝试在第一个矩阵后面切开，立即要读第二行的 <span class="arithmatex">\(C(2,5)\)</span>，而第二行还没动。若那格初始为零，程序会误以为后四个矩阵相乘完全免费。若初始为无穷大，程序又会漏掉这种切法。两种初始化都救不了错误的填表顺序。</p>
+<p>回到第 15 页画的窗口。在同一条斜线上交换两个窗口的先后是可以的，因为它们都只查更短的区间。以长度为四的两个窗口为例，共用了 <span class="arithmatex">\(C(2,4)\)</span>，却谁也不依赖另一个长度为四的答案。这就是按长度填表能避开上面问题的原因。</p>
+<p>第 16 页 Algorithm 3 访问一个区间时先输出切分点，再进左右两段。若想打印完整括号，就在两个递归调用的外侧各输出一个括号，走到单个矩阵时打印名称。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Trace(s, i, j):
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    if i == j:
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        print A[i]
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        return
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    k = s[i,j]
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    print "("
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    Trace(s, i, k)
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    Trace(s, k+1, j)
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    print ")"
+</code></pre></div>
+<p>从 <span class="arithmatex">\([1,5]\)</span> 出发，按访问顺序读到的切分点是 <span class="arithmatex">\(3,1,2,4\)</span>。如果真要做矩阵乘法，得等左右两个结果都返回才乘，所以执行次序恰好可以这样核对。</p>
+<table>
+<thead>
+<tr>
+<th>实际执行的乘法</th>
+<th>返回的尺寸</th>
+<th style="text-align: right;">本次标量乘法次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(U=A_2A_3\)</span></td>
+<td><span class="arithmatex">\(35\times5\)</span></td>
+<td style="text-align: right;">2625</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(V=A_1U\)</span></td>
+<td><span class="arithmatex">\(30\times5\)</span></td>
+<td style="text-align: right;">5250</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(W=A_4A_5\)</span></td>
+<td><span class="arithmatex">\(5\times20\)</span></td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(VW\)</span></td>
+<td><span class="arithmatex">\(30\times20\)</span></td>
+<td style="text-align: right;">3000</td>
+</tr>
+</tbody>
+</table>
+<p>四行合起来恰好是 <span class="arithmatex">\(11875\)</span>。先读到的切分点 3 对应最后执行的那次乘法。打印程序还会在整条表达式外再套一对括号，省掉这对最外层括号就和图中完全一致。</p>
 <h2 id="obst">最优二叉搜索树（OBST）<a class="headerlink" href="#obst" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=26">课件第 20–34 页</a></p>
 <p>在二叉搜索树里，拿查询值和当前节点比较。相等就返回对应的键，小就去左子树，大就去右子树。例如课件用键 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(6\)</span> 构树，查 <span class="arithmatex">\(3.5\)</span> 时依次比较 <span class="arithmatex">\(4,2,3\)</span>，最后走到 <span class="arithmatex">\(3\)</span> 的空右孩子。这个空位置对应失败区间 <span class="arithmatex">\((3,4)\)</span>，一共比较了 <span class="arithmatex">\(3\)</span> 次</p>
@@ -1705,6 +1800,18 @@ F(i,j)=W(i,j)+\min_{i\le k\le j}
 <p>比如查询落在 <span class="arithmatex">\(D\)</span> 与 <span class="arithmatex">\(E\)</span> 之间，会依次与 <span class="arithmatex">\(B,D,E\)</span> 比较，再到达空位置 <span class="arithmatex">\(L_4\)</span>。这条路径比较 <span class="arithmatex">\(3\)</span> 次，贡献 <span class="arithmatex">\(3\times0.06=0.18\)</span>。直接按树的深度验算，命中的总贡献是 <span class="arithmatex">\(0.30+2(0.10+0.20)+3(0.10+0.10)=1.50\)</span>，失败的总贡献是 <span class="arithmatex">\(2(0.04+0.02)+3(0.02+0.05+0.06+0.01)=0.54\)</span>，合起来就是 <span class="arithmatex">\(2.04\)</span></p>
 <p>填表时先设好所有空区间 <span class="arithmatex">\(F(i,i-1)=0\)</span>，然后按区间长度 <span class="arithmatex">\(\ell=1,\ldots,n\)</span> 计算。固定左端点 <span class="arithmatex">\(i\)</span>，右端点是 <span class="arithmatex">\(j=i+\ell-1\)</span>，根 <span class="arithmatex">\(k\)</span> 从 <span class="arithmatex">\(i\)</span> 枚举到 <span class="arithmatex">\(j\)</span>，且左右子区间都已经计算过。比如选 <span class="arithmatex">\(A\)</span> 作全树的根，左边查 <span class="arithmatex">\(F(1,0)\)</span>。如果选 <span class="arithmatex">\(E\)</span>，右边查 <span class="arithmatex">\(F(6,5)\)</span>，两格都是空树</p>
 <p>用两组前缀和，<span class="arithmatex">\(W(i,j)\)</span> 可以在常数时间内计算。共有 <span class="arithmatex">\(\Theta(n^2)\)</span> 个状态，每个区间至多枚举 <span class="arithmatex">\(n\)</span> 个根，所有区间的候选总数为 <span class="arithmatex">\(\Theta(n^3)\)</span>，空间为 <span class="arithmatex">\(\Theta(n^2)\)</span>。另存最优根的位置，递归构造其左右子树，可在 <span class="arithmatex">\(\Theta(n)\)</span> 时间内还原一棵最优树</p>
+<h3 id="32">用第 32 页的标记表把树连起来<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%209%20-%20Dynamic_Programming%20%28II%29.pdf#page=38">课件第 32–34 页</a></p>
+<p>Algorithm 4 第 1 行先填 <span class="arithmatex">\(n+1\)</span> 个空区间。第 3 行从长度 1 起步，因为只剩一个键，查询也要和这个键比较一次。第 6 行试根时允许 <span class="arithmatex">\(k=j\)</span>，此时右侧就要读刚才初始化的空区间。第 9 行写下的 <span class="arithmatex">\(s(i,j)\)</span> 是根的下标，恢复时按这个下标分开两侧。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>BuildTree(s, i, j):
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    if i &gt; j: return gap(i-1)
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    k = s[i,j]
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    root = new node(x[k])
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    root.left  = BuildTree(s, i, k-1)
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    root.right = BuildTree(s, k+1, j)
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    return root
+</code></pre></div>
+<p>用第 33 页的图检查每次返回的结点。<span class="arithmatex">\(s(1,5)=2\)</span>，先建 <span class="arithmatex">\(B\)</span>。左边 <span class="arithmatex">\(s(1,1)=1\)</span>，建 <span class="arithmatex">\(A\)</span>，接上 <span class="arithmatex">\(L_0,L_1\)</span> 两个空隙。右边 <span class="arithmatex">\(s(3,5)=4\)</span>，建 <span class="arithmatex">\(D\)</span>，再分别在 <span class="arithmatex">\([3,3]\)</span> 和 <span class="arithmatex">\([5,5]\)</span> 建 <span class="arithmatex">\(C,E\)</span>。例如 <span class="arithmatex">\(E\)</span> 的左孩子来自 <span class="arithmatex">\([5,4]\)</span>，代码返回 <span class="arithmatex">\(L_{5-1}=L_4\)</span>，正好是上面查找失败的那个位置。这样走一遍会建立 5 个键结点和 6 个空隙，恢复过程本身不用再试根。</p>
 <p>矩阵链在相邻矩阵之间切分，两个子区间都保留原来的元素。最优搜索树把根键单独取走，两侧区间分别止于 <span class="arithmatex">\(k-1\)</span>、起于 <span class="arithmatex">\(k+1\)</span>。写转移前先列出子区间包含哪些元素，下标自然能对上</p>
 <h2 id="_10">相关笔记<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <ul>

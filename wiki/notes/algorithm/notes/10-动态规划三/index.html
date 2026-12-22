@@ -1375,6 +1375,15 @@
 </li>
 
           <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      对照两张表，看看第 4 行是怎么填出来的
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       完全背包也能直接用容量做状态
@@ -1417,6 +1426,15 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      方向表是填长度时顺手写出来的
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
   <a href="#lcs-trace" class="md-nav__link">
     <span class="md-ellipsis">
       长度是 4，具体是哪四个字符？
@@ -1441,7 +1459,7 @@
       <ul class="md-nav__list">
 
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       怎么从距离表读出编辑操作？
     </span>
@@ -1450,7 +1468,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       把编辑距离看成网格上的最短路
     </span>
@@ -1464,16 +1482,31 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       按状态数和转移数分析
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="按状态数和转移数分析">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#7778" class="md-nav__link">
+    <span class="md-ellipsis">
+      第 77–78 页的贪心与动态规划，放回同一张背包表看
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1691,6 +1724,68 @@ F_4(10)=\max\{F_3(10),\,F_4(3)+9\}=\max\{11,12\}=12.
 <figcaption>完全背包的决策表，黄色格依次给出取第 4 种、取第 2 种和结束</figcaption>
 </figure>
 
+<h3 id="4">对照两张表，看看第 4 行是怎么填出来的<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=43">课件第 26–31 页</a></p>
+<p>第 26 页 Algorithm 2 第 1–3 行定义边界，没物品或容量为 0 都可以得到价值 0。第 4–5 行从上到下、从左到右走。第 6 行取最大值时把第 29 页的标记一起写入。截图中第 4 行最后四格很适合检验这套写法，尤其注意并列时选哪一边。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">容量 <span class="arithmatex">\(c\)</span></th>
+<th>跳过第 4 种，查上方</th>
+<th>取一件第 4 种，查本行左边</th>
+<th>写入 <span class="arithmatex">\((F_4(c),s_4(c))\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(F_3(7)=8\)</span></td>
+<td><span class="arithmatex">\(F_4(0)+9=9\)</span></td>
+<td><span class="arithmatex">\((9,4)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(F_3(8)=10\)</span></td>
+<td><span class="arithmatex">\(F_4(1)+9=9\)</span></td>
+<td><span class="arithmatex">\((10,3)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><span class="arithmatex">\(F_3(9)=10\)</span></td>
+<td><span class="arithmatex">\(F_4(2)+9=10\)</span></td>
+<td><span class="arithmatex">\((10,4)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><span class="arithmatex">\(F_3(10)=11\)</span></td>
+<td><span class="arithmatex">\(F_4(3)+9=12\)</span></td>
+<td><span class="arithmatex">\((12,4)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>容量 8 时，取两件第 3 种恰好装满，价值为 10，故标记也从上方复制下来。到容量 9，还是这两件也行，换成第 4 种加第 1 种也行。课件把等号放在取当前物品的分支，所以<strong>最优值没变，标记从 3 变成了 4</strong>。只看价值表看不出这次选择。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Solve(w, v, n, W):
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    F 和 s 都初始化为 (n+1) 行、(W+1) 列的零表
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    for j = 1 to n:
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        for c = 1 to W:
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>            F[j,c] = F[j-1,c]
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>            s[j,c] = s[j-1,c]
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>            if c &gt;= w[j] and F[j,c-w[j]] + v[j] &gt;= F[j,c]:
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>                F[j,c] = F[j,c-w[j]] + v[j]
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                s[j,c] = j
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    return F[n,W], s
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>TraceSolution(s, w, n, W):
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    x[1..n] = 0
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    k = n
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    c = W
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    while s[k,c] != 0:
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        k = s[k,c]
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        c = c - w[k]
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        x[k] = x[k] + 1
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    return x
+</code></pre></div>
+<p>第 30 页 Algorithm 3 先连续取同一种，遇到更小的编号才跳行。上面把这两步合进一个循环。读到 <span class="arithmatex">\(s_4(3)=2\)</span> 时，意味着第 3、4 种都不用再问，直接跳到第 2 种，并扣掉它的重量 3。若把容量改成 8，第一次读到 <span class="arithmatex">\(s_4(8)=3\)</span>，接着读到 <span class="arithmatex">\(s_3(4)=3\)</span>，连续拿两件后由 <span class="arithmatex">\(s_3(0)=0\)</span> 收尾。这也是为什么取完一件后要留在第 <span class="arithmatex">\(k\)</span> 行。</p>
 <h3 id="_8">完全背包也能直接用容量做状态<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>设 <span class="arithmatex">\(G(c)\)</span> 为所有物品都可用、容量至多为 <span class="arithmatex">\(c\)</span> 时的最大价值。任意非空解都可以去掉一件重量为 <span class="arithmatex">\(w_j\)</span> 的物品，剩余部分仍可以使用所有物品，于是</p>
 <div class="arithmatex">\[
@@ -1722,6 +1817,75 @@ L(i-1,j-1)+1,&amp;x_i=y_j,\\
 \end{cases}
 \]</div>
 <p>按行从上到下、每行从左到右填表，计算某格时，上、左、左上都已算过。课件同时维护方向表 <span class="arithmatex">\(s(i,j)\)</span>。尾字符相等时记 ↖，比较两个候选时记下取值对应的 ↑ 或 ←。若两边同长，伪代码固定记 ↑</p>
+<h3 id="_11">方向表是填长度时顺手写出来的<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=80">课件第 50–53 页</a></p>
+<p>先看第 51 页 Algorithm 6 的第 4–8 行。取图中的 <code>ABCBDAB</code> 和 <code>BDCABA</code>，只算第三行，即把第一个串的前缀从 <code>AB</code> 扩到 <code>ABC</code>。第 0 列对应空串，所以每一行的第一个数都是 0。</p>
+<table>
+<thead>
+<tr>
+<th>当前前缀</th>
+<th style="text-align: right;">空串</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">BD</th>
+<th style="text-align: right;">BDC</th>
+<th style="text-align: right;">BDCA</th>
+<th style="text-align: right;">BDCAB</th>
+<th style="text-align: right;">BDCABA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AB</code> 的长度表</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>ABC</code> 的长度表</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>第三行写入的方向</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">↑</td>
+<td style="text-align: right;">↑</td>
+<td style="text-align: right;">↖</td>
+<td style="text-align: right;">←</td>
+<td style="text-align: right;">↑</td>
+<td style="text-align: right;">↑</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>第 3 列两个末尾都是 <code>C</code>，走第 5 行，从左上方的 1 加到 2，记 ↖。</li>
+<li>第 4 列末尾是 <code>C</code> 与 <code>A</code>，上方只有 1，左边已经有 2，走第 8 行，记 ←。</li>
+<li>第 5 列末尾是 <code>C</code> 与 <code>B</code>，上方和左边都是 2。第 6 行的比较带等号，因此走第 7 行，记 ↑。上面保留的是 <code>AB</code>，左边保留的是 <code>BC</code>，两条路都合法。</li>
+</ul>
+<p>第 52 页 Algorithm 7 只读方向表。它从右下角开始，遇到 ↖ 时先读字符，再同时减少两个下标。若按第 3 行直接打印，看到的就是逆序。可以把输出改成追加到数组，退出循环后再反转。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>TrackLCS(s, X, i, j):
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    answer = []
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    while i &gt; 0 and j &gt; 0:
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        if s[i,j] == ↖:
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>            append X[i] to answer
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>            i = i - 1
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            j = j - 1
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        else if s[i,j] == ↑:
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            i = i - 1
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>        else:
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>            j = j - 1
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    return reverse(answer)
+</code></pre></div>
+<p>回到第 53 页的蓝色箭头，试着找到第三行的第 4 格和第 3 格。先向左保住已有的长度 2，再斜着走，才把组成它的 <code>C</code> 取出来。</p>
 <h3 id="lcs-trace">长度是 4，具体是哪四个字符？<a class="headerlink" href="#lcs-trace" title="Permanent link">&para;</a></h3>
 <p>表里行号 <span class="arithmatex">\(i\)</span> 表示还在看的 <span class="arithmatex">\(X\)</span> 前缀长度，列号 <span class="arithmatex">\(j\)</span> 对应 <span class="arithmatex">\(Y\)</span>。因此<strong>向上</strong>只去掉 <span class="arithmatex">\(X\)</span> 的最后一个字符，<strong>向左</strong>只去掉 <span class="arithmatex">\(Y\)</span> 的最后一个字符。两边的尾字符相等时可以把它们配成一对，<strong>向左上</strong>各退一格，并记下这个字符。尾字符不同时，选上方或左方与当前格长度相同的一格</p>
 <p>用课件里的 <span class="arithmatex">\(X=\texttt{ABCBDAB}\)</span>、<span class="arithmatex">\(Y=\texttt{BDCABA}\)</span> 走一遍。右下角 <span class="arithmatex">\((7,6)\)</span> 的长度是 <span class="arithmatex">\(4\)</span>，上方和左方的长度也都是 <span class="arithmatex">\(4\)</span>，所以两边都能走。表中沿课件的路径，先向上跳过 <span class="arithmatex">\(X\)</span> 末尾的 <code>B</code></p>
@@ -1797,8 +1961,8 @@ L(i-1,j-1)+1,&amp;x_i=y_j,\\
 <p>拼写检查器发现一个不认识的词时，需要比较它和字典里的候选词有多接近。编辑距离通过计算改动次数来定义这种接近程度。给定两个字符串 <span class="arithmatex">\(X\)</span>、<span class="arithmatex">\(Y\)</span>，每次可以删除一个字符、插入一个字符或替换一个字符，目标是以最小代价把 <span class="arithmatex">\(X\)</span> 变成 <span class="arithmatex">\(Y\)</span>。课件提到 Levenshtein 在 1966 年提出的距离和 1970 年的 Needleman–Wunsch 序列对齐算法。这里的标准 Levenshtein 距离中三种编辑各花 <span class="arithmatex">\(1\)</span>，匹配相同字符花 <span class="arithmatex">\(0\)</span></p>
 <p>单位代价下，这个量确实是距离。改动次数非负，两串相同才有距离 <span class="arithmatex">\(0\)</span>。倒着执行一套最优编辑，插入和删除互换、替换逆向执行，次数相同，所以距离对称。先从 <span class="arithmatex">\(X\)</span> 变成 <span class="arithmatex">\(Z\)</span>，再从 <span class="arithmatex">\(Z\)</span> 变成 <span class="arithmatex">\(Y\)</span>，也给出一种从 <span class="arithmatex">\(X\)</span> 到 <span class="arithmatex">\(Y\)</span> 的方案，因此两段最短距离之和至少是 <span class="arithmatex">\(X\)</span> 到 <span class="arithmatex">\(Y\)</span> 的最短距离</p>
 <p>把两串上下对齐时，可以在任一行插入空位。相同字符对齐代价是 <span class="arithmatex">\(0\)</span>，不同字符是一处替换，一侧为空是一处插入或删除。比如课件还给出下面的对齐，其中有一次替换和四个空位，总代价为 <span class="arithmatex">\(5\)</span>。同一对字符串可以有多种对齐，我们要求代价最小的一种</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>- S N O W - Y
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>S U N - - N Y
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>- S N O W - Y
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>S U N - - N Y
 </code></pre></div>
 <p>设 <span class="arithmatex">\(D(i,j)\)</span> 是把 <span class="arithmatex">\(X[1..i]\)</span> 变成 <span class="arithmatex">\(Y[1..j]\)</span> 的最小代价。从两串的对齐结果考虑最后一列</p>
 <table>
@@ -1839,7 +2003,7 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 \end{aligned}
 \]</div>
 <p>若插入、删除或替换的代价另有定义，把各分支的 <span class="arithmatex">\(1\)</span> 换成相应代价，边界也改为把某一边整个插入或删除的总代价</p>
-<h3 id="_11">怎么从距离表读出编辑操作？<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_12">怎么从距离表读出编辑操作？<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>课件把目标串 <code>SUNNY</code> 放在行、原串 <code>SNOWY</code> 放在列。按这里的定义，<span class="arithmatex">\(D(i,j)\)</span> 要在图中找第 <span class="arithmatex">\(j\)</span> 行、第 <span class="arithmatex">\(i\)</span> 列，两个空前缀都从下标 <span class="arithmatex">\(0\)</span> 开始</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="103" data-slide-crop="0.1543414,0.1923115,0.9205362,0.6357303">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=103" aria-label="编辑距离表和标出的最优回溯路径">查看课件原图</a>
@@ -1889,10 +2053,10 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 </tbody>
 </table>
 <p>回溯从最后一列对齐走到第一列。反转各列后得到下面的对齐，三次编辑对应总距离 <span class="arithmatex">\(3\)</span></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>S - N O W Y
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>S U N N - Y
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>S - N O W Y
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>S U N N - Y
 </code></pre></div>
-<h3 id="_12">把编辑距离看成网格上的最短路<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_13">把编辑距离看成网格上的最短路<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>在前缀网格里，把 <span class="arithmatex">\(i\)</span> 当行号、<span class="arithmatex">\(j\)</span> 当列号。向下从 <span class="arithmatex">\((i-1,j)\)</span> 到 <span class="arithmatex">\((i,j)\)</span> 表示删除 <span class="arithmatex">\(X\)</span> 的下一个字符，向右表示插入 <span class="arithmatex">\(Y\)</span> 的下一个字符，斜向右下表示匹配或替换。给前两种边权 <span class="arithmatex">\(1\)</span>，斜边按字符是否相同给 <span class="arithmatex">\(0\)</span> 或 <span class="arithmatex">\(1\)</span>。每步都在增加至少一个前缀长度，所以网格是 DAG，答案是从 <span class="arithmatex">\((0,0)\)</span> 到 <span class="arithmatex">\((m,n)\)</span> 的最短路长度</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf" data-slide-page="104" data-slide-crop="0.135,0.274,0.924,0.839">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=104" aria-label="图中纵轴是 SUNNY，横轴是 SNOWY，和上面例子的变换方向相反。绿色斜边匹配相同字符，代价为 0">查看课件原图</a>
@@ -1901,7 +2065,7 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 
 <p>在这张图上从左上角出发，先匹配 S，向下删掉 U，匹配 N，斜着把第二个 N 换成 O，向右插入 W，最后匹配 Y。三次有代价的操作，和反方向的距离一样。</p>
 <p>按行或按列递增填表，都能保证本格的三个前驱已经算完。时间和完整表空间均为 <span class="arithmatex">\(\Theta(mn)\)</span>。回溯这条最短路能还原一种最优对齐。只求距离时，保留相邻两行即可，短串作列可用 <span class="arithmatex">\(\Theta(\min(m,n))\)</span> 额外空间</p>
-<h2 id="_13">按状态数和转移数分析<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<h2 id="_14">按状态数和转移数分析<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=107">课件第 70–78 页</a></p>
 <p>同样是一维状态，LIS 每个位置要枚举前驱，最坏总计 <span class="arithmatex">\(\Theta(n^2)\)</span>。最大连续区间和每个位置只比较两种选择，因此是 <span class="arithmatex">\(\Theta(n)\)</span>。状态的维数只能用来数格子，还要把计算每格所需的工作加起来</p>
 <table>
@@ -1937,7 +2101,11 @@ D(i-1,j-1)+\mathbf 1[x_i\ne y_j]
 </table>
 <p>再看每个状态的转移代价。ROI 有 <span class="arithmatex">\(O(n(m+1))\)</span> 格，每格还要枚举分给最后一个项目的硬币数。按物品与容量二维建模的背包也有两维，每格却只比较两个候选。代码的循环层数要从状态和转移一起数</p>
 <p>这些依赖都可以画成 DAG。记忆化递归由目标状态反向访问前驱，首次遇到时求值并缓存。迭代填表则按拓扑序推进。例如朴素递归求 Fibonacci 数会反复重算同一个下标，按下标缓存后，每个下标只求一次，总时间降到线性。当每步都能证明某个局部选择可以出现在全局最优解中，就可以按<a href="../06-%E8%B4%AA%E5%BF%83%E7%AE%97%E6%B3%95%E4%B8%80/">贪心算法</a>直接作出选择。动态规划要证明的是状态保留了后续需要的信息，转移枚举了所有会影响最优值的情况</p>
-<h2 id="_14">相关笔记<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<h3 id="7778">第 77–78 页的贪心与动态规划，放回同一张背包表看<a class="headerlink" href="#7778" title="Permanent link">&para;</a></h3>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2010%20-%20Dynamic_Programming%20%28III%29.pdf#page=114">课件第 77–78 页</a></p>
+<p>把上面装物品的容量从 10 改成 8。假如每次挑单位重量价值最高的物品，第 4 种的 <span class="arithmatex">\(9/7\)</span> 比第 3 种的 <span class="arithmatex">\(5/4\)</span> 高，会先拿第 4 种。拿完只剩 1，任何物品都放不下，最终价值为 9。原来容量为 10 时这个选择恰好能接上第 2 种，换个容量就失效了。</p>
+<p>再看动态规划怎样处理这一刻。程序先保留一个完全不用第 4 种的方案，随后才比较取它一件后的收益。两件第 3 种提供了价值 10，于是第 4 行第 8 列沿用上方的答案。这里能保证最优，关键在于任何合法方案都落在取与不取的两类里，取了一件后剩余容量的最优值也已经算好。若用贪心提前丢弃其中一类，就得另外证明那类里一定没有更好的方案。</p>
+<h2 id="_15">相关笔记<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../%E5%BC%95%E8%AE%BA/">引论</a></li>
 <li><a href="../08-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E4%B8%80/">动态规划（一）</a></li>

@@ -1476,13 +1476,31 @@
 
 </li>
 
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      同一次划分，快排和选择分别往哪走
+    </span>
+  </a>
+
+</li>
+
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      哪些主元能让剩余规模明显变小
+    </span>
+  </a>
+
+</li>
+
       </ul>
     </nav>
 
 </li>
 
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       素性判定，为什么一次通过还不够？
     </span>
@@ -1515,7 +1533,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       多项式恒等测试，代一个数能说明什么？
     </span>
@@ -1534,7 +1552,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       直接比较系数不就好了吗？
     </span>
@@ -1548,7 +1566,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       矩阵乘积验算，三次矩阵乘向量就够了
     </span>
@@ -1576,7 +1594,7 @@
 </li>
 
           <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       手算一个会漏检的例子
     </span>
@@ -1590,7 +1608,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       最后一页，把两种随机算法分清楚
     </span>
@@ -1599,7 +1617,7 @@
 </li>
 
         <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       相关笔记
     </span>
@@ -1720,7 +1738,45 @@
 <figcaption>课件第 13 页的小浣熊干脆面和两张水浒卡的正反面</figcaption>
 </figure>
 
-<p>每包一张卡，共 <span class="arithmatex">\(n\)</span> 种。先假设各包相互独立，且每种卡等概率。已有 <span class="arithmatex">\(j\)</span> 种后，把<strong>从现在到下一次抽到新卡</strong>用掉的包数记为 <span class="arithmatex">\(X_j\)</span>。还缺 <span class="arithmatex">\(n-j\)</span> 种，下一包抽到新卡的概率为 <span class="arithmatex">\((n-j)/n\)</span>。套用刚才的等待时间公式。</p>
+<p>每包一张卡，共 <span class="arithmatex">\(n\)</span> 种。先假设各包相互独立，且每种卡等概率。已有 <span class="arithmatex">\(j\)</span> 种后，把<strong>从现在到下一次抽到新卡</strong>用掉的包数记为 <span class="arithmatex">\(X_j\)</span>。还缺 <span class="arithmatex">\(n-j\)</span> 种，下一包抽到新卡的概率为 <span class="arithmatex">\((n-j)/n\)</span>。课件第 14 页把这段时间称为第 <span class="arithmatex">\(j\)</span> 个阶段（Phase <span class="arithmatex">\(j\)</span>）。</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf" data-slide-page="17" data-slide-crop="0.052,0.331,0.946,0.843">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=17" aria-label="课件第 14 页。先按手里已有的种类数分阶段，再对各阶段等待的包数求期望">查看课件原图</a>
+<figcaption>课件第 14 页。先按手里已有的种类数分阶段，再对各阶段等待的包数求期望</figcaption>
+</figure>
+
+<p><strong>第几包和第几个阶段怎么对应？</strong> 下面用三种卡 <span class="arithmatex">\(A,B,C\)</span> 演算一次。假设按顺序拆出 <span class="arithmatex">\(B,B,A,A,B,C\)</span>。买到新卡的那一包也算在当前阶段里，下一包才开始新阶段。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">开包前已经有几种 <span class="arithmatex">\(j\)</span></th>
+<th>这一阶段拆到的卡</th>
+<th>什么时候结束本阶段</th>
+<th style="text-align: right;">这次的 <span class="arithmatex">\(X_j\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td><span class="arithmatex">\(B\)</span></td>
+<td>第一包一定是新卡</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><span class="arithmatex">\(B,A\)</span></td>
+<td>第二张 <span class="arithmatex">\(B\)</span> 重复，直到拆到 <span class="arithmatex">\(A\)</span> 才变成两种</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(A,B,C\)</span></td>
+<td>前两包都重复，拆到 <span class="arithmatex">\(C\)</span> 集齐，停止</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>这次总共拆了 <span class="arithmatex">\(X=1+2+3=6\)</span> 包。假如第 4 包就出了 <span class="arithmatex">\(C\)</span>，那么 <span class="arithmatex">\(X_2\)</span> 会变成 1。阶段数固定，阶段长度却随抽到的牌而变。</p>
+<p>再看第 14 页最下面的蓝字。已经有 <span class="arithmatex">\(j\)</span> 种时，抽到一张重复卡，手里的<strong>种类数仍然是 <span class="arithmatex">\(j\)</span></strong>，下一包成功率依旧是 <span class="arithmatex">\(p_j=(n-j)/n\)</span>。因此这一阶段可以直接套用前面的几何等待时间公式。</p>
 <div class="arithmatex">\[
 \mathbb E[X_j]=\frac n{n-j},\qquad
 \mathbb E[X]=\sum_{j=0}^{n-1}\frac n{n-j}=nH_n=\Theta(n\log n).
@@ -1911,6 +1967,52 @@ nC(n)&amp;=(n+1)C(n-1)+2(n-1).
 <h3 id="quickselect">Quickselect 只追着目标所在的那一边走<a class="headerlink" href="#quickselect" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=58">课件第 50–52 页</a></p>
 <p>找第 <span class="arithmatex">\(k\)</span> 小的元素。划分后，左边若有 <span class="arithmatex">\(i\)</span> 个数，主元就是第 <span class="arithmatex">\(i+1\)</span> 小。<span class="arithmatex">\(k=i+1\)</span> 当场返回，<span class="arithmatex">\(k\le i\)</span> 去左边找第 <span class="arithmatex">\(k\)</span> 小，否则去右边找第 <span class="arithmatex">\(k-i-1\)</span> 小。例如找第 8 小，主元排第 6，就只在右边找第 2 小。</p>
+<h3 id="_12">同一次划分，快排和选择分别往哪走<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>按第 49 页的记法，<span class="arithmatex">\(i\)</span> 从 0 开始，表示比主元小的元素数。若用从 1 开始的名次，主元的名次就是 <span class="arithmatex">\(i+1\)</span>。下面用 <span class="arithmatex">\(S=\{1,\ldots,10\}\)</span>、<span class="arithmatex">\(k=8\)</span> 把上面那次划分继续做完。表里按数值从小到大列出集合，实际划分无须把两边排好序。</p>
+<table>
+<thead>
+<tr>
+<th>当前集合 <span class="arithmatex">\(S\)</span></th>
+<th style="text-align: right;">当前要找第 <span class="arithmatex">\(k\)</span> 小</th>
+<th style="text-align: right;">本轮随机抽到的 <span class="arithmatex">\(m^*\)</span></th>
+<th><span class="arithmatex">\(S_L\)</span> 和 <span class="arithmatex">\(S_R\)</span></th>
+<th>比较 <span class="arithmatex">\(k\)</span> 和 <span class="arithmatex">\(i+1\)</span> 之后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1,\ldots,10\)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td><span class="arithmatex">\(1,\ldots,5\)</span> 和 <span class="arithmatex">\(7,8,9,10\)</span></td>
+<td><span class="arithmatex">\(8&gt;6\)</span>，留右边，<span class="arithmatex">\(k=8-6=2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(7,8,9,10\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td><span class="arithmatex">\(7,8,9\)</span> 和 <span class="arithmatex">\(\varnothing\)</span></td>
+<td><span class="arithmatex">\(2&lt;4\)</span>，留左边，<span class="arithmatex">\(k\)</span> 仍为 2</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(7,8,9\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\varnothing\)</span> 和 <span class="arithmatex">\(8,9\)</span></td>
+<td><span class="arithmatex">\(2&gt;1\)</span>，留右边，<span class="arithmatex">\(k=2-1=1\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(8,9\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(\varnothing\)</span> 和 <span class="arithmatex">\(9\)</span></td>
+<td><span class="arithmatex">\(1=1\)</span>，直接返回 8</td>
+</tr>
+</tbody>
+</table>
+<p>对照第 49 页和第 50 页。第一轮选中 6 时，<strong>快排</strong>还得去排左边 5 个数和右边 4 个数，因此递推式里有 <span class="arithmatex">\(T(5)+T(4)\)</span>。<strong>选择</strong>已经排除了前 6 个名次，往后只看右边 4 个数。第二轮抽到最大的 10，虽然划分不理想，仍然能排除它。第三轮就只在余下 3 个数中抽，不能再抽到 10。</p>
+<p>按“每个非主元元素和主元比较一次”计，这次找第 8 小用了 <span class="arithmatex">\(9+3+2+1=15\)</span> 次比较。换一串随机选择，比较次数会变，返回的第 8 小仍然是 8。</p>
+<h3 id="_13">哪些主元能让剩余规模明显变小<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>课件先回顾五个一组、取各组中位数、再求中位数的中位数的确定性选择法。忽略取整和常数项，最坏时间满足 <span class="arithmatex">\(W(n)\le W(n/5)+W(7n/10)+O(n)\)</span>，两项规模之和只有 <span class="arithmatex">\(9n/10\)</span>，故最坏也是线性时间。随机选主元更省事，但如果每次恰好挑到极值、目标留在长的一边，最坏要 <span class="arithmatex">\(\Theta(n^2)\)</span>。怎样知道平均表现？</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf" data-slide-page="59" data-slide-crop="0.035,0.52,0.96,0.807">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=59" aria-label="课件第 51 页。位于中间一半的主元标为绿色，每次选中它后，剩下的规模最多为原来的四分之三">查看课件原图</a>
@@ -1923,7 +2025,7 @@ nC(n)&amp;=(n+1)C(n-1)+2(n-1).
 \mathbb E[T(n)]\le 2cn\left(1+\frac34+\left(\frac34\right)^2+\cdots\right)=8cn.
 \]</div>
 <p>第一遍划分就得扫过整张表，所以期望时间为 <span class="arithmatex">\(\Theta(n)\)</span>。快排划分后两边都处理，随机选择只留一边。这正是两者相差一个对数因子的原因。</p>
-<h2 id="_12">素性判定，为什么一次通过还不够？<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<h2 id="_14">素性判定，为什么一次通过还不够？<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=61">课件第 53–56 页</a></p>
 <p>给一个整数 <span class="arithmatex">\(N\)</span>，只问“它是素数吗”。第 54 页特别强调输入长度。把 <span class="arithmatex">\(N\)</span> 写成二进制只有约 <span class="arithmatex">\(\log_2 N\)</span> 位，高效算法要把时间控制在 <span class="arithmatex">\(\log N\)</span> 的多项式内。课件回顾了两段历史，20 世纪 70 年代出现高效的概率算法，2002 年 Agrawal、Kayal 和 Saxena 给出了确定性多项式时间的 AKS 素性判定算法。</p>
 <h3 id="fermat">从 Fermat 小定理出发<a class="headerlink" href="#fermat" title="Permanent link">&para;</a></h3>
@@ -1953,7 +2055,7 @@ x_0=a^u,\quad x_1=a^{2u},\quad \ldots,\quad x_r=a^{2^ru}=a^{N-1}\pmod N.
 \Pr[\text{全部通过}\mid N\text{ 为素数}]=1.
 \]</div>
 <p>例如 10 轮的上界是 <span class="arithmatex">\(1/1024\)</span>。这个数回答的是“给定一个合数，十轮都没查出来的概率有多大”，不能倒过来当作“通过十轮后，它是合数的概率”。发现证人就可以确定是合数，全部通过则报告“可能是素数”。除去预处理，快速幂和后续平方每轮用 <span class="arithmatex">\(O(\log N)\)</span> 次模乘，总计 <span class="arithmatex">\(O(t\log N)\)</span> 次模乘。一次模乘本身也要处理约 <span class="arithmatex">\(\log N\)</span> 位的数。</p>
-<h2 id="_13">多项式恒等测试，代一个数能说明什么？<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<h2 id="_15">多项式恒等测试，代一个数能说明什么？<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=70">课件第 60–64 页</a></p>
 <p>把 <span class="arithmatex">\(x=1\)</span> 代入 <span class="arithmatex">\(x^2\)</span> 和 <span class="arithmatex">\(x\)</span>，两个结果都是 1。显然这两个多项式并不相同。可如果从 101 个不同的域元素中均匀抽一个数，它们刚好相等的概率只有 <span class="arithmatex">\(2/101\)</span>，因为差多项式 <span class="arithmatex">\(x^2-x\)</span> 只有 0 和 1 两个根。<strong>差多项式只要不恒为零，能蒙混过关的点就受次数限制。</strong></p>
 <h3 id="schwartzzippel">Schwartz–Zippel 引理<a class="headerlink" href="#schwartzzippel" title="Permanent link">&para;</a></h3>
@@ -1966,7 +2068,7 @@ x_0=a^u,\quad x_1=a^{2u},\quad \ldots,\quad x_r=a^{2^ru}=a^{N-1}\pmod N.
 <summary>多个变量时，为什么分子仍然是总次数 d？</summary>
 <p>把 <span class="arithmatex">\(P\)</span> 看成关于最后一个变量 <span class="arithmatex">\(x_k\)</span> 的 <span class="arithmatex">\(r\)</span> 次多项式，最高次项为 <span class="arithmatex">\(Q(x_1,\ldots,x_{k-1})x_k^r\)</span>。<span class="arithmatex">\(Q\)</span> 非零，总次数至多 <span class="arithmatex">\(d-r\)</span>。先抽前 <span class="arithmatex">\(k-1\)</span> 个变量。按归纳假设，恰好把 <span class="arithmatex">\(Q\)</span> 抽成 0 的概率至多 <span class="arithmatex">\((d-r)/|S|\)</span>，这部分全算作可能出错。剩下的情况里，代好前面变量后得到的确实是 <span class="arithmatex">\(r\)</span> 次一元多项式，再抽最后一个变量，遇到根的概率至多 <span class="arithmatex">\(r/|S|\)</span>。两项相加正好得到 <span class="arithmatex">\(d/|S|\)</span>。</p>
 </details>
-<h3 id="_14">直接比较系数不就好了吗？<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_16">直接比较系数不就好了吗？<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=72">课件第 62–64 页</a> 先问 <span class="arithmatex">\(C(x)\)</span> 和 <span class="arithmatex">\(D(x)\)</span> 是否相同。如果系数已经列好，逐项比较只需线性时间。麻烦出在下面两种表示上。</p>
 <ul>
 <li>只告诉你 <span class="arithmatex">\(D(x)=A(x)B(x)\)</span>。为列出 <span class="arithmatex">\(D\)</span> 的系数，需要做多项式乘法。设次数规模为 <span class="arithmatex">\(n\)</span>，朴素卷积用 <span class="arithmatex">\(\Theta(n^2)\)</span> 次域运算，有合适的 FFT 或 NTT 条件时可以做到 <span class="arithmatex">\(O(n\log n)\)</span>。</li>
@@ -1974,7 +2076,7 @@ x_0=a^u,\quad x_1=a^{2u},\quad \ldots,\quad x_r=a^{2^ru}=a^{N-1}\pmod N.
 </ul>
 <p>随机检查就在同一个点 <span class="arithmatex">\(\alpha\)</span> 分别求值，比较 <span class="arithmatex">\(C(\alpha)\)</span> 和 <span class="arithmatex">\(A(\alpha)B(\alpha)\)</span>。给定 <span class="arithmatex">\(A,B,C\)</span> 的系数时，从最高次系数开始，反复“乘 <span class="arithmatex">\(\alpha\)</span> 再加下一个系数”，即秦九韶算法（Horner 法）。三个多项式各扫一遍，共 <span class="arithmatex">\(\Theta(n)\)</span> 次域运算。若只给黑盒，就要算三次求值调用的代价。</p>
 <p>若恒等式成立，所有点都通过。若不成立，令 <span class="arithmatex">\(P=C-AB\)</span>，其次数上界是 <span class="arithmatex">\(d=\max\{\deg C,\deg A+\deg B\}\)</span>。从有限域 <span class="arithmatex">\(\mathbb F\)</span> 均匀抽点，误判概率至多 <span class="arithmatex">\(d/|\mathbb F|\)</span>。课件第 64 页写作 <span class="arithmatex">\(n/|\mathbb F|\)</span>，这里的 <span class="arithmatex">\(n\)</span> 必须是<strong>差多项式</strong>次数的上界。比如 <span class="arithmatex">\(A,B\)</span> 都是 5 次，多项式乘积就可能到 10 次。</p>
-<h2 id="_15">矩阵乘积验算，三次矩阵乘向量就够了<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h2 id="_17">矩阵乘积验算，三次矩阵乘向量就够了<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=75">课件第 65–68 页</a></p>
 <p>给出 <span class="arithmatex">\(\mathbb F_p\)</span> 上三个 <span class="arithmatex">\(n\times n\)</span> 矩阵 <span class="arithmatex">\(A,B,C\)</span>，其中 <span class="arithmatex">\(p\)</span> 是大于 <span class="arithmatex">\(n^2\)</span> 的素数。有人说 <span class="arithmatex">\(C=AB\)</span>。若自己先把 <span class="arithmatex">\(AB\)</span> 完整算出来，再检查每一项，主要时间还是花在矩阵乘法上。</p>
 <h3 id="66">第 66 页为什么又讲了一遍全域散列？<a class="headerlink" href="#66" title="Permanent link">&para;</a></h3>
@@ -2022,14 +2124,14 @@ x_0=a^u,\quad x_1=a^{2u},\quad \ldots,\quad x_r=a^{2^ru}=a^{N-1}\pmod N.
 q_i(r)=D_{i1}r+D_{i2}r^2+\cdots+D_{in}r^n=0.
 \]</div>
 <p><span class="arithmatex">\(q_i\)</span> 非零、次数至多 <span class="arithmatex">\(n\)</span>，所以误判率最多为 <span class="arithmatex">\(n/p&lt;1/n\)</span>。这里不必把 <span class="arithmatex">\(n\)</span> 行的概率相加。要让<strong>整张错表</strong>通过，光是让这一个固定的错误行通过就已经是必要条件。独立重复 <span class="arithmatex">\(t\)</span> 次，误判率至多 <span class="arithmatex">\((n/p)^t\)</span>。</p>
-<h3 id="_16">手算一个会漏检的例子<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<h3 id="_18">手算一个会漏检的例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>在模 5 下，取 <span class="arithmatex">\(n=2\)</span>，<span class="arithmatex">\(A=B=I_2\)</span>，对方交回</p>
 <div class="arithmatex">\[
 C=\begin{pmatrix}2&amp;-1\\0&amp;1\end{pmatrix},\qquad
 x=\begin{pmatrix}r\\r^2\end{pmatrix}.
 \]</div>
 <p>正确乘积应当是单位矩阵。两边相减得 <span class="arithmatex">\(Cx-A(Bx)=(r-r^2,0)^\mathsf T\)</span>。抽到 <span class="arithmatex">\(r=1\)</span> 时，第一行多出来的 1 和少掉的 1 恰好抵消，检查通过。换成 <span class="arithmatex">\(r=2\)</span>，第一项是 <span class="arithmatex">\(2-4\equiv3\pmod5\)</span>，立刻查出错误。五种取值中只有 0 和 1 会漏检，概率 <span class="arithmatex">\(2/5\)</span> 恰好达到这个例子的上界。第 68 页把这种“先交答案，再由验算者随机抽查”的想法推广到可验证计算。</p>
-<h2 id="_17">最后一页，把两种随机算法分清楚<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<h2 id="_19">最后一页，把两种随机算法分清楚<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%2014%20-%20Randomized_Algorithm.pdf#page=79">课件第 69–70 页</a></p>
 <table>
 <thead>
@@ -2058,7 +2160,7 @@ x=\begin{pmatrix}r\\r^2\end{pmatrix}.
 \Pr[\text{超时}]\le\frac{\mathbb E[\text{耗时}]}{3T(n)}\le\frac13.
 \]</div>
 <p>能按时结束就一定正确，只有超时才可能出错。超时默认答否就得到 RP 算法，默认答是就得到 co-RP 算法。反过来，重复一个会出错的算法可以把错误概率压低，但若手里没有可靠的验算办法，就不知道这一次究竟答对没有。课件最后指出，目前没有一般性的反向转换方法。</p>
-<h2 id="_18">相关笔记<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<h2 id="_20">相关笔记<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../13-%E8%AE%A1%E7%AE%97%E5%A4%8D%E6%9D%82%E6%80%A7%E7%90%86%E8%AE%BA%E5%88%9D%E6%AD%A5/">计算复杂性理论初步</a></li>
 <li><a href="../%E8%AF%BE%E7%A8%8B%E5%B0%8F%E7%BB%93%E4%B8%8E%E8%80%83%E8%AF%95%E8%AF%B4%E6%98%8E/">课程小结与考试说明</a></li>

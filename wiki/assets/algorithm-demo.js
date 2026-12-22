@@ -1151,6 +1151,105 @@
     algorithms.cable = { title: "二分切绳", fields, styles, build, render };
   })();
 
+  (function registerHanoi() {
+    const fields = [{ id: "n", label: "盘子数量 n", value: "3" }];
+    const styles = `
+.hn-meta, .hn-code { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15em .6em; }
+.hn-meta { color: var(--muted); font-size: .85em; }
+.hn-meta strong { color: var(--accent); }
+.hn-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4%; margin-block: .8rem .65rem; padding-inline: 2%; }
+.hn-rod { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; position: relative; border-bottom: 4px solid var(--ink); border-radius: 3px; height: calc(var(--slots) * 1.45rem + .4rem); padding-bottom: 2px; }
+.hn-rod::before { content: ""; width: 5px; background: var(--muted); position: absolute; inset-block: 0; border-radius: 4px 4px 0 0; }
+.hn-disc { border: 1px solid var(--accent); border-radius: .35rem; background: var(--soft); color: var(--ink); font: bold .79rem/1 var(--mono); height: 1.25rem; display: grid; place-items: center; position: relative; }
+.hn-disc.moved { color: var(--accent-ink); background: var(--accent); }
+.hn-name { text-align: center; color: var(--ink); font: bold .84rem/1.6 var(--mono); }
+.hn-stack { display: grid; min-height: calc(var(--depth) * 1.95rem); align-content: start; gap: .2em; padding: .4em 0 0; border-top: 1px solid var(--line); }
+.hn-code { padding: .23rem .38rem; font-size: .82em; color: var(--muted); border-radius: .3rem; }
+.hn-code.current { background: var(--soft); color: var(--accent); font-weight: bold; }
+.hn-code span { font: .8rem/1.5 var(--mono); }
+`;
+    function build({ n }) {
+      const input = String(n).trim();
+      if (!/^[1-6]$/.test(input)) throw new Error("盘子数量应为 1 到 6 的整数。");
+      const size = Number(input);
+      const pegs = { A: Array.from({ length: size }, (_, i) => size - i), B: [], C: [] };
+      const frames = [], stack = [];
+      const total = 2 ** size - 1;
+
+      function frame(disk, title, detail) {
+        frames.push({ size, total, step: frames.length, disk, title, detail,
+          pegs: Object.values(pegs).map(rod => rod.slice()),
+          calls: stack.map(entry => ({ ...entry })) });
+      }
+      function hanoi(from, to, spare, count) {
+        const call = { name: "Hanoi(" + from + ", " + to + ", " + count + ")", line: 1 };
+        stack.push(call);
+        if (count > 1) {
+          call.line = 4;
+          hanoi(from, spare, to, count - 1);
+          call.line = 5;
+        }
+        const disk = pegs[from].pop();
+        pegs[to].push(disk);
+        const last = frames.length === total;
+        const detail = count === 1
+          ? "第 1 行，只搬一个盘，直接从 " + from + " 移到 " + to + "。"
+          : "第 5 行，前 " + (count - 1) + " 个小盘已在 " + spare + " 柱。移动 " + count + " 号盘后，第 6 行再从 " + spare + " 搬到 " + to + "。";
+        frame(disk, (last ? "完成最后一步，" : "") + disk + " 号盘 " + from + " → " + to,
+          detail + (last ? "全部盘子已移到 C，共移动 " + total + " 次。" : ""));
+        if (count > 1) {
+          call.line = 6;
+          hanoi(spare, to, from, count - 1);
+        }
+        stack.pop();
+      }
+      frame(null, "把 " + size + " 个盘从 A 搬到 C", size === 1
+        ? "只有一个盘，可以直接执行第 1 行。"
+        : "先按第 4 行把上面 " + (size - 1) + " 个盘从 A 搬到 B。每按一次下一步，只移动一个盘。");
+      hanoi("A", "C", "B", size);
+      return frames;
+    }
+
+    function render(stage, f) {
+      function make(cls, text = "", tag = "div") {
+        const node = document.createElement(tag);
+        node.className = cls;
+        node.textContent = text;
+        return node;
+      }
+      const meta = make("hn-meta");
+      meta.append(make("", "移动 " + f.step + " / " + f.total, "strong"),
+        make("", f.disk ? "实心表示刚移动的盘" : "1 号盘最小", "span"));
+      const board = make("hn-board");
+      board.style.setProperty("--slots", Math.max(f.size, 3));
+      f.pegs.forEach((disks, i) => {
+        const col = make("hn-col"), rod = make("hn-rod");
+        const letter = "ABC"[i];
+        rod.setAttribute("role", "img");
+        rod.setAttribute("aria-label", letter + " 柱" + (disks.length ? "从底到顶为 " + disks.join("、") : "为空"));
+        for (const disk of disks) {
+          const item = make("hn-disc" + (disk === f.disk ? " moved" : ""), disk, "span");
+          item.style.width = 34 + 66 * disk / f.size + "%";
+          rod.append(item);
+        }
+        col.append(rod, make("hn-name", letter));
+        board.append(col);
+      });
+      const lines = make("hn-stack");
+      lines.style.setProperty("--depth", f.size);
+      const labels = { 1: "直接移动", 4: "移开小盘", 5: "移动本层最大盘", 6: "叠回小盘" };
+      const calls = f.calls.length ? f.calls : [{ name: "Hanoi(A, C, " + f.size + ")", line: 0 }];
+      calls.forEach(({ name, line }, i) => {
+        const row = make("hn-code" + (i === calls.length - 1 ? " current" : ""));
+        row.append(make("", name, "span"), make("", line ? "第 " + line + " 行 · " + labels[line] : "准备调用"));
+        lines.append(row);
+      });
+      stage.replaceChildren(meta, board, lines);
+    }
+
+    algorithms.hanoi = { title: "汉诺塔的递归与移动", fields, styles, build, render };
+  })();
+
   (function registerQueens() {
     const fields = [{ id: "n", label: "棋盘边长 n", value: "4" }];
     const styles = `
@@ -1494,6 +1593,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
   const selector = ".algorithm-demo[data-algorithm]";
   const instances = new Map();
   const hints = {
+    hanoi: "输入 1 到 6。对照课件第 13 页，先猜最大盘在第几步移动，再拖动进度条验证。",
     queens: "输入 1 到 6 的整数，比较不同大小的棋盘有几种解。",
     quickselect: "用逗号分隔整数，k 从 1 开始。",
     interval: "写成 起点-终点，用逗号分隔任务。",

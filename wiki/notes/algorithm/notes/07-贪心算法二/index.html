@@ -1551,12 +1551,75 @@
 C(T)=\sum_i f_i d_i,\qquad
 L=\frac{C(T)}{\sum_i f_i}
 \]</div>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=15">课件第 8–11 页</a> 接着问，给定这一组字符和频数，哪棵树的 <span class="arithmatex">\(C(T)\)</span> 最小？这样一棵树给出的就是<strong>最优前缀码</strong>。总频数固定，所以让总位数最小和让平均码长最小是同一个目标</p>
+<p>画树时先排除只有一个孩子的节点。把它和孩子之间那条边缩掉，下面每个字符都省一位，字符仍在叶子上。对正频数的字符，这样做一定能降低总位数。因此最优树里每个节点要么有两个孩子，要么是叶子。课件里的 <em>full binary tree</em> 指这个条件，叶子可以在不同层</p>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="19" data-slide-crop="0.105,0.093,0.918,0.555">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=19" aria-label="四字符前缀树，内部节点权重分别是 0.15 和 0.4，右边按非根节点求和">查看课件原图</a>
+<figcaption>四字符前缀树，内部节点权重分别是 0.15 和 0.4，右边按非根节点求和</figcaption>
+</figure>
+
+<p>按左 <span class="arithmatex">\(0\)</span> 右 <span class="arithmatex">\(1\)</span> 从根走，<span class="arithmatex">\(a=0\)</span>，<span class="arithmatex">\(b=100\)</span>，<span class="arithmatex">\(c=101\)</span>，<span class="arithmatex">\(d=11\)</span>。试着读 <span class="arithmatex">\(010011\)</span>，读完第一位就到了 <span class="arithmatex">\(a\)</span>，回根后读 <span class="arithmatex">\(100\)</span> 到 <span class="arithmatex">\(b\)</span>，最后两位 <span class="arithmatex">\(11\)</span> 到 <span class="arithmatex">\(d\)</span>。这次不需要猜分隔符该加在哪里</p>
 <p>若输入给出的是概率 <span class="arithmatex">\(p_i\)</span>，则平均码长直接写成 <span class="arithmatex">\(\sum_i p_i d_i\)</span>。课件给出的四字符树使用概率 <span class="arithmatex">\(0.60,0.05,0.10,0.25\)</span>，对应深度 <span class="arithmatex">\(1,3,3,2\)</span>，平均码长为 <span class="arithmatex">\(0.60+3(0.05+0.10)+2(0.25)=1.55\)</span> 位，四字符定长编码需要 <span class="arithmatex">\(2\)</span> 位</p>
 <p>还有一种数树的权重的方法。令每个内部节点的权重等于两个孩子的权重之和，把<strong>根以外的全部节点</strong>加起来，也能得到 <span class="arithmatex">\(C(T)\)</span>。因为每个叶子的权重恰好会在它的根到叶路径上累加 <span class="arithmatex">\(d_i\)</span> 次，每条边对应下面那个节点的权重</p>
+<p>在上图中，先把 <span class="arithmatex">\(b,c\)</span> 的权重相加得到 <span class="arithmatex">\(0.15\)</span>，再和 <span class="arithmatex">\(d\)</span> 合成 <span class="arithmatex">\(0.40\)</span>。四片叶子的权重之和为 <span class="arithmatex">\(1\)</span>，再加两个非根内部节点，恰好是 <span class="arithmatex">\(1+0.15+0.40=1.55\)</span>。如果多加一次根的权重，就相当于给每个字符都多算了一位</p>
+<p>第 11 页求和的上限为什么是 <span class="arithmatex">\(2n-2\)</span>？设有 <span class="arithmatex">\(n&gt;1\)</span> 片叶子、<span class="arithmatex">\(m\)</span> 个内部节点。按父节点数边，一共有 <span class="arithmatex">\(2m\)</span> 条。按孩子数边，除根以外每个节点都有一条入边，一共 <span class="arithmatex">\(n+m-1\)</span> 条。两式相等得到 <span class="arithmatex">\(m=n-1\)</span>。去掉根后还剩 <span class="arithmatex">\(n-2\)</span> 个内部节点，加上 <span class="arithmatex">\(n\)</span> 片叶子就有 <span class="arithmatex">\(2n-2\)</span> 项</p>
 <h3 id="huffman_1">怎么构造 Huffman 树<a class="headerlink" href="#huffman_1" title="Permanent link">&para;</a></h3>
 <p>把每个字符放进一个最小堆，键是它的频数。每次弹出权重最小的两棵树，用一个新根把它们接起来，再把新树按权重之和放回堆。直到只剩一棵树，沿树取出各码字</p>
 <p>这里用到了最小优先队列的建立、插入和取最小操作。每轮取出两项、放回一项，所以 <span class="arithmatex">\(n\)</span> 个字符会合并 <span class="arithmatex">\(n-1\)</span> 次。也可以给新节点依次编号为 <span class="arithmatex">\(n+1,\ldots,2n-1\)</span>，每轮记录两个孩子的编号，最后从根向下就能恢复整棵树</p>
-<p>例如四个字符的频数是 <span class="arithmatex">\(a:2,b:3,c:7,d:8\)</span>。合并过程是</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=27">课件第 15–17 页</a> 用六个字符演示 <code>HuffmanEncoding</code>。第 1–2 行放进队列 <span class="arithmatex">\(Q\)</span> 的是<strong>节点编号</strong>，比较大小用的是频率。按输入顺序把 <span class="arithmatex">\(a,b,c,d,e,f\)</span> 编为 <span class="arithmatex">\(1,\ldots,6\)</span>，把概率乘 <span class="arithmatex">\(100\)</span> 方便手算，得到 <span class="arithmatex">\(45,13,12,16,9,5\)</span>。初始最小的两个节点是编号 <span class="arithmatex">\(6\)</span> 和 <span class="arithmatex">\(5\)</span></p>
+<p>第 3 行让新节点编号 <span class="arithmatex">\(k\)</span> 从 <span class="arithmatex">\(7\)</span> 走到 <span class="arithmatex">\(11\)</span>。每轮第 4 行取出两个最小节点 <span class="arithmatex">\(i,j\)</span>，第 5–7 行建父节点、求和、记下 <span class="arithmatex">\((i,j,k)\)</span>，第 8 行把 <span class="arithmatex">\(k\)</span> 放回队列。为了看清下一轮谁最小，表中按权重从小到大列出队列内容，实际用堆时不必每轮重新排序</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">新节点 <span class="arithmatex">\(k\)</span></th>
+<th>这轮取出谁</th>
+<th>按弹出顺序记录 <span class="arithmatex">\((i,j,k)\)</span></th>
+<th>放回后队列里的权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(f\)</span> 和 <span class="arithmatex">\(e\)</span>，<span class="arithmatex">\(5+9=14\)</span></td>
+<td><span class="arithmatex">\((6,5,7)\)</span></td>
+<td><span class="arithmatex">\(12,13,14,16,45\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><span class="arithmatex">\(c\)</span> 和 <span class="arithmatex">\(b\)</span>，<span class="arithmatex">\(12+13=25\)</span></td>
+<td><span class="arithmatex">\((3,2,8)\)</span></td>
+<td><span class="arithmatex">\(14,16,25,45\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>节点 <span class="arithmatex">\(7\)</span> 和 <span class="arithmatex">\(d\)</span>，<span class="arithmatex">\(14+16=30\)</span></td>
+<td><span class="arithmatex">\((7,4,9)\)</span></td>
+<td><span class="arithmatex">\(25,30,45\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>节点 <span class="arithmatex">\(8\)</span> 和 <span class="arithmatex">\(9\)</span>，<span class="arithmatex">\(25+30=55\)</span></td>
+<td><span class="arithmatex">\((8,9,10)\)</span></td>
+<td><span class="arithmatex">\(45,55\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><span class="arithmatex">\(a\)</span> 和节点 <span class="arithmatex">\(10\)</span>，<span class="arithmatex">\(45+55=100\)</span></td>
+<td><span class="arithmatex">\((1,10,11)\)</span></td>
+<td><span class="arithmatex">\(100\)</span></td>
+</tr>
+</tbody>
+</table>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="35" data-slide-crop="0.2749206,0.2155848,0.7200302,0.7006507">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=35" aria-label="六个字符的 Huffman 树，内部节点标有子树总频数">查看课件原图</a>
+<figcaption>六个字符的 Huffman 树，内部节点标有子树总频数</figcaption>
+</figure>
+
+<p>注意 <span class="arithmatex">\(14\)</span> 放回堆后，下一步先取 <span class="arithmatex">\(12\)</span> 和 <span class="arithmatex">\(13\)</span>。另外，第 16 页伪码约定先弹出的放左边，第 17 页成图把最后两轮的左右次序调换了，<span class="arithmatex">\(55\)</span> 的左边画 <span class="arithmatex">\(30\)</span>，<span class="arithmatex">\(100\)</span> 的左边画 <span class="arithmatex">\(55\)</span>。交换左右孩子只会改变码字里的 <span class="arithmatex">\(0\)</span> 和 <span class="arithmatex">\(1\)</span>，每个叶子的深度和总代价都不变</p>
+<p>按图从根读码，<span class="arithmatex">\(a\)</span> 一步向右，对应 <span class="arithmatex">\(1\)</span>。从编号 <span class="arithmatex">\(11\to10\to9\to7\to6\)</span> 连续向左四步到 <span class="arithmatex">\(f\)</span>，对应 <span class="arithmatex">\(0000\)</span>。其余四个码字是 <span class="arithmatex">\(e=0001\)</span>、<span class="arithmatex">\(d=001\)</span>、<span class="arithmatex">\(c=010\)</span>、<span class="arithmatex">\(b=011\)</span>。例如读到 <span class="arithmatex">\(10000010001\)</span>，每到叶子就回到根，依次取出 <span class="arithmatex">\(1,0000,010,001\)</span>，得到 <span class="arithmatex">\(a,f,c,d\)</span></p>
+<p>每合并一次，两棵子树的全部叶子都加深一层，本轮增加的总位数等于新节点的权重。因此图中的总位数也能直接算成 <span class="arithmatex">\(14+25+30+55+100=224\)</span>，平均每个字符 <span class="arithmatex">\(2.24\)</span> 位，无需求出全部码字</p>
+<p>课件用 Shannon 熵 <span class="arithmatex">\(H(\Gamma)=\sum_{p_i&gt;0}p_i\log_2(1/p_i)\)</span> 来衡量二进制编码的压缩下界。它约束的是<strong>平均码长</strong>，例如图中的概率分布有 <span class="arithmatex">\(H(\Gamma)\approx2.22\)</span> 位，Huffman 平均用 <span class="arithmatex">\(2.24\)</span> 位。Huffman 在研究生课程中得到从树底部合并最小权重的构造，并于 1952 年发表。课件举的压缩应用包括 DEFLATE 和 JPEG</p>
+<p><strong>补充练习。</strong> 换一组频数，设 <span class="arithmatex">\(a:2,b:3,c:7,d:8\)</span>。合并过程是</p>
 <div class="arithmatex">\[
 2+3=5,\qquad 5+7=12,\qquad 8+12=20
 \]</div>
@@ -1598,14 +1661,6 @@ L=\frac{C(T)}{\sum_i f_i}
 </table>
 <p>总位数为 <span class="arithmatex">\(37\)</span>，平均码长为 <span class="arithmatex">\(37/20=1.85\)</span> 位。若有 <span class="arithmatex">\(n\)</span> 种字符，使用最小堆构树需要 <span class="arithmatex">\(O(n\log n)\)</span> 时间、<span class="arithmatex">\(O(n)\)</span> 空间。这里的构树复杂度以字符种类数计，写出完整码表和编码文本时还要计算相应的输出长度</p>
 <p>输入权重若已经排好，可以把原始叶子放在一个队列，新合并的节点放在另一个队列。后者按生成顺序也是非递减的。每次合并了 <span class="arithmatex">\(a\le b\)</span> 后，队列里剩下的节点权重都至少为 <span class="arithmatex">\(b\)</span>，新节点 <span class="arithmatex">\(a+b\)</span> 也至少为 <span class="arithmatex">\(b\)</span>，所以之后合并的权重之和至少为 <span class="arithmatex">\(2b\ge a+b\)</span>。这样每次只比较两个队首，就能用 <span class="arithmatex">\(O(n)\)</span> 构树</p>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="35" data-slide-crop="0.2749206,0.2155848,0.7200302,0.7006507">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=35" aria-label="六个字符的 Huffman 树，内部节点标有子树总频数">查看课件原图</a>
-<figcaption>六个字符的 Huffman 树，内部节点标有子树总频数</figcaption>
-</figure>
-
-<p>图中弹出并合并的两项依次为 <span class="arithmatex">\((5,9),(12,13),(14,16),(25,30),(45,55)\)</span>，新权重依次为 <span class="arithmatex">\(14,25,30,55,100\)</span>。注意 <span class="arithmatex">\(14\)</span> 放回堆后，下一步先取 <span class="arithmatex">\(12\)</span> 和 <span class="arithmatex">\(13\)</span>。沿树读码时，<span class="arithmatex">\(a\)</span> 一步到叶子，对应 <span class="arithmatex">\(1\)</span>。<span class="arithmatex">\(f\)</span> 连续向左走四步，对应 <span class="arithmatex">\(0000\)</span>。例如读到 <span class="arithmatex">\(10000010001\)</span>，每到叶子就回到根，依次取出 <span class="arithmatex">\(1,0000,010,001\)</span>，得到 <span class="arithmatex">\(a,f,c,d\)</span></p>
-<p>每合并一次，两棵子树的全部叶子都加深一层，本轮增加的总位数等于新节点的权重。因此图中的总位数也能直接算成 <span class="arithmatex">\(14+25+30+55+100=224\)</span>，平均每个字符 <span class="arithmatex">\(2.24\)</span> 位，无需求出全部码字</p>
-<p>课件用 Shannon 熵 <span class="arithmatex">\(H(\Gamma)=\sum_{p_i&gt;0}p_i\log_2(1/p_i)\)</span> 来衡量二进制编码的压缩下界。它约束的是<strong>平均码长</strong>，例如图中的概率分布有 <span class="arithmatex">\(H(\Gamma)\approx2.22\)</span> 位，Huffman 平均用 <span class="arithmatex">\(2.24\)</span> 位。Huffman 在研究生课程中得到从树底部合并最小权重的构造，并于 1952 年发表。课件举的压缩应用包括 DEFLATE 和 JPEG</p>
 <h3 id="_2">为什么能先合并最小的两个<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>对于至少两种字符的实例，可以选一棵每个内部节点都有两个孩子的最优树。只要某个内部节点只有一个孩子，就把这个节点压掉，使子树下的所有码字变短一位</p>
 <p>这样的树里，一个最深叶子的兄弟也一定是同深度的叶子。设这对叶子的深度为 <span class="arithmatex">\(D\)</span>。如果把权重较小的字符 <span class="arithmatex">\(a\)</span> 从深度 <span class="arithmatex">\(h\le D\)</span> 换到较重的字符 <span class="arithmatex">\(x\)</span> 所在的深度 <span class="arithmatex">\(D\)</span>，总成本变化为</p>
@@ -1642,12 +1697,56 @@ C(T)=C(T')+f_a+f_b
 \text{若 }d[u]+w(u,v)&lt;d[v],\qquad
 d[v]\leftarrow d[u]+w(u,v),\quad \operatorname{prev}[v]\leftarrow u
 \]</div>
-<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="87" data-slide-crop="0.1798353,0.2903046,0.8199387,0.7998687">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=87" aria-label="Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱">查看课件原图</a></p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=82">课件第 44–46 页</a> 的 <code>Dijkstra</code> 用 <span class="arithmatex">\(S\)</span> 表示距离已确定的点，<span class="arithmatex">\(U\)</span> 是仍在队列里的点。每次先从 <span class="arithmatex">\(U\)</span> 拿出 <span class="arithmatex">\(d\)</span> 最小的点 <span class="arithmatex">\(u\)</span> 加进 <span class="arithmatex">\(S\)</span>，再顺着 <span class="arithmatex">\(u\)</span> 的<strong>出边</strong>去更新仍在 <span class="arithmatex">\(U\)</span> 的邻居。第 7–8 行的三个动作要一起做，只有找到更短的路，才改距离、改前驱、降低队列中的键。若新路更长，只改前驱也会出错</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=85">第 47 页演示的第一帧</a> 从 <span class="arithmatex">\(S=\varnothing\)</span> 和 <span class="arithmatex">\(d=(0,\infty,\infty,\infty,\infty,\infty)\)</span> 开始。右侧的距离列表会随动画调整顺序，下面固定按顶点 <span class="arithmatex">\(1,2,3,4,5,6\)</span> 排列。每行先选点，再记下这一轮松弛结束后的距离</p>
+<table>
+<thead>
+<tr>
+<th>本轮取出的点</th>
+<th>检查哪些边，为什么改或不改</th>
+<th>本轮结束后的 <span class="arithmatex">\(d\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=86"><span class="arithmatex">\(1\)</span></a></td>
+<td>直接到 <span class="arithmatex">\(2\)</span> 需要 <span class="arithmatex">\(10\)</span>，到 <span class="arithmatex">\(6\)</span> 只需 <span class="arithmatex">\(3\)</span>。斜边 <span class="arithmatex">\(4\to1\)</span> 指向起点，不能反着走</td>
+<td><span class="arithmatex">\((0,10,\infty,\infty,\infty,3)\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=87"><span class="arithmatex">\(6\)</span></a></td>
+<td>到 <span class="arithmatex">\(2\)</span> 改成 <span class="arithmatex">\(3+2=5\)</span>，到 <span class="arithmatex">\(4\)</span> 是 <span class="arithmatex">\(3+6=9\)</span>，到 <span class="arithmatex">\(5\)</span> 是 <span class="arithmatex">\(3+1=4\)</span>。这三个点的前驱都改成 <span class="arithmatex">\(6\)</span></td>
+<td><span class="arithmatex">\((0,5,\infty,9,4,3)\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=88"><span class="arithmatex">\(5\)</span></a></td>
+<td><span class="arithmatex">\(4\)</span> 是剩余键值中的最小值，对应顶点 <span class="arithmatex">\(5\)</span>。图中 <span class="arithmatex">\(4\to5\)</span> 的箭头朝向 <span class="arithmatex">\(5\)</span>，从 <span class="arithmatex">\(5\)</span> 没有出边</td>
+<td><span class="arithmatex">\((0,5,\infty,9,4,3)\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=89"><span class="arithmatex">\(2\)</span></a></td>
+<td>去 <span class="arithmatex">\(4\)</span> 要 <span class="arithmatex">\(5+5=10&gt;9\)</span>，保留前驱 <span class="arithmatex">\(6\)</span>。去 <span class="arithmatex">\(3\)</span> 要 <span class="arithmatex">\(5+7=12&lt;\infty\)</span>，把前驱记成 <span class="arithmatex">\(2\)</span></td>
+<td><span class="arithmatex">\((0,5,12,9,4,3)\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=90"><span class="arithmatex">\(4\)</span></a></td>
+<td><span class="arithmatex">\(1,5\)</span> 已经确定，只试 <span class="arithmatex">\(4\to3\)</span>。<span class="arithmatex">\(9+4=13&gt;12\)</span>，保留前驱 <span class="arithmatex">\(2\)</span></td>
+<td><span class="arithmatex">\((0,5,12,9,4,3)\)</span></td>
+</tr>
+<tr>
+<td><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=91"><span class="arithmatex">\(3\)</span></a></td>
+<td>最后一个点出队，<span class="arithmatex">\(U\)</span> 变空</td>
+<td><span class="arithmatex">\((0,5,12,9,4,3)\)</span></td>
+</tr>
+</tbody>
+</table>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="87" data-slide-crop="0.1798353,0.2903046,0.8199387,0.7998687">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=87" aria-label="Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱">查看课件原图</a>
 <figcaption>Dijkstra 从顶点 1 出发，取出顶点 6 后更新距离和前驱</figcaption>
 </figure>
-<p>取出顶点 <span class="arithmatex">\(6\)</span> 后，经 <span class="arithmatex">\(1\to6\to2\)</span> 的长度是 <span class="arithmatex">\(3+2=5\)</span>，小于原先直达的 <span class="arithmatex">\(10\)</span>，所以把 <span class="arithmatex">\(d[2]\)</span> 从 <span class="arithmatex">\(10\)</span> 降到 <span class="arithmatex">\(5\)</span>，前驱改成 <span class="arithmatex">\(6\)</span></p>
-<p>继续按图计算，取出的顺序为 <span class="arithmatex">\(1,6,5,2,4,3\)</span>，确定的距离依次是 <span class="arithmatex">\(0,3,4,5,9,12\)</span>。顶点 <span class="arithmatex">\(3\)</span> 的距离第一次更新来自 <span class="arithmatex">\(1\to6\to2\to3\)</span>，长度为 <span class="arithmatex">\(5+7=12\)</span>。后来试过经顶点 <span class="arithmatex">\(4\)</span> 的路线，长度为 <span class="arithmatex">\(9+4=13\)</span>，因此前驱仍然是 <span class="arithmatex">\(2\)</span></p>
+
+<p>图里 <span class="arithmatex">\(6\)</span> 已经确定，<span class="arithmatex">\(2\)</span> 的距离刚从 <span class="arithmatex">\(10\)</span> 降到 <span class="arithmatex">\(5\)</span>。这时如果直接沿 <span class="arithmatex">\(6\to2\)</span> 继续走，就漏掉了队列里更小的 <span class="arithmatex">\(d[5]=4\)</span>。每轮都要重新比较整个队列，最终出队顺序是 <span class="arithmatex">\(1,6,5,2,4,3\)</span>，确定的距离依次是 <span class="arithmatex">\(0,3,4,5,9,12\)</span></p>
+<p>从终点 <span class="arithmatex">\(3\)</span> 沿前驱回查得到 <span class="arithmatex">\(3\leftarrow2\leftarrow6\leftarrow1\)</span>。正着走是 <span class="arithmatex">\(1\to6\to2\to3\)</span>，路长 <span class="arithmatex">\(3+2+7=12\)</span>，与表中最后一行的第三项一致。课件后几帧把起点的前驱标成自己，回溯到 <span class="arithmatex">\(1\)</span> 就停，下面的伪码则让起点前驱保持为空</p>
 <figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf" data-slide-page="91" data-slide-crop="0.166,0.295,0.814,0.811">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%207%20-%20Greedy_Algorithm%20%28II%29.pdf#page=91" aria-label="红边记录最终前驱。从 3 号点往回查，依次经过 2、6，回到起点 1">查看课件原图</a>
 <figcaption>红边记录最终前驱。从 3 号点往回查，依次经过 2、6，回到起点 1</figcaption>

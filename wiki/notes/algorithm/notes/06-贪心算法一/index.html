@@ -1521,6 +1521,38 @@
 <h2 id="interval">区间调度（Interval Scheduling）<a class="headerlink" href="#interval" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=7">课件第 6–18 页</a></p>
 <p>每个任务 <span class="arithmatex">\(i\)</span> 已经规定好使用机器的时间 <span class="arithmatex">\([s_i,f_i)\)</span>，其中 <span class="arithmatex">\(s_i&lt;f_i\)</span>。两项任务相容的条件是 <span class="arithmatex">\(f_i\le s_j\)</span> 或 <span class="arithmatex">\(f_j\le s_i\)</span>，所以 <span class="arithmatex">\(f_i=s_j\)</span> 时也可以首尾相接。目标是选出<strong>数量最多</strong>的一组互不重叠的任务，也叫无权区间调度或活动选择</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=11">课件第 8–11 页</a> 先把贪心策略拆成两步。第一步决定谁先来，第二步检查当前任务和已经选中的任务能不能共用一台机器。第二步相同，第一步却有四种直觉上都说得通的排法</p>
+<table>
+<thead>
+<tr>
+<th>先看谁</th>
+<th>排序依据，从小到大</th>
+<th>课件用什么检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开始最早的</td>
+<td><span class="arithmatex">\(s_i\)</span></td>
+<td>第 9 页，一项很早开始的长任务可能占住整段时间</td>
+</tr>
+<tr>
+<td>结束最早的</td>
+<td><span class="arithmatex">\(f_i\)</span></td>
+<td>第 12–13 页，先跑一个例子，再证明每一步都能保留最优解</td>
+</tr>
+<tr>
+<td>用时最短的</td>
+<td><span class="arithmatex">\(f_i-s_i\)</span></td>
+<td>第 10 页，短任务也可能刚好跨在两项任务的交界处</td>
+</tr>
+<tr>
+<td>冲突最少的</td>
+<td>与它重叠的任务数 <span class="arithmatex">\(c_i\)</span></td>
+<td>第 11 页，冲突对象虽少，却可能恰好是最优安排里的两项</td>
+</tr>
+</tbody>
+</table>
 <p>这里已经给定了每项任务的起止时间，所以算法只决定选哪些任务。每选完一个任务，后面还能接哪些任务只取决于它的结束时间。结束越早，剩余候选就越多</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>按 f[i] 从小到大排序
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>last = -∞
@@ -1540,32 +1572,77 @@
 </figure>
 
 <p>图中的任务按结束时间排序后，扫描顺序为 <span class="arithmatex">\(2,3,1,5,4,6,7,8\)</span>。红线指出任务 <span class="arithmatex">\(4=[3,8)\)</span> 和任务 <span class="arithmatex">\(7=[6,10)\)</span> 共享 <span class="arithmatex">\([6,8)\)</span>，两者最多选一项</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=15">课件第 12–13 页</a> 的 <code>GreedySelect</code> 第 1 行排序，第 2–3 行记下任务数并令 <span class="arithmatex">\(A=\varnothing\)</span>。第 4–6 行逐项检查，<span class="arithmatex">\(j^*\)</span> 指向最近一次<strong>选入</strong>的任务，<code>last</code> 存的就是 <span class="arithmatex">\(f_{j^*}\)</span>。下表沿用原图编号，试着遮住最后一列，从上往下填一遍</p>
 <table>
 <thead>
 <tr>
-<th>当前选入</th>
-<th style="text-align: right;">当前结束时间</th>
-<th>后面被跳过的任务</th>
+<th style="text-align: right;">扫描次序</th>
+<th>原任务与区间</th>
+<th>用开始时间做判断</th>
+<th style="text-align: right;">检查后 <code>last</code></th>
+<th>已选 <span class="arithmatex">\(A\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">1</td>
 <td><span class="arithmatex">\(2=[1,4)\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(4\)</span></td>
-<td><span class="arithmatex">\(3,1\)</span> 的开始时间都小于 <span class="arithmatex">\(4\)</span></td>
+<td>还没有选过，接收</td>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(\{2\}\)</span></td>
 </tr>
 <tr>
+<td style="text-align: right;">2</td>
+<td><span class="arithmatex">\(3=[3,5)\)</span></td>
+<td><span class="arithmatex">\(3&lt;4\)</span>，跳过</td>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(\{2\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><span class="arithmatex">\(1=[0,6)\)</span></td>
+<td><span class="arithmatex">\(0&lt;4\)</span>，跳过</td>
+<td style="text-align: right;">4</td>
+<td><span class="arithmatex">\(\{2\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
 <td><span class="arithmatex">\(5=[4,7)\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(7\)</span></td>
-<td><span class="arithmatex">\(4,6,7\)</span> 的开始时间都小于 <span class="arithmatex">\(7\)</span></td>
+<td><span class="arithmatex">\(4=4\)</span>，刚好接上</td>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\{2,5\}\)</span></td>
 </tr>
 <tr>
+<td style="text-align: right;">5</td>
+<td><span class="arithmatex">\(4=[3,8)\)</span></td>
+<td><span class="arithmatex">\(3&lt;7\)</span>，跳过</td>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\{2,5\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><span class="arithmatex">\(6=[5,9)\)</span></td>
+<td><span class="arithmatex">\(5&lt;7\)</span>，跳过</td>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\{2,5\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(7=[6,10)\)</span></td>
+<td><span class="arithmatex">\(6&lt;7\)</span>，跳过</td>
+<td style="text-align: right;">7</td>
+<td><span class="arithmatex">\(\{2,5\}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
 <td><span class="arithmatex">\(8=[8,11)\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(11\)</span></td>
-<td>扫描结束</td>
+<td><span class="arithmatex">\(8&gt;7\)</span>，接收</td>
+<td style="text-align: right;">11</td>
+<td><span class="arithmatex">\(\{2,5,8\}\)</span></td>
 </tr>
 </tbody>
 </table>
+<p>第 7 行伪码返回 <span class="arithmatex">\(A=\{2,5,8\}\)</span>。回头看第四次检查，上一项<strong>看过</strong>的任务是 <span class="arithmatex">\(1\)</span>，结束于 <span class="arithmatex">\(6\)</span>，上一项<strong>选中</strong>的任务是 <span class="arithmatex">\(2\)</span>，结束于 <span class="arithmatex">\(4\)</span>。如果每次检查都更新 <code>last</code>，就会把本来能接上的任务 <span class="arithmatex">\(5\)</span> 错删掉</p>
 <p>排序需要 <span class="arithmatex">\(O(n\log n)\)</span>，排序后只需 <span class="arithmatex">\(O(n)\)</span> 扫描</p>
 <div class="algorithm-demo" data-algorithm="interval" data-intervals="1-4, 3-5, 0-6, 4-7, 8-11" markdown="0">
 <p>交互演示：区间调度。逐项检查任务能否接在上一个已选任务之后。</p>
@@ -1574,10 +1651,20 @@
 <script defer src="../../../../assets/algorithm-demo.js"></script>
 
 <h3 id="_2">归纳证明<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<p>比如一组安排是 <span class="arithmatex">\([0,5)\to[5,7)\to[8,10)\)</span>。如果还有任务 <span class="arithmatex">\([1,3)\)</span>，可以拿它换掉第一项。剩下两项仍在时刻 <span class="arithmatex">\(5\)</span> 和 <span class="arithmatex">\(8\)</span> 开始，完全用不着改时间，整组还是三项</p>
-<p>证明时，假设有一组最优安排已经和贪心的前 <span class="arithmatex">\(k\)</span> 项一致。<span class="arithmatex">\(k=0\)</span> 时任取一组最优安排即可。设接下来贪心选 <span class="arithmatex">\(g\)</span>，这组最优安排选 <span class="arithmatex">\(j\)</span>。如果最优安排已经排完，就可以直接接上 <span class="arithmatex">\(g\)</span>，得到更多任务，这与它最优矛盾</p>
-<p>两项都能接在前 <span class="arithmatex">\(k\)</span> 项之后，且贪心选结束最早的，所以 <span class="arithmatex">\(f_g\le f_j\)</span>。把 <span class="arithmatex">\(j\)</span> 换成 <span class="arithmatex">\(g\)</span> 后，后面的任务原来就从 <span class="arithmatex">\(f_j\)</span> 或更晚开始，现在全都还能接上。换完任务数没变，这组安排仍然最优，且前 <span class="arithmatex">\(k+1\)</span> 项和贪心一致</p>
-<p>重复下去。贪心停下时已经没有任务能接上，和它一致的那组最优安排也排完了</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=17">课件第 14–16 页</a> 把要证明的命题写成「选中第 <span class="arithmatex">\(k\)</span> 项后，存在一组最优安排 <span class="arithmatex">\(A\)</span>，它的前 <span class="arithmatex">\(k\)</span> 项恰好就是贪心已经选的 <span class="arithmatex">\(i_1,\ldots,i_k\)</span>」。上面扫描了八项，<span class="arithmatex">\(k\)</span> 只增加三次。证明里的 <span class="arithmatex">\(i_1=1\)</span> 用的是<strong>按结束时间重排后的编号</strong>，在上表中就是原任务 <span class="arithmatex">\(2\)</span></p>
+<p><strong>第一项怎么换？</strong> 对非空输入，任取一组最优安排，按时间排好，设开头是 <span class="arithmatex">\(j\)</span>。如果它已经是最早结束的任务 <span class="arithmatex">\(i_1\)</span>，直接保留。否则把 <span class="arithmatex">\(j\)</span> 换成 <span class="arithmatex">\(i_1\)</span>。由于 <span class="arithmatex">\(f_{i_1}\le f_j\)</span>，后面的任务仍能按原时间开工，数量也没有减少。比如把 <span class="arithmatex">\([0,5)\to[5,7)\to[8,10)\)</span> 的第一项换成 <span class="arithmatex">\([1,3)\)</span>，后两项连开始时刻都不用改</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=22">课件第 17–18 页</a> 把同一个动作搬到中间。先固定已经对齐的前 <span class="arithmatex">\(k\)</span> 项，分清图里两个容易混的集合</p>
+<ul>
+<li><span class="arithmatex">\(S'=\{i\in S:s_i\ge f_{i_k}\}\)</span> 是还能接在前缀后面的<strong>所有候选</strong>。原图选了任务 <span class="arithmatex">\(2\)</span> 后，<span class="arithmatex">\(S'=\{5,6,7,8\}\)</span>，候选之间仍可能互相冲突</li>
+<li><span class="arithmatex">\(B\)</span> 是这组最优安排在前缀后面<strong>实际选用</strong>的任务，因而 <span class="arithmatex">\(B\subseteq S'\)</span>。原图取 <span class="arithmatex">\(A=\{2,5,8\}\)</span>，这时 <span class="arithmatex">\(B=\{5,8\}\)</span>。贪心接着选 <span class="arithmatex">\(5\)</span>，正好就是 <span class="arithmatex">\(B\)</span> 的第一项</li>
+</ul>
+<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf" data-slide-page="25" data-slide-crop="0.245,0.702,0.755,0.95">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=25" aria-label="蓝色是固定的前 k 项，红色是候选集合，浅色小框是替换后的最优后缀">查看课件原图</a>
+<figcaption>蓝色是固定的前 k 项，红色是候选集合，浅色小框是替换后的最优后缀</figcaption>
+</figure>
+
+<p><strong>如果选得不一样呢？</strong> 设 <span class="arithmatex">\(B\)</span> 的第一项是 <span class="arithmatex">\(j\)</span>，贪心从 <span class="arithmatex">\(S'\)</span> 中挑出的最早结束任务是 <span class="arithmatex">\(g=i_{k+1}\)</span>。两项都能接在前缀后面，且 <span class="arithmatex">\(f_g\le f_j\)</span>。因此 <span class="arithmatex">\(g\)</span> 不可能已经排在 <span class="arithmatex">\(j\)</span> 后面，那样它就得在 <span class="arithmatex">\(f_j\)</span> 之后才能结束。现在令 <span class="arithmatex">\(B'=(B\setminus\{j\})\cup\{g\}\)</span>，既没有少选一项，也没挤掉后面的任务。图中蓝色部分加上 <span class="arithmatex">\(B'\)</span> 就是新的最优安排 <span class="arithmatex">\(A'\)</span>，它和贪心多对齐了一项</p>
+<p>如果 <span class="arithmatex">\(B\)</span> 已经空了而贪心还能选，就能给最优安排再添一项，产生矛盾。反过来，贪心停下时 <span class="arithmatex">\(S'\)</span> 为空，<span class="arithmatex">\(B\)</span> 也只能为空，所以贪心最终选到的任务数就是最优值</p>
 <h3 id="_3">也可以直接比较每一步的结束时间<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>把贪心选中的任务记为 <span class="arithmatex">\(g_1,g_2,\ldots\)</span>，任一最优解按时间顺序记为 <span class="arithmatex">\(o_1,\ldots,o_m\)</span>。只需归纳证明 <span class="arithmatex">\(f_{g_k}\le f_{o_k}\)</span>。第一步由最早结束得到。若第 <span class="arithmatex">\(k\)</span> 步成立，则</p>
 <div class="arithmatex">\[
@@ -1604,7 +1691,13 @@ s_{o_{k+1}}\ge f_{o_k}\ge f_{g_k}
 \sum_{i=1}^n w_i x_i\le W,\qquad x_i\in\{0,1\}
 \]</div>
 <p>按重量升序排列，从最轻的一件开始装。下一件放不下时，后面的箱子至少一样重，也都放不下。排序加线性扫描共 <span class="arithmatex">\(O(n\log n)\)</span></p>
-<p>为什么可以先装最轻件？如果它放得下，从任意一个最优装载方案里拿出一件换成最轻件，重量不会增大，箱数保持一样。固定最轻件后，剩下的就是容量 <span class="arithmatex">\(W-w_1\)</span>、物品数少一件的同类问题，对物品数归纳即可</p>
+<p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=30">课件第 23–26 页</a> 把归纳变量换成<strong>输入的箱子数</strong>。第 24 页从上往下构造方案，第 26 页反过来拆掉最轻件，检查还有没有可能多装一件</p>
+<ol>
+<li>只有一个箱子时，<span class="arithmatex">\(w_1\le W\)</span> 就装，否则返回空集。现在假设任意 <span class="arithmatex">\(n\)</span> 个箱子、任意非负容量时算法都能装到最多，考虑排好序的 <span class="arithmatex">\(n+1\)</span> 个箱子</li>
+<li>若 <span class="arithmatex">\(W&lt;w_1\)</span>，连最轻的都放不下，直接结束。否则先装 <span class="arithmatex">\(1\)</span>，把 <span class="arithmatex">\(S'=\{2,\ldots,n+1\}\)</span> 和 <span class="arithmatex">\(W'=W-w_1\)</span> 交给同一算法。按归纳假设，它在剩余问题上得到最优方案 <span class="arithmatex">\(I'\)</span>，原问题的方案就是 <span class="arithmatex">\(I=I'\cup\{1\}\)</span></li>
+<li>假设另有方案 <span class="arithmatex">\(I^*\)</span> 比 <span class="arithmatex">\(I\)</span> 装得更多。如果它没装 <span class="arithmatex">\(1\)</span>，就拿出其中一件换成 <span class="arithmatex">\(1\)</span>，重量只会减小或不变，件数不变。这样可以让两个方案都含 <span class="arithmatex">\(1\)</span></li>
+<li>两边同时卸掉 <span class="arithmatex">\(1\)</span>。<span class="arithmatex">\(I^*\setminus\{1\}\)</span> 的总重量至多为 <span class="arithmatex">\(W-w_1\)</span>，而且仍比 <span class="arithmatex">\(I'\)</span> 多装至少一件。这和 <span class="arithmatex">\(I'\)</span> 已经最优冲突，所以原方案 <span class="arithmatex">\(I\)</span> 也最优</li>
+</ol>
 <p>用 <span class="arithmatex">\(F(S,W)\)</span> 表示剩余箱子集合为 <span class="arithmatex">\(S\)</span>、容量为 <span class="arithmatex">\(W\)</span> 时最多能装多少件。设 <span class="arithmatex">\(i\)</span> 是 <span class="arithmatex">\(S\)</span> 中最轻的箱子，且 <span class="arithmatex">\(w_i\le W\)</span>。上面的交换保证有一个最优解含 <span class="arithmatex">\(i\)</span>。从这个最优解中删掉 <span class="arithmatex">\(i\)</span>，以及把 <span class="arithmatex">\(i\)</span> 接回剩余问题的任意可行解，分别得到两个方向的不等式，因此</p>
 <div class="arithmatex">\[
 F(S,W)=1+F(S\setminus\{i\},W-w_i)
@@ -1625,11 +1718,10 @@ L_{\max}=\max_j L_j,\qquad L_j=C_j-d_j
 <p>提前完成的 <span class="arithmatex">\(L_j\)</span> 是负数。如果题目用的是只计逾期量的 tardiness，则单项是 <span class="arithmatex">\(T_j=\max\{0,L_j\}\)</span>，最大值是 <span class="arithmatex">\(T_{\max}=\max\{0,L_{\max}\}\)</span>。两种记法要与题目的目标对应</p>
 <p>算法按截止时间从早到晚（Earliest Due Date，课件称 Earliest Deadline First）排序，从时刻 <span class="arithmatex">\(0\)</span> 连续执行。若当前时刻为 <span class="arithmatex">\(t\)</span>，就把任务 <span class="arithmatex">\(j\)</span> 放在 <span class="arithmatex">\([t,t+t_j)\)</span>，再把时刻推进到 <span class="arithmatex">\(t+t_j\)</span>。排序加扫描耗时 <span class="arithmatex">\(O(n\log n)\)</span></p>
 <p>课件的五项任务按编号的处理时间是 <span class="arithmatex">\((5,8,4,10,3)\)</span>，截止时间是 <span class="arithmatex">\((10,12,15,11,20)\)</span>。直接按编号执行，任务 <span class="arithmatex">\(4\)</span> 到时刻 <span class="arithmatex">\(27\)</span> 才完成，最大延迟为 <span class="arithmatex">\(27-11=16\)</span>。按截止时间改排成 <span class="arithmatex">\(1,4,2,3,5\)</span>，五项任务分别在 <span class="arithmatex">\(5,15,23,27,30\)</span> 完成，按 <span class="arithmatex">\(C_j-d_j\)</span> 算依次为 <span class="arithmatex">\(-5,4,11,12,10\)</span>，最大延迟降到 <span class="arithmatex">\(12\)</span>。课件表格中第一项记为 <span class="arithmatex">\(0\)</span>，用的是只计逾期的写法</p>
-<figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf" data-slide-page="39" data-slide-crop="0.092,0.16,0.88,0.83">
-<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=39" aria-label="按截止时间排成 1、4、2、3、5，红色的 12 来自任务 3 的完成时刻 27 减去截止时间 15">查看课件原图</a>
+<p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf" data-slide-page="39" data-slide-crop="0.092,0.16,0.88,0.83">
+<a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%206%20-%20Greedy_Algorithm%20%28I%29.pdf#page=39" aria-label="按截止时间排成 1、4、2、3、5，红色的 12 来自任务 3 的完成时刻 27 减去截止时间 15">查看课件原图</a></p>
 <figcaption>按截止时间排成 1、4、2、3、5，红色的 12 来自任务 3 的完成时刻 27 减去截止时间 15</figcaption>
 </figure>
-
 <p>再用三项任务比较截止时间优先与最短处理时间优先。设 <span class="arithmatex">\(A=(3,4)\)</span>、<span class="arithmatex">\(B=(1,7)\)</span>、<span class="arithmatex">\(C=(2,5)\)</span>，每个二元组依次是处理时间和截止时间</p>
 <table>
 <thead>
