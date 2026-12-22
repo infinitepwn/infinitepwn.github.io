@@ -1644,38 +1644,19 @@ a^n=(a^q)^2a^b
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    if n is even: return Power(a*a, n/2)
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    return a * Power(a*a, (n-1)/2)
 </code></pre></div>
-<p>跟踪同一个 <span class="arithmatex">\(a^{13}\)</span>。左列从上往下走，右列要从下往上读。碰到奇数时，本层要保留那一个因子，等子问题返回再乘进去。</p>
-<table>
-<thead>
-<tr>
-<th>本层调用</th>
-<th>先做什么</th>
-<th>子调用结束后交回什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="arithmatex">\(\mathrm{Power}(a,13)\)</span></td>
-<td>暂存 <span class="arithmatex">\(a\)</span>，把 <span class="arithmatex">\(a^2\)</span> 和 6 传下去</td>
-<td><span class="arithmatex">\(a\cdot a^{12}=a^{13}\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(\mathrm{Power}(a^2,6)\)</span></td>
-<td>偶数，直接传 <span class="arithmatex">\(a^4\)</span> 和 3</td>
-<td>原样交回 <span class="arithmatex">\(a^{12}\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(\mathrm{Power}(a^4,3)\)</span></td>
-<td>暂存 <span class="arithmatex">\(a^4\)</span>，传 <span class="arithmatex">\(a^8\)</span> 和 1</td>
-<td><span class="arithmatex">\(a^4\cdot a^8=a^{12}\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(\mathrm{Power}(a^8,1)\)</span></td>
-<td>命中边界</td>
-<td><span class="arithmatex">\(a^8\)</span></td>
-</tr>
-</tbody>
-</table>
+<p>计算 <span class="arithmatex">\(a^{13}\)</span> 时，实线表示递归调用，虚线表示返回。指数是奇数时，先留下一个因子，返回时再乘进去。</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as Power(a, 13)
+    participant Q as Power(a², 6)
+    participant R as Power(a⁴, 3)
+    participant S as Power(a⁸, 1)
+    P-&gt;&gt;Q: 留下 a
+    Q-&gt;&gt;R: 指数为偶数
+    R-&gt;&gt;S: 留下 a⁴
+    S--&gt;&gt;R: 返回 a⁸
+    R--&gt;&gt;Q: a⁴ × a⁸ = a¹²
+    Q--&gt;&gt;P: 返回 a¹²
+    Note over P: a × a¹² = a¹³</code></pre>
 <p>这次向下做了三次平方，向上做了两次额外的乘法，共五次。一般取 <span class="arithmatex">\(W(1)=0\)</span>，对 <span class="arithmatex">\(n\ge2\)</span> 有</p>
 <div class="arithmatex">\[
 W(n)=W(\lfloor n/2\rfloor)+1+(n\bmod 2).
@@ -1694,49 +1675,17 @@ a^n=\prod_{i:b_i=1}a^{2^i}
 <figcaption>课件第 7 页的 Square-and-Multiply。第 5 行按当前位决定是否乘入 y，第 6 行准备下一位使用的幂</figcaption>
 </figure>
 
-<p>从最低位扫起，第 <span class="arithmatex">\(i\)</span> 轮手里的幂已经是 <span class="arithmatex">\(a^{2^i}\)</span>。当前位为 <span class="arithmatex">\(1\)</span> 就把它乘到结果上，无论该位是什么，下一个幂都可以由平方得到。例如 <span class="arithmatex">\(13=(1101)_2\)</span>，所以 <span class="arithmatex">\(a^{13}=a^8a^4a\)</span></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;"><span class="arithmatex">\(i\)</span></th>
-<th style="text-align: right;">当前位 <span class="arithmatex">\(b_i\)</span></th>
-<th>进入本轮的 power</th>
-<th>执行第 5 行后的 <span class="arithmatex">\(y\)</span></th>
-<th>第 6 行平方后</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-<td><span class="arithmatex">\(a\)</span></td>
-<td><span class="arithmatex">\(1\cdot a=a\)</span></td>
-<td><span class="arithmatex">\(a^2\)</span></td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td><span class="arithmatex">\(a^2\)</span></td>
-<td><span class="arithmatex">\(a\)</span>，跳过乘入</td>
-<td><span class="arithmatex">\(a^4\)</span></td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1</td>
-<td><span class="arithmatex">\(a^4\)</span></td>
-<td><span class="arithmatex">\(a\cdot a^4=a^5\)</span></td>
-<td><span class="arithmatex">\(a^8\)</span></td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1</td>
-<td><span class="arithmatex">\(a^8\)</span></td>
-<td><span class="arithmatex">\(a^5\cdot a^8=a^{13}\)</span></td>
-<td><span class="arithmatex">\(a^{16}\)</span>，已无下一轮</td>
-</tr>
-</tbody>
-</table>
-<p><strong>第 1 位是 0，为什么还得平方？</strong> 这一位只决定 <span class="arithmatex">\(a^2\)</span> 是否进答案，下一位仍然要用 <span class="arithmatex">\(a^4\)</span>。若把平方一起跳过，下一轮乘进去的就会是 <span class="arithmatex">\(a^2\)</span>。下方代码用右移后的指数判断是否还有下一轮，从而省去表格最后那个用不到的平方。辅助变量个数是常数。</p>
+<p>从最低位扫起，第 <span class="arithmatex">\(i\)</span> 轮手里的幂已经是 <span class="arithmatex">\(a^{2^i}\)</span>。当前位为 <span class="arithmatex">\(1\)</span> 就把它乘到结果上，无论该位是什么，下一个幂都可以由平方得到。</p>
+<pre class="mermaid"><code>flowchart TD
+    A["y = 1，power = a"] --&gt; B{"当前位 bᵢ = 1？"}
+    B --&gt;|"是"| C["y ← y × power"]
+    B --&gt;|"否"| D["y 不变"]
+    C --&gt; E["power ← power²"]
+    D --&gt; E
+    E --&gt; F{"还有更高位？"}
+    F --&gt;|"是，读下一位"| B
+    F --&gt;|"否"| G(["返回 y"])</code></pre>
+<p>例如 <span class="arithmatex">\(13=(1101)_2\)</span>，从低位到高位依次读 <span class="arithmatex">\(1,0,1,1\)</span>。遇到 <span class="arithmatex">\(0\)</span> 时跳过 <span class="arithmatex">\(a^2\)</span>，仍要平方得到 <span class="arithmatex">\(a^4\)</span>。因此 <span class="arithmatex">\(y\)</span> 依次为 <span class="arithmatex">\(a,a,a^5,a^{13}\)</span>。下面的代码省去了最后一次用不到的平方。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">exponent</span><span class="p">):</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">while</span> <span class="n">exponent</span><span class="p">:</span>
@@ -1858,14 +1807,14 @@ T(n)=\Theta(n^{\log_2 3}),\qquad \log_2 3\approx 1.585
 
 <h2 id="_5">矩阵乘法：八次块乘法变七次<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=26">课件第 23–32 页</a></p>
-<p>结果的第 <span class="arithmatex">\((i,j)\)</span> 项是 <span class="arithmatex">\(A\)</span> 的第 <span class="arithmatex">\(i\)</span> 行和 <span class="arithmatex">\(B\)</span> 的第 <span class="arithmatex">\(j\)</span> 列做内积，即 <span class="arithmatex">\(C_{ij}=\sum_{k=1}^n A_{ik}B_{kj}\)</span>。每项要算 <span class="arithmatex">\(n\)</span> 个乘积，共 <span class="arithmatex">\(n^2\)</span> 项，所以按定义计算需 <span class="arithmatex">\(\Theta(n^3)\)</span> 次标量操作。把 <span class="arithmatex">\(A,B\)</span> 各拆成四块，同样套用行乘列。结果含四个块，每块是两个块乘积之和，直接递归仍需要 <span class="arithmatex">\(8T(n/2)+\Theta(n^2)\)</span></p>
+<p>结果的第 <span class="arithmatex">\((i,j)\)</span> 项是 <span class="arithmatex">\(X\)</span> 的第 <span class="arithmatex">\(i\)</span> 行和 <span class="arithmatex">\(Y\)</span> 的第 <span class="arithmatex">\(j\)</span> 列做内积，即 <span class="arithmatex">\(Z_{ij}=\sum_{k=1}^n X_{ik}Y_{kj}\)</span>。每项要算 <span class="arithmatex">\(n\)</span> 个乘积，共 <span class="arithmatex">\(n^2\)</span> 项，所以按定义计算需 <span class="arithmatex">\(\Theta(n^3)\)</span> 次标量操作。把 <span class="arithmatex">\(X,Y\)</span> 各拆成四块，同样套用行乘列。结果含四个块，每块是两个块乘积之和，直接递归仍需要 <span class="arithmatex">\(8T(n/2)+\Theta(n^2)\)</span></p>
 <h3 id="25">第 25 页先把普通分块写全<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[
 \begin{aligned}
-C_{11}&amp;=A_{11}B_{11}+A_{12}B_{21},&amp;
-C_{12}&amp;=A_{11}B_{12}+A_{12}B_{22},\\
-C_{21}&amp;=A_{21}B_{11}+A_{22}B_{21},&amp;
-C_{22}&amp;=A_{21}B_{12}+A_{22}B_{22}.
+Z_{11}&amp;=X_{11}Y_{11}+X_{12}Y_{21},&amp;
+Z_{12}&amp;=X_{11}Y_{12}+X_{12}Y_{22},\\
+Z_{21}&amp;=X_{21}Y_{11}+X_{22}Y_{21},&amp;
+Z_{22}&amp;=X_{21}Y_{12}+X_{22}Y_{22}.
 \end{aligned}
 \]</div>
 <p>每一项都是两块相乘，乘法仍然要递归。<span class="arithmatex">\(n=1\)</span> 时一次标量乘法收工。若 <span class="arithmatex">\(n=2^k\)</span>，叶子总数为 <span class="arithmatex">\(8^k=n^3\)</span>，光是这些叶子就已经和直接计算同阶。</p>
@@ -1876,67 +1825,50 @@ C_{22}&amp;=A_{21}B_{12}+A_{22}B_{22}.
 <figcaption>课件第 28 页从左边七个乘积拼出右边四块。红色的 Z₁₂ 只用 M₁ 和 M₂</figcaption>
 </figure>
 
-<p>图里的 <span class="arithmatex">\(X,Y,Z\)</span> 分别对应下文的 <span class="arithmatex">\(A,B,C\)</span>。从图中红色的右上块入手，只看它所需的两个乘积。</p>
-<p>例如 <span class="arithmatex">\(C_{12}=A_{11}B_{12}+A_{12}B_{22}\)</span>。Strassen 先计算</p>
-<div class="arithmatex">\[
-M_1=A_{11}(B_{12}-B_{22}),\qquad
-M_2=(A_{11}+A_{12})B_{22}
-\]</div>
-<p>于是 <span class="arithmatex">\(M_1+M_2=C_{12}\)</span>。中间的 <span class="arithmatex">\(A_{11}B_{22}\)</span> 抵消，并且 <span class="arithmatex">\(M_1,M_2\)</span> 都可以继续参与计算其他块。把七个子乘积放在一起</p>
-<table>
-<thead>
-<tr>
-<th>子乘积</th>
-<th>公式</th>
-<th>子乘积</th>
-<th>公式</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="arithmatex">\(M_1\)</span></td>
-<td><span class="arithmatex">\(A_{11}(B_{12}-B_{22})\)</span></td>
-<td><span class="arithmatex">\(M_2\)</span></td>
-<td><span class="arithmatex">\((A_{11}+A_{12})B_{22}\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(M_3\)</span></td>
-<td><span class="arithmatex">\((A_{21}+A_{22})B_{11}\)</span></td>
-<td><span class="arithmatex">\(M_4\)</span></td>
-<td><span class="arithmatex">\(A_{22}(B_{21}-B_{11})\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(M_5\)</span></td>
-<td><span class="arithmatex">\((A_{11}+A_{22})(B_{11}+B_{22})\)</span></td>
-<td><span class="arithmatex">\(M_6\)</span></td>
-<td><span class="arithmatex">\((A_{12}-A_{22})(B_{21}+B_{22})\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(M_7\)</span></td>
-<td><span class="arithmatex">\((A_{11}-A_{21})(B_{11}+B_{12})\)</span></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p>第 28 页先定义 7 个中间乘积。</p>
 <div class="arithmatex">\[
 \begin{aligned}
-C_{11}&amp;=M_5+M_4-M_2+M_6,&amp; C_{12}&amp;=M_1+M_2,\\
-C_{21}&amp;=M_3+M_4,&amp; C_{22}&amp;=M_5+M_1-M_3-M_7
+M_1&amp;=X_{11}(Y_{12}-Y_{22})\\
+M_2&amp;=(X_{11}+X_{12})Y_{22}\\
+M_3&amp;=(X_{21}+X_{22})Y_{11}\\
+M_4&amp;=X_{22}(Y_{21}-Y_{11})\\
+M_5&amp;=(X_{11}+X_{22})(Y_{11}+Y_{22})\\
+M_6&amp;=(X_{12}-X_{22})(Y_{21}+Y_{22})\\
+M_7&amp;=(X_{11}-X_{21})(Y_{11}+Y_{12})
 \end{aligned}
 \]</div>
-<p><strong>18 次加减是怎么数出来的？</strong> 算 <span class="arithmatex">\(M_1\)</span> 到 <span class="arithmatex">\(M_4\)</span> 前，每个要一次加减。算 <span class="arithmatex">\(M_5\)</span> 到 <span class="arithmatex">\(M_7\)</span> 前，每个要两次，合计 <span class="arithmatex">\(4+3\times2=10\)</span> 次。再看输出，<span class="arithmatex">\(C_{11},C_{12},C_{21},C_{22}\)</span> 分别要 <span class="arithmatex">\(3,1,1,3\)</span> 次，合计 8 次。加减的是边长 <span class="arithmatex">\(n/2\)</span> 的方块，一次要处理 <span class="arithmatex">\((n/2)^2\)</span> 个位置。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Strassen(A, B, n):
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    if n == 1: return A[1,1] * B[1,1]
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    把 A、B 各分成四个边长为 n/2 的块
+<p>用它们拼出 <span class="arithmatex">\(Z\)</span> 的四个块。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+Z_{11}&amp;=M_5+M_4-M_2+M_6\\
+Z_{12}&amp;=M_1+M_2\\
+Z_{21}&amp;=M_3+M_4\\
+Z_{22}&amp;=M_5+M_1-M_3-M_7
+\end{aligned}
+\]</div>
+<p><strong>只看课件标红的右上块 <span class="arithmatex">\(Z_{12}\)</span>。</strong> 两条支路分别算出 <span class="arithmatex">\(M_1\)</span> 和 <span class="arithmatex">\(M_2\)</span>，最后相加。</p>
+<pre class="mermaid"><code>flowchart TD
+    D["Y₁₂ − Y₂₂"] --&gt;|"左乘 X₁₁"| P["M₁ = X₁₁(Y₁₂ − Y₂₂)"]
+    S["X₁₁ + X₁₂"] --&gt;|"右乘 Y₂₂"| Q["M₂ = (X₁₁ + X₁₂)Y₂₂"]
+    P --&gt; Z(["Z₁₂ = M₁ + M₂"])
+    Q --&gt; Z
+    style Z stroke:#dc5252,stroke-width:3px</code></pre>
+<p>展开后，<span class="arithmatex">\(-X_{11}Y_{22}\)</span> 和 <span class="arithmatex">\(+X_{11}Y_{22}\)</span> 抵消，剩下的就是普通分块乘法里的 <span class="arithmatex">\(Z_{12}\)</span>。</p>
+<div class="arithmatex">\[
+Z_{12}=X_{11}Y_{12}+X_{12}Y_{22}.
+\]</div>
+<p><strong>18 次加减是怎么数出来的？</strong> 算 <span class="arithmatex">\(M_1\)</span> 到 <span class="arithmatex">\(M_4\)</span> 前，每个要一次加减。算 <span class="arithmatex">\(M_5\)</span> 到 <span class="arithmatex">\(M_7\)</span> 前，每个要两次，合计 <span class="arithmatex">\(4+3\times2=10\)</span> 次。再看输出，<span class="arithmatex">\(Z_{11},Z_{12},Z_{21},Z_{22}\)</span> 分别要 <span class="arithmatex">\(3,1,1,3\)</span> 次，合计 8 次。加减的是边长 <span class="arithmatex">\(n/2\)</span> 的方块，一次要处理 <span class="arithmatex">\((n/2)^2\)</span> 个位置。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Strassen(X, Y, n):
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    if n == 1: return X[1,1] * Y[1,1]
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    把 X、Y 各分成四个边长为 n/2 的块
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    for i = 1 to 7:
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        (U, V) = 表中 Mi 的左、右因子
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        (U, V) = 上式中 Mi 的左、右因子
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        M[i] = Strassen(U, V, n/2)
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    按上式加减 M[1..7] 得到四个结果块
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    return 将这四块按原位置拼成的矩阵
 </code></pre></div>
 <p>所以第 29 页写成 <span class="arithmatex">\(T(1)=1\)</span>、<span class="arithmatex">\(T(n)=7T(n/2)+18(n/2)^2\)</span>。合并虽然更贵，但 <span class="arithmatex">\(2&lt;\log_2 7\approx2.807\)</span>，按主定理第一种情况，子乘法决定总量级。</p>
-<p>代入后得到  <span class="arithmatex">\(T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{\log_2 7})\)</span>。推导只用分配律，块乘法中 <span class="arithmatex">\(A\)</span> 仍然在 <span class="arithmatex">\(B\)</span> 左侧</p>
+<p>代入后得到  <span class="arithmatex">\(T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{\log_2 7})\)</span>。推导只用分配律，块乘法中 <span class="arithmatex">\(X\)</span> 仍然在 <span class="arithmatex">\(Y\)</span> 左侧</p>
 <p>维数如果是 <span class="arithmatex">\(3\)</span>，就在右边和下边各补一列、一行零，变为 <span class="arithmatex">\(4\times4\)</span>。乘完只取左上 <span class="arithmatex">\(3\times3\)</span>，因为补出的项在每个内积里只贡献 <span class="arithmatex">\(0\)</span>。课件的两个矩阵分别把 <span class="arithmatex">\(1,\ldots,9\)</span> 和 <span class="arithmatex">\(10,\ldots,18\)</span> 按行填进去，结果为</p>
 <div class="arithmatex">\[
 \begin{pmatrix}
@@ -1951,7 +1883,7 @@ C_{21}&amp;=M_3+M_4,&amp; C_{22}&amp;=M_5+M_1-M_3-M_7
 <figcaption>蓝色的零补齐最后一行和最后一列，乘积左上角保留原来的三阶结果</figcaption>
 </figure>
 
-<p>沿用上图的数字，实际算一次红色的 <span class="arithmatex">\(C_{12}\)</span>。补零后从行 2 和行 3 之间、列 2 和列 3 之间切开。<span class="arithmatex">\(A_{11}\)</span> 取左上方四个数，<span class="arithmatex">\(A_{12}\)</span> 取右上方四个数，<span class="arithmatex">\(B\)</span> 的块同理。</p>
+<p>沿用上图的数字，实际算一次红色的 <span class="arithmatex">\(Z_{12}\)</span>。补零后从行 2 和行 3 之间、列 2 和列 3 之间切开。<span class="arithmatex">\(X_{11}\)</span> 取左上方四个数，<span class="arithmatex">\(X_{12}\)</span> 取右上方四个数，<span class="arithmatex">\(Y\)</span> 的块同理。</p>
 <div class="arithmatex">\[
 \begin{aligned}
 M_1&amp;=\begin{pmatrix}1&amp;2\\4&amp;5\end{pmatrix}
@@ -1962,7 +1894,7 @@ M_2&amp;=\begin{pmatrix}4&amp;2\\10&amp;5\end{pmatrix}
 =\begin{pmatrix}72&amp;0\\180&amp;0\end{pmatrix}.
 \end{aligned}
 \]</div>
-<p>两块相加得到 <span class="arithmatex">\(C_{12}=\left(\begin{smallmatrix}96&amp;0\\231&amp;0\end{smallmatrix}\right)\)</span>。回到原图右上角，对应的正是 96、231 和补出来的那一列零。这里为便于验算直接写出了二阶乘积，继续递归时这两个二阶乘法各自还会拆成七个一阶乘法。</p>
+<p>两块相加得到 <span class="arithmatex">\(Z_{12}=\left(\begin{smallmatrix}96&amp;0\\231&amp;0\end{smallmatrix}\right)\)</span>。回到原图右上角，对应的正是 96、231 和补出来的那一列零。这里为便于验算直接写出了二阶乘积，继续递归时这两个二阶乘法各自还会拆成七个一阶乘法。</p>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=36">课件第 30–32 页</a> 从这里回顾矩阵乘法指数。1969 年 Strassen 研究三次方下界时找到了上面的七乘法。后续工作转向三线性张量分解，课件也列出 Coppersmith–Winograd 等方法。读这几页时区分两种界。写出稠密结果的 <span class="arithmatex">\(n^2\)</span> 个元素给出 <span class="arithmatex">\(\Omega(n^2)\)</span> 的下界，展示一种更快的算法则是在降低上界。</p>
 <h2 id="_6">多项式的表示与乘法<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=44">课件第 34–47 页</a></p>
@@ -1979,37 +1911,14 @@ A(x)=a_0+x\bigl(a_1+x(\cdots+x a_{n-1})\bigr)
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        result = result * x + a[i]
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    return result
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th>当前位置</th>
-<th>更新</th>
-<th style="text-align: right;">当前值</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>初始化</td>
-<td>先放入 4</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(i=2\)</span></td>
-<td><span class="arithmatex">\(4\times 2+3\)</span></td>
-<td style="text-align: right;">11</td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(i=1\)</span></td>
-<td><span class="arithmatex">\(11\times 2+2\)</span></td>
-<td style="text-align: right;">24</td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(i=0\)</span></td>
-<td><span class="arithmatex">\(24\times 2+1\)</span></td>
-<td style="text-align: right;">49</td>
-</tr>
-</tbody>
-</table>
+<p>从最高次系数 <span class="arithmatex">\(4\)</span> 开始，每一步把上一次的结果乘 <span class="arithmatex">\(2\)</span>，再加上旁边的系数。</p>
+<pre class="mermaid"><code>flowchart TD
+    A["a₃ = 4"] --&gt;|"× 2"| B["8 + 3 = 11"]
+    K["a₂ = 3"] --&gt; B
+    B --&gt;|"× 2"| C["22 + 2 = 24"]
+    L["a₁ = 2"] --&gt; C
+    C --&gt;|"× 2"| D(["48 + 1 = 49"])
+    M["a₀ = 1"] --&gt; D</code></pre>
 <p>这与直接代入得到的 <span class="arithmatex">\(1+4+12+32=49\)</span> 相同。课件行末注释写了 <span class="arithmatex">\(n\)</span> 次乘法，若以伪代码为准，从 <span class="arithmatex">\(n-2\)</span> 倒数到 0，恰好只有 <span class="arithmatex">\(n-1\)</span> 次。</p>
 <p>直接计算系数乘积时，<span class="arithmatex">\(x^k\)</span> 的系数是所有下标和为 <span class="arithmatex">\(k\)</span> 的项之和，这就是线性卷积</p>
 <div class="arithmatex">\[
@@ -2059,31 +1968,15 @@ C(x_j)=A(x_j)B(x_j)\qquad (0\le j&lt;N)
 <h3 id="_9">把八个系数分成两组之后，还剩几个点要算<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=61">课件第 48–51 页</a></p>
 <p>第 48 页从录音开始。每隔 <span class="arithmatex">\(\Delta t\)</span> 记录一次声音的振幅，得到 <span class="arithmatex">\(a_0,\ldots,a_7\)</span>。把它们依次当作常数项到七次项的系数，问题变成在八个点同时求这个多项式的值。先只看第 49 页给出的两种拆法。</p>
-<table>
-<thead>
-<tr>
-<th>拆法</th>
-<th>第一组系数</th>
-<th>第二组系数</th>
-<th>拼回原式</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>从中间切开</td>
-<td><span class="arithmatex">\(a_0,a_1,a_2,a_3\)</span></td>
-<td><span class="arithmatex">\(a_4,a_5,a_6,a_7\)</span></td>
-<td><span class="arithmatex">\(A_{\rm low}(x)+x^4A_{\rm high}(x)\)</span></td>
-</tr>
-<tr>
-<td>隔一项取一项</td>
-<td><span class="arithmatex">\(a_0,a_2,a_4,a_6\)</span></td>
-<td><span class="arithmatex">\(a_1,a_3,a_5,a_7\)</span></td>
-<td><span class="arithmatex">\(A_e(x^2)+xA_o(x^2)\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>第二行里，偶数序列的采样时刻是 <span class="arithmatex">\(0,2\Delta t,4\Delta t,6\Delta t\)</span>，奇数序列从 <span class="arithmatex">\(\Delta t\)</span> 开始，同样每隔 <span class="arithmatex">\(2\Delta t\)</span> 取一次。这解释了课件里的时间抽取（decimation in time）。两种拆法都把系数分成了两半。接着看第二种为什么可能顺便减少求值点。</p>
+<pre class="mermaid"><code>flowchart TD
+    A["a₀，a₁，a₂，a₃，a₄，a₅，a₆，a₇"] --&gt; B["按高低次拆"]
+    A --&gt; C["按奇偶次拆"]
+    B --&gt;|"低次"| L["a₀ a₁ a₂ a₃"]
+    B --&gt;|"高次"| H["a₄ a₅ a₆ a₇"]
+    C --&gt;|"偶数次"| E["a₀ a₂ a₄ a₆"]
+    C --&gt;|"奇数次"| O["a₁ a₃ a₅ a₇"]
+    style C stroke:#148477,stroke-width:2px</code></pre>
+<p>按奇偶次拆时，偶数序列的采样时刻为 <span class="arithmatex">\(0,2\Delta t,4\Delta t,6\Delta t\)</span>，奇数序列从 <span class="arithmatex">\(\Delta t\)</span> 开始，也每隔 <span class="arithmatex">\(2\Delta t\)</span> 取一次。这就是时间抽取（decimation in time）。</p>
 <p>先求 <span class="arithmatex">\(A(x)=2+3x+x^2\)</span> 在 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(-1\)</span> 的值。因为 <span class="arithmatex">\(1^2=(-1)^2=1\)</span>，两边都有共同部分 <span class="arithmatex">\(2+1=3\)</span>。一次项 <span class="arithmatex">\(3x\)</span> 在这两个点上分别是 <span class="arithmatex">\(3\)</span> 和 <span class="arithmatex">\(-3\)</span>，所以两个结果直接算成 <span class="arithmatex">\(3+3=6\)</span> 和 <span class="arithmatex">\(3-3=0\)</span></p>
 <p>一般地，偶数次幂在 <span class="arithmatex">\(x\)</span> 换成 <span class="arithmatex">\(-x\)</span> 后值相同，奇数次幂会变号。把奇数次幂先提一个 <span class="arithmatex">\(x\)</span> 出来，剩余的幂就全是 <span class="arithmatex">\(x^2\)</span> 的幂。这样偶数部分和奇数部分各写成一个关于 <span class="arithmatex">\(x^2\)</span> 的小多项式，记作 <span class="arithmatex">\(A_e\)</span> 和 <span class="arithmatex">\(A_o\)</span></p>
 <div class="arithmatex">\[
@@ -2094,38 +1987,23 @@ A(x)=A_e(x^2)+xA_o(x^2)
 <h3 id="_10">第一次尝试为什么没有得到想要的递推式<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=66">课件第 52–55 页</a></p>
 <p>令 <span class="arithmatex">\(E(N)\)</span> 表示一个有 <span class="arithmatex">\(N\)</span> 个系数的多项式在<strong>一个点</strong>的求值时间。Horner 给出 <span class="arithmatex">\(E(N)=\Theta(N)\)</span>。先用具体的八个点试三次。</p>
-<table>
-<thead>
-<tr>
-<th>第一步选的点</th>
-<th>平方后每个子式要算的不同点</th>
-<th>能否再折半</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="arithmatex">\(1,2,3,4,5,6,7,8\)</span></td>
-<td><span class="arithmatex">\(1,4,9,16,25,36,49,64\)</span>，仍有 8 个</td>
-<td>第一层就卡住</td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(\pm1,\pm2,\pm3,\pm4\)</span></td>
-<td><span class="arithmatex">\(1,4,9,16\)</span>，剩 4 个</td>
-<td>再平方变成 <span class="arithmatex">\(1,16,81,256\)</span>，还是 4 个</td>
-</tr>
-<tr>
-<td>八次单位根</td>
-<td><span class="arithmatex">\(1,i,-1,-i\)</span>，剩 4 个</td>
-<td>再平方剩 <span class="arithmatex">\(1,-1\)</span>，最后只剩 <span class="arithmatex">\(1\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>第一行若直接算八次，花 <span class="arithmatex">\(8E(8)\)</span>。拆开后需 <span class="arithmatex">\(2\cdot 8E(4)\)</span>，两者仍是同一量级。一般地，<span class="arithmatex">\(2NE(N/2)=\Theta(N^2)\)</span>。<strong>每次调用只有一半的系数，却仍需算原先那么多点</strong>，所以不能写作 <span class="arithmatex">\(2T(N/2)\)</span>。</p>
+<pre class="mermaid"><code>flowchart TD
+    A["选 8 个点"] --&gt; B["1 到 8"]
+    A --&gt; C["±1，±2，±3，±4"]
+    A --&gt; D["八次单位根"]
+    B --&gt;|"平方"| X["仍有 8 个点"]
+    C --&gt;|"平方"| Y["1，4，9，16"]
+    Y --&gt;|"再平方"| Z["1，16，81，256"]
+    D --&gt;|"平方"| E["1，i，−1，−i"]
+    E --&gt;|"再平方"| F["1，−1"]
+    F --&gt;|"再平方"| G(["1"])
+    style G stroke:#148477,stroke-width:2px</code></pre>
+<p>选取 <span class="arithmatex">\(1\)</span> 到 <span class="arithmatex">\(8\)</span> 时，直接求值八次，花 <span class="arithmatex">\(8E(8)\)</span>。拆开后需 <span class="arithmatex">\(2\cdot 8E(4)\)</span>，两者仍是同一量级。一般地，<span class="arithmatex">\(2NE(N/2)=\Theta(N^2)\)</span>。<strong>每次调用只有一半的系数，却仍需算原先那么多点</strong>，所以不能写作 <span class="arithmatex">\(2T(N/2)\)</span>。</p>
 <p><figure class="course-figure" data-slide-src="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf" data-slide-page="68" data-slide-crop="0.056,0.097,0.947,0.579">
 <a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=68" aria-label="课件第 54 页。每个正负点对共用一个平方点，两个子多项式都只需要这一排平方点">查看课件原图</a></p>
 <figcaption>课件第 54 页。每个正负点对共用一个平方点，两个子多项式都只需要这一排平方点</figcaption>
 </figure>
-<p>图里每个 V 的底端只要求值一次，顶端的两个结果用一加一减拼出来。第二行实数对能做到这一层，下一层却找不到正负对，课件第 55 页因此追问“平方怎么会是负数？”关键是允许复数，例如 <span class="arithmatex">\(i^2=-1\)</span>。第三行才让图中这个动作可以递归地重复。</p>
+<p>图里每个 V 的底端只要求值一次，顶端的两个结果用一加一减拼出来。实数对 <span class="arithmatex">\(\pm1,\pm2,\pm3,\pm4\)</span> 只能折半一次。第 55 页接着问，平方怎么会是负数？允许复数就可以，例如 <span class="arithmatex">\(i^2=-1\)</span>。选八次单位根，点数就能从 <span class="arithmatex">\(8\)</span> 依次降到 <span class="arithmatex">\(4,2,1\)</span>。</p>
 <h3 id="_11">为什么选单位根<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>这一层想把点两两配对，下一层也想继续配对。实数平方都非负，所以多轮需要用到复数。按课件的思路倒推，从最后只剩的 <span class="arithmatex">\(1\)</span> 出发，上一层需要 <span class="arithmatex">\(1,-1\)</span>，再上一层要把它们都开平方，得到 <span class="arithmatex">\(1,-1,i,-i\)</span>。这样得到的 <span class="arithmatex">\(N=2^k\)</span> 个点正好满足 <span class="arithmatex">\(z^N=1\)</span>，叫 <span class="arithmatex">\(N\)</span> 次单位根</p>
 <p>记 <span class="arithmatex">\(\omega_N=e^{2\pi i/N}\)</span>，单位根就是 <span class="arithmatex">\(1,\omega_N,\ldots,\omega_N^{N-1}\)</span>。相隔半圈的两个点互为相反数，平方后合并成一个点，得到的 <span class="arithmatex">\(N/2\)</span> 个点仍是一整组单位根</p>
@@ -2171,50 +2049,22 @@ y_{j+N/2}=E_j-\omega_N^jO_j,\qquad 0\le j&lt;N/2
 </code></pre></div>
 <p>第一轮 <span class="arithmatex">\(u=1=\omega_N^0\)</span>，之后每轮乘一次 <span class="arithmatex">\(\omega_N\)</span>，于是第 <span class="arithmatex">\(j\)</span> 轮进入循环时 <span class="arithmatex">\(u=\omega_N^j\)</span>。这一步保证不会为了算不同的幂又套一层循环。每层的所有拆分和合并加起来都是 <span class="arithmatex">\(\Theta(N)\)</span>，共有 <span class="arithmatex">\(\log_2 N\)</span> 层。深度优先求解并在返回时释放子数组，沿一条调用路径需同时保留的空间满足 <span class="arithmatex">\(S(N)=S(N/2)+O(N)\)</span>，总辅助空间 <span class="arithmatex">\(O(N)\)</span>。</p>
 <h3 id="fft_1">手算四点 FFT 的两组蝶形<a class="headerlink" href="#fft_1" title="Permanent link">&para;</a></h3>
-<p>回到前面用 Horner 求过单个点的那四个系数。这次看两个调用各自带回什么。</p>
-<ol>
-<li>输入 <span class="arithmatex">\([1,2,3,4]\)</span>，<span class="arithmatex">\(w=i\)</span>。按下标拆成 <span class="arithmatex">\([1,3]\)</span> 与 <span class="arithmatex">\([2,4]\)</span>，传给下一层的 <span class="arithmatex">\(w^2=-1\)</span>。</li>
-<li>处理 <span class="arithmatex">\([1,3]\)</span> 时，最小调用分别返回 <span class="arithmatex">\([1]\)</span> 和 <span class="arithmatex">\([3]\)</span>。相加、相减，交回 <span class="arithmatex">\(E=[4,-2]\)</span>。</li>
-<li>处理 <span class="arithmatex">\([2,4]\)</span> 同理，交回 <span class="arithmatex">\(O=[6,-2]\)</span>。两个子调用已经结束，父调用只需跑两次循环。</li>
-</ol>
-<p>取 <span class="arithmatex">\(A(x)=1+2x+3x^2+4x^3\)</span>，<span class="arithmatex">\(N=4\)</span>，所以 <span class="arithmatex">\(\omega_4=i\)</span>。把新变量记为 <span class="arithmatex">\(u=x^2\)</span>，拆出来的是 <span class="arithmatex">\(A_e(u)=1+3u\)</span>、<span class="arithmatex">\(A_o(u)=2+4u\)</span>。四个原始求值点为 <span class="arithmatex">\(1,i,-1,-i\)</span>，平方后只剩 <span class="arithmatex">\(1,-1\)</span></p>
-<table>
-<thead>
-<tr>
-<th><span class="arithmatex">\(j\)</span></th>
-<th>配对的 <span class="arithmatex">\(x\)</span></th>
-<th style="text-align: right;">共用的 <span class="arithmatex">\(u=x^2\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(E_j=A_e(u)\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(O_j=A_o(u)\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(t=\omega_4^jO_j\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(y_j=E_j+t\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(y_{j+2}=E_j-t\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="arithmatex">\(0\)</span></td>
-<td><span class="arithmatex">\(1,-1\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(4\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(6\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(6\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(10\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(1\)</span></td>
-<td><span class="arithmatex">\(i,-i\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-1\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2i\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2-2i\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(-2+2i\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>以第二行为例，<span class="arithmatex">\(i^2=(-i)^2=-1\)</span>，两个点共用 <span class="arithmatex">\(E_1=-2,O_1=-2\)</span>。乘上的两个 <span class="arithmatex">\(x\)</span> 互为相反数，所以直接算出 <span class="arithmatex">\(A(i)=-2-2i\)</span> 与 <span class="arithmatex">\(A(-i)=-2+2i\)</span>。按 <span class="arithmatex">\(y_0,y_1,y_2,y_3\)</span> 的下标顺序读结果，得到 <span class="arithmatex">\([10,-2-2i,-2,-2+2i]\)</span></p>
+<p>取 <span class="arithmatex">\(A(x)=1+2x+3x^2+4x^3\)</span>，<span class="arithmatex">\(\omega_4=i\)</span>。四个求值点 <span class="arithmatex">\(1,i,-1,-i\)</span> 两两配对，平方后只剩 <span class="arithmatex">\(u=1,-1\)</span>。</p>
+<ul>
+<li>偶数项 <span class="arithmatex">\(A_e(u)=1+3u\)</span>，返回 <span class="arithmatex">\(E=[4,-2]\)</span>。</li>
+<li>奇数项 <span class="arithmatex">\(A_o(u)=2+4u\)</span>，返回 <span class="arithmatex">\(O=[6,-2]\)</span>。</li>
+</ul>
+<p>每组先算 <span class="arithmatex">\(t=\omega_4^jO_j\)</span>，再用同一个 <span class="arithmatex">\(E_j\)</span> 分别做加法和减法。</p>
+<pre class="mermaid"><code>flowchart TD
+    P["j = 0，x = ±1"] --&gt;|"u = 1"| E["E₀ = 4，O₀ = 6"]
+    Q["j = 1，x = ±i"] --&gt;|"u = −1"| O["E₁ = −2，O₁ = −2"]
+    E --&gt; T["t = 1 × 6 = 6"]
+    O --&gt; U["t = i × (−2) = −2i"]
+    T --&gt;|"E₀ + t"| Y0(["y₀ = 10"])
+    T --&gt;|"E₀ − t"| Y2(["y₂ = −2"])
+    U --&gt;|"E₁ + t"| Y1(["y₁ = −2 − 2i"])
+    U --&gt;|"E₁ − t"| Y3(["y₃ = −2 + 2i"])</code></pre>
+<p>每组输出的下标相差 <span class="arithmatex">\(2\)</span>。按 <span class="arithmatex">\(y_0,y_1,y_2,y_3\)</span> 的顺序读，得到 <span class="arithmatex">\([10,-2-2i,-2,-2+2i]\)</span>。</p>
 <h3 id="omega_n-1">为什么换成 <span class="arithmatex">\(\omega_N^{-1}\)</span> 就能做逆变换<a class="headerlink" href="#omega_n-1" title="Permanent link">&para;</a></h3>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=84">课件第 64–71 页</a> 先把刚刚得到的点值 <span class="arithmatex">\(y\)</span> 写成 <span class="arithmatex">\(F_N a\)</span>。要取回系数，只需找到一个矩阵，左乘后让每一项只保留自己。试着把正向矩阵里的指数都取负，看看各列相乘时哪些项会抵消。</p>
 <p>正向变换为 <span class="arithmatex">\(y_j=\sum_{i=0}^{N-1}a_i\omega_N^{ij}\)</span>。将 <span class="arithmatex">\(y_j\)</span> 乘 <span class="arithmatex">\(\omega_N^{-jk}\)</span> 后对 <span class="arithmatex">\(j\)</span> 求和，<span class="arithmatex">\(a_i\)</span> 的系数变成</p>
@@ -2248,40 +2098,14 @@ N, &amp; i=k,\\
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    return [z[k]/N for k = 0 to L-1]
 </code></pre></div>
 <p>取 <span class="arithmatex">\(A(x)=1+x\)</span>、<span class="arithmatex">\(B(x)=1-x\)</span>，选 <span class="arithmatex">\(N=4\)</span>，系数补零到四项。求值点依次为 <span class="arithmatex">\(1,i,-1,-i\)</span></p>
-<table>
-<thead>
-<tr>
-<th>求值点</th>
-<th style="text-align: right;"><span class="arithmatex">\(1\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(i\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(-1\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(-i\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="arithmatex">\(A(x)\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1+i\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1-i\)</span></td>
-</tr>
-<tr>
-<td><span class="arithmatex">\(B(x)\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1-i\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1+i\)</span></td>
-</tr>
-<tr>
-<td>乘积</td>
-<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(0\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(2\)</span></td>
-</tr>
-</tbody>
-</table>
+<pre class="mermaid"><code>flowchart TD
+    A["A 的系数 [1, 1, 0, 0]"] --&gt;|"FFT"| U["[2, 1+i, 0, 1−i]"]
+    B["B 的系数 [1, −1, 0, 0]"] --&gt;|"FFT"| V["[0, 1−i, 2, 1+i]"]
+    U --&gt; M["对应位置相乘"]
+    V --&gt; M
+    M --&gt; H["[0, 2, 0, 2]"]
+    H --&gt;|"逆 FFT"| R["[1, 0, −1, 0]"]
+    R --&gt; P(["1 − x²"])</code></pre>
 <p>逆变换的常数项为 <span class="arithmatex">\((0+2+0+2)/4=1\)</span>，二次项为 <span class="arithmatex">\((0-2+0-2)/4=-1\)</span>，奇次项相消，得到 <span class="arithmatex">\(1-x^2\)</span>。一般要保证 <span class="arithmatex">\(N\ge d_A+d_B+1\)</span>，否则次数达到 <span class="arithmatex">\(N\)</span> 的项会因为 <span class="arithmatex">\(\omega_N^N=1\)</span> 混回低次系数</p>
 <p>整个流程做了两次正变换、<span class="arithmatex">\(N\)</span> 次逐点乘法和一次逆变换，合计 <span class="arithmatex">\(\Theta(N\log N)\)</span> 次算术操作</p>
 <p>使用这里的基数为二的 FFT 时，选不小于 <span class="arithmatex">\(d_A+d_B+1\)</span> 的最小二次幂作为长度。课件取两个各有 <span class="arithmatex">\(n\)</span> 个系数的多项式，并设 <span class="arithmatex">\(n\)</span> 已是二次幂。此时可补零成 <span class="arithmatex">\(2n\)</span> 个系数做变换，得到的乘积最高可能是 <span class="arithmatex">\(2n-2\)</span> 次，末尾第 <span class="arithmatex">\(2n-1\)</span> 次的系数是 <span class="arithmatex">\(0\)</span></p>
@@ -2295,43 +2119,15 @@ N, &amp; i=k,\\
 </ul>
 <p>第 75–77 页从信号看同一个变换。时域图横轴是时间，纵轴是各时刻的振幅。一段录音里几种波形叠在一起，直接数波峰很难分辨。把同一组样本做 DFT 后，横轴变成频率，课件右图的两个峰分别落在约 500 Hz 和 1200 Hz。多项式的不同求值点，在这里对应不同频率。</p>
 <p>第 78–80 页把 Gauss 对天体周期的研究、Danielson–Lanczos 的工作和 1965 年 Cooley–Tukey 对 FFT 的推广连在一起。课件最后举出 FFTW。它会针对输入尺寸和机器比较不同的执行方案。前面的递归为了每次能对半拆，选了二的幂，实际的 FFT 库还能处理许多其他长度。</p>
-<p><strong>回到第 81 页，卷积完怎样进位？</strong> 用课件的二进制转多项式方法，手算 <span class="arithmatex">\(11_2\times11_2\)</span>。两边都是 <span class="arithmatex">\(1+x\)</span>，补零后按第 72 页计算，得到 <span class="arithmatex">\(1+2x+x^2\)</span>。此时系数按从低到高的顺序是 <span class="arithmatex">\([1,2,1]\)</span>，还不能直接抄成二进制。</p>
-<table>
-<thead>
-<tr>
-<th>位次</th>
-<th>系数加上进位</th>
-<th>当前位取模 2</th>
-<th>留给下一位</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td><span class="arithmatex">\(1+0=1\)</span></td>
-<td>1</td>
-<td>0</td>
-</tr>
-<tr>
-<td>1</td>
-<td><span class="arithmatex">\(2+0=2\)</span></td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>2</td>
-<td><span class="arithmatex">\(1+1=2\)</span></td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>3</td>
-<td><span class="arithmatex">\(0+1=1\)</span></td>
-<td>1</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
+<p><strong>回到第 81 页，卷积完怎样进位？</strong> 用课件的二进制转多项式方法，手算 <span class="arithmatex">\(11_2\times11_2\)</span>。两边都是 <span class="arithmatex">\(1+x\)</span>，补零后按第 72 页计算，得到 <span class="arithmatex">\(1+2x+x^2\)</span>。此时系数按从低到高的顺序是 <span class="arithmatex">\([1,2,1]\)</span>，还要从最低位开始进位。每一步把和除以 2，写下余数，把商传给下一位。</p>
+<pre class="mermaid"><code>flowchart TD
+    A["第 0 位，1 + 0 = 1"] --&gt;|"进 0"| B["第 1 位，2 + 0 = 2"]
+    B --&gt;|"进 1"| C["第 2 位，1 + 1 = 2"]
+    C --&gt;|"进 1"| D["第 3 位，0 + 1 = 1"]
+    A --&gt;|"写下"| U(["1"])
+    B --&gt;|"写下"| V(["0"])
+    C --&gt;|"写下"| W(["0"])
+    D --&gt;|"写下"| X(["1"])</code></pre>
 <p>从高位往低位读得 <span class="arithmatex">\(1001_2=9\)</span>。第 81 页说的 <span class="arithmatex">\(2n-1\)</span> 是容纳卷积结果所需的最少项数。按第 72 页的二分递归版，把 <span class="arithmatex">\(n\)</span> 补到二次幂后用 <span class="arithmatex">\(2n\)</span> 个位置，就可以逐层对半拆。</p>
 <h2 id="_14">分治的优化从哪里来<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <p><a href="https://yuchen1024.github.io/teaching/algorithm/lecture_slides/Lec%205%20-%20Divide_and_Conquer%20%28II%29.pdf#page=103">课件第 83–87 页</a></p>
